@@ -167,9 +167,22 @@ window.Conrad = window.Conrad || {};
     }
 
     var rawEmblem = isCn ? "/assets/images/brand/poseidon-trident.png" : "/assets/images/brand/drunkeast-swirl.png";
+    var rawEmblemSvg = isCn ? "/assets/images/brand/poseidon-trident.svg" : "/assets/images/brand/drunkeast-swirl.svg";
     var emblemSrc = (typeof window.qualifyAssetUrl === "function") 
       ? window.qualifyAssetUrl(rawEmblem) 
       : ((typeof window.qualifyUrl === "function") ? window.qualifyUrl(rawEmblem) : rawEmblem);
+    var emblemSvgSrc = (typeof window.qualifyAssetUrl === "function")
+      ? window.qualifyAssetUrl(rawEmblemSvg)
+      : ((typeof window.qualifyUrl === "function") ? window.qualifyUrl(rawEmblemSvg) : rawEmblemSvg);
+
+    var iconLinks = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
+    iconLinks.forEach(function(link) {
+      var isSvg = link.getAttribute("type") === "image/svg+xml";
+      var targetHref = isSvg ? emblemSvgSrc : emblemSrc;
+      if (link.getAttribute("href") !== targetHref) {
+        link.setAttribute("href", targetHref);
+      }
+    });
 
     var homeLinks = document.querySelectorAll(".left-wrapper .home, .HeaderDesktop .home, .HeaderMobile .home, .top-nav .home, .nav-bg .home, a.home");
     homeLinks.forEach(function(link) {

@@ -113,8 +113,14 @@
 
   // 3D Modal state watcher for smooth header slide
   function sync3DModal() {
-    var dialog = document.querySelector('.Product3DSlice dialog');
-    var isOpen = !!(dialog && (dialog.open || dialog.hasAttribute('open')));
+    var dialogs = document.querySelectorAll('.Product3DSlice dialog, #conrad-dispenser-dialog');
+    var isOpen = false;
+    for (var i = 0; i < dialogs.length; i++) {
+      if (dialogs[i].open || dialogs[i].hasAttribute('open')) {
+        isOpen = true;
+        break;
+      }
+    }
     if (document.body.classList.contains('modal-3d-open') !== isOpen) {
       document.body.classList.toggle('modal-3d-open', isOpen);
     }

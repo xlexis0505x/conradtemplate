@@ -115,6 +115,18 @@ window.Conrad.CONTENT_GLOBAL = {
 
   // ── Tech Route Content ────────────────────────────────────
   tech: {
+    product: {
+      kicker: "01 // HARDWARE CARRIER · ITERATIVE PROTOTYPE",
+      title: "Portable Settling-Solidification Dispenser",
+      desc: "Compact field-portable hardware prototype engineered to store, meter, mix, and disperse the ternary bio-flocculant formulation directly into benthic sediment plumes.",
+      cta: "INSPECT 3D PROTOTYPE",
+      metrics: [
+        { label: "MASS (DRY)", value: "[X kg]" },
+        { label: "ENVELOPE", value: "[L × W × H mm]" },
+        { label: "DOSING RATE", value: "[Q L/min]" },
+        { label: "CARTRIDGES", value: "3 × Modular" }
+      ]
+    },
     kicker: "02 // FORMULATION & EXPERIMENTAL SPECIFICATIONS",
     title: "Ternary Bio-Flocculant Matrix & Crawler-Release Parameters",
     lead: "A three-material bio-based chemical treatment—chitosan, plant-based starch, and bentonite clay—formulated for 35 ppt seawater and direct release from deep-sea mining crawlers.",

@@ -152,6 +152,9 @@
     var compareSec = document.getElementById("conrad-tech-comparison");
 
     if (!onTech) {
+      if (window.Conrad && typeof window.Conrad.ensureDispenserSection === "function") {
+        window.Conrad.ensureDispenserSection(false, null);
+      }
       if (specMatrix) specMatrix.remove();
       if (compareSec) compareSec.remove();
       currentMountedEdition = null;
@@ -230,6 +233,10 @@
       if (compareSec.previousElementSibling !== specMatrix) {
         specMatrix.parentNode.insertBefore(compareSec, specMatrix.nextSibling);
       }
+    }
+
+    if (window.Conrad && typeof window.Conrad.ensureDispenserSection === "function") {
+      window.Conrad.ensureDispenserSection(true, specMatrix);
     }
 
     if (newlyMounted && window.Global && Global.lenis) {
