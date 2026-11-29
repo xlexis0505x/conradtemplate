@@ -130,39 +130,48 @@
           <p class="conrad-section-lead">${biz.pipeline.lead ? esc(biz.pipeline.lead) : "Identifiable contract opportunities spanning sovereign Pacific exclusive economic zones and International Seabed Authority (ISA) deep-ocean sectors."}</p>
         </div>
 
-        <div class="conrad-registry-ledger">
-          <div class="registry-ledger-header">
-            <span class="col-reg-sector">SECTOR</span>
-            <span class="col-reg-region">GEOGRAPHIC REGION</span>
-            <span class="col-reg-operators">OPERATORS &amp; SPONSORS</span>
-            <span class="col-reg-scale">EXPLORATION FOOTPRINT</span>
-            <span class="col-reg-status">STATUS</span>
+        <div class="conrad-globe" id="conrad-globe">
+          <div class="conrad-globe-stage">
+            <canvas class="conrad-globe-canvas" role="img" aria-label="Interactive globe of seabed contract regions. Use the region list to explore."></canvas>
+            <div class="conrad-globe-tip" aria-hidden="true"></div>
+            <div class="conrad-globe-hint">Drag to rotate &middot; select a marker</div>
+            <div class="conrad-globe-note">Indicative locations</div>
           </div>
-
-          ${pipelineRegions.map(function(r, idx) {
-            var num = "0" + (idx + 1);
-            return `
-              <div class="registry-ledger-row">
-                <div class="col-reg-sector">
-                  <span class="registry-num">${esc(num)}</span>
-                  <span class="registry-tag">${esc(r.match)}</span>
-                </div>
-                <div class="col-reg-region">
-                  <h3 class="registry-title">${esc(r.name)}</h3>
-                  <p class="registry-desc">${esc(r.count)}</p>
-                </div>
-                <div class="col-reg-operators">
-                  <span class="operator-primary">${esc(r.actors)}</span>
-                </div>
-                <div class="col-reg-scale">
-                  <span class="scale-val">${esc(r.count)}</span>
-                </div>
-                <div class="col-reg-status">
-                  <span class="status-text">${esc(r.match)}</span>
-                </div>
-              </div>
-            `;
-          }).join("")}
+          <div class="conrad-globe-side">
+            <div class="conrad-globe-side-head">
+              <span>Regions</span>
+              <span>${pipelineRegions.length}</span>
+            </div>
+            <ol class="conrad-globe-list">
+              ${pipelineRegions.map(function(r, idx) {
+                var num = "0" + (idx + 1);
+                var rid = esc(r.id || ("r" + idx));
+                var fit = (String(r.match || "").match(/\u2605/g) || []).length;
+                var ops = splitActors(r.actors);
+                return `
+                <li class="conrad-globe-item" data-region="${rid}">
+                  <button type="button" class="conrad-globe-row" aria-expanded="false" aria-controls="globe-detail-${rid}">
+                    <span class="conrad-globe-num">${esc(num)}</span>
+                    <span class="conrad-globe-name">${esc(r.name)}</span>
+                    <span class="conrad-globe-count">${esc(r.count)}</span>
+                  </button>
+                  <div class="conrad-globe-detail" id="globe-detail-${rid}" role="region" aria-label="${esc(r.name)}">
+                    <div class="conrad-globe-detail-inner">
+                      <dl class="conrad-globe-facts">
+                        ${r.jurisdiction ? `<div><dt>Framework</dt><dd>${esc(r.jurisdiction)}</dd></div>` : ""}
+                        ${r.resource ? `<div><dt>Resource</dt><dd>${esc(r.resource)}</dd></div>` : ""}
+                        <div><dt>Product fit</dt><dd><span class="conrad-globe-dots" aria-label="${fit} of 5">${[1,2,3,4,5].map(function(n){ return '<i class="' + (n <= fit ? "on" : "") + '"></i>'; }).join("")}</span></dd></div>
+                      </dl>
+                      <div class="conrad-globe-ops-label">Operators &amp; sponsors</div>
+                      <ul class="conrad-globe-ops">
+                        ${ops.map(function(o) { return "<li>" + esc(o) + "</li>"; }).join("")}
+                      </ul>
+                    </div>
+                  </div>
+                </li>`;
+              }).join("")}
+            </ol>
+          </div>
         </div>
 
         <div class="conrad-contractors-section" style="margin-top: 2.5rem;">
@@ -313,6 +322,7 @@
     var ctaModal = document.getElementById("conrad-biz-diligence");
 
     if (!onBiz) {
+      disposeGlobe();
       if (doctrine) doctrine.remove();
       if (economics) economics.remove();
       if (factory) factory.remove();
@@ -384,6 +394,7 @@
     var needsRebuild = (currentMountedEdition !== activeEdition);
 
     if (needsRebuild && doctrine) {
+      disposeGlobe();
       if (doctrine) doctrine.remove();
       if (economics) economics.remove();
       if (factory) factory.remove();
@@ -434,6 +445,8 @@
     } else if (factory && economics && factory.previousElementSibling !== economics) {
       economics.parentNode.insertBefore(factory, economics.nextSibling);
     }
+
+    if (factory) mountGlobe(factory.querySelector(".conrad-globe"));
 
     // 4. Mount or reposition Roadmap / PESTLE
     if (!roadmap && factory) {
@@ -512,6 +525,122 @@
         }, 800);
       });
     }
+  }
+
+
+  // ── Contract globe ────────────────────────────────────────
+  var GLOBE_VER = "20261129c";
+  var globeInstance = null;
+  var globeObserver = null;
+  var globeVisHandler = null;
+  var globeKeyHandler = null;
+  var globeModulePromise = null;
+
+  function splitActors(str) {
+    return String(str || "").split(/,\s+(?![^()]*\))/).map(function(x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function disposeGlobe() {
+    if (globeObserver) { globeObserver.disconnect(); globeObserver = null; }
+    if (globeVisHandler) { document.removeEventListener("visibilitychange", globeVisHandler); globeVisHandler = null; }
+    if (globeKeyHandler) { document.removeEventListener("keydown", globeKeyHandler); globeKeyHandler = null; }
+    if (globeInstance) { globeInstance.dispose(); globeInstance = null; }
+  }
+
+  function loadGlobeModule() {
+    if (!globeModulePromise) {
+      var url = window.qualifyAssetUrl ? window.qualifyAssetUrl("/globe-engine.js?v=" + GLOBE_VER) : "./globe-engine.js?v=" + GLOBE_VER;
+      globeModulePromise = import(url);
+    }
+    return globeModulePromise;
+  }
+
+  function mountGlobe(root) {
+    if (!root || root.dataset.globeMounted === "1") return;
+    root.dataset.globeMounted = "1";
+    disposeGlobe();
+
+    var canvas = root.querySelector(".conrad-globe-canvas");
+    var stage = root.querySelector(".conrad-globe-stage");
+    var tip = root.querySelector(".conrad-globe-tip");
+    var items = {};
+    root.querySelectorAll(".conrad-globe-item").forEach(function(li) { items[li.getAttribute("data-region")] = li; });
+    var regions = (getBizData().pipeline.regions || []).map(function(r, i) {
+      return { id: r.id || ("r" + i), name: r.name, lat: r.lat, lng: r.lng };
+    }).filter(function(r) { return typeof r.lat === "number"; });
+    var nameById = {};
+    regions.forEach(function(r) { nameById[r.id] = r.name; });
+    var activeId = null;
+
+    function setOpen(id) {
+      Object.keys(items).forEach(function(k) {
+        var open = (k === id);
+        items[k].classList.toggle("is-active", open);
+        items[k].querySelector(".conrad-globe-row").setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    function select(id) {
+      if (!id || id === activeId) { clear(); return; }
+      activeId = id;
+      setOpen(id);
+      if (globeInstance) globeInstance.focusRegion(id);
+    }
+
+    function clear() {
+      activeId = null;
+      setOpen(null);
+      if (globeInstance) globeInstance.clearSelection();
+    }
+
+    Object.keys(items).forEach(function(k) {
+      var btn = items[k].querySelector(".conrad-globe-row");
+      btn.addEventListener("click", function() { select(k); });
+      btn.addEventListener("mouseenter", function() { if (globeInstance && !activeId) globeInstance.hoverId = k; });
+      btn.addEventListener("mouseleave", function() { if (globeInstance) globeInstance.hoverId = null; });
+    });
+
+    globeKeyHandler = function(e) {
+      if (e.key === "Escape" && activeId) clear();
+    };
+    document.addEventListener("keydown", globeKeyHandler);
+
+    loadGlobeModule().then(function(mod) {
+      if (!canvas.isConnected) return;
+      try {
+        globeInstance = new mod.GlobeScene(canvas, {
+          regions: regions,
+          onSelect: function(id) { select(id); },
+          onClear: clear,
+          onHover: function(id, x, y) {
+            if (!id) { tip.classList.remove("is-on"); return; }
+            var r = stage.getBoundingClientRect();
+            tip.textContent = nameById[id] || "";
+            tip.style.transform = "translate(" + Math.round(x - r.left + 14) + "px," + Math.round(y - r.top + 14) + "px)";
+            tip.classList.add("is-on");
+          },
+          onReady: function() { stage.classList.add("is-ready"); }
+        });
+      } catch (err) {
+        console.warn("[biz globe] WebGL unavailable", err);
+        root.classList.add("no-webgl");
+        return;
+      }
+      globeObserver = new IntersectionObserver(function(entries) {
+        if (globeInstance) globeInstance.setPaused(!entries[0].isIntersecting || document.hidden);
+      }, { threshold: 0.02 });
+      globeObserver.observe(stage);
+      globeVisHandler = function() {
+        if (!globeInstance) return;
+        var r = stage.getBoundingClientRect();
+        var onScreen = r.bottom > 0 && r.top < window.innerHeight;
+        globeInstance.setPaused(document.hidden || !onScreen);
+      };
+      document.addEventListener("visibilitychange", globeVisHandler);
+    }).catch(function(err) {
+      console.warn("[biz globe] failed to load engine", err);
+      root.classList.add("no-webgl");
+    });
   }
 
   window.ensureBizTrack = ensureBizTrack;
