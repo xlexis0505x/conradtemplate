@@ -36,8 +36,7 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
     assert card_box and card_box["width"] > 300, f"Expected evenly split card (>300px), got {card_box}"
 
     cards.first.scroll_into_view_if_needed()
-    page.wait_for_timeout(1000)
-    page.screenshot(path="/Users/williamy./.gemini/antigravity/brain/f768154a-60be-4577-88eb-598d13d957c6/scratch/variations_card_final.png")
+    page.wait_for_timeout(300)
 
     # Click the 3D dispenser preview on the card to open fullscreen cream modal
     var_preview.click()
@@ -79,8 +78,6 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
     assert "active" in (cartridge_btn.get_attribute("class") or "")
     detail_title = page.locator(".conrad-dispenser-part-detail-title").inner_text()
     assert "Reagent Cartridges" in detail_title
-
-    page.screenshot(path="/Users/williamy./.gemini/antigravity/brain/f768154a-60be-4577-88eb-598d13d957c6/scratch/dispenser_modal_cream.png")
 
     # Close modal
     page.locator("#conrad-dispenser-close").click()
