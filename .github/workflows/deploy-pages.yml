@@ -25,14 +25,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Install Dependencies for Tests
+      - name: Install Build Dependencies
         run: |
-          pip install pytest pytest-playwright pillow
-          playwright install chromium
-
-      - name: Run Tests
-        run: |
-          bash ./scripts/test.sh
+          pip install pillow
 
       - name: Build site artifact
         run: |

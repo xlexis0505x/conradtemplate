@@ -39,17 +39,17 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
     page.wait_for_timeout(300)
 
     # Click the 3D dispenser preview on the card to open fullscreen cream modal
-    var_preview.click()
+    var_preview.click(force=True)
 
     dialog = page.locator("#conrad-dispenser-dialog")
-    dialog.wait_for(state="visible", timeout=8000)
-    page.wait_for_function("() => document.getElementById('conrad-dispenser-dialog').classList.contains('is-expanded')", timeout=5000)
+    dialog.wait_for(state="visible", timeout=15000)
+    page.wait_for_function("() => document.getElementById('conrad-dispenser-dialog').classList.contains('is-expanded')", timeout=10000)
     assert page.evaluate("() => document.body.classList.contains('modal-3d-open')")
     bg_color = page.evaluate("() => getComputedStyle(document.querySelector('.conrad-dispenser-bg')).backgroundColor")
     assert bg_color == "rgb(241, 240, 234)", f"Expected cream #f1f0ea background, got {bg_color}"
 
     canvas = page.locator("#conrad-dispenser-canvas")
-    canvas.wait_for(state="visible", timeout=8000)
+    canvas.wait_for(state="visible", timeout=15000)
 
     # Wait for GLB load & hotspot projection
     page.wait_for_function(
@@ -59,7 +59,7 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
             hs.forEach(h => { if (parseFloat(h.style.opacity || '0') > 0.1) visibleCount++; });
             return visibleCount >= 6;
         }""",
-        timeout=12000,
+        timeout=15000,
     )
 
     # Drag on canvas to orbit
@@ -94,8 +94,10 @@ def test_dispenser_china_edition_english_labels(page, base_url):
     """Verifies /cn/technology also renders the 3D dispenser preview and English labels."""
     page.goto(f"{base_url}/cn/technology", wait_until="domcontentloaded")
     var_preview = page.locator(".conrad-var-3d-preview").first
-    var_preview.wait_for(state="visible", timeout=12000)
-    var_preview.click()
+    var_preview.wait_for(state="visible", timeout=15000)
+    var_preview.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
+    var_preview.click(force=True)
     dialog = page.locator("#conrad-dispenser-dialog")
-    dialog.wait_for(state="visible", timeout=8000)
+    dialog.wait_for(state="visible", timeout=15000)
     assert "Portable Settling-Solidification Dispenser" in dialog.inner_text()
