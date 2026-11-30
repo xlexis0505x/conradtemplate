@@ -372,9 +372,17 @@
           onClearSelection: resetUI,
           onReady: function(s) {
             s.setPaused(true);
-            // Preload crawler & cartridges models silently into the scene cache
-            s._loadModel(VARIANTS.crawler.modelUrl);
-            s._loadModel(VARIANTS.cartridges.modelUrl);
+            // Preload crawler & cartridges models during idle time so active model & UI stay responsive
+            var preloadOthers = function() {
+              if (!sceneInstance) return;
+              s._loadModel(VARIANTS.crawler.modelUrl);
+              s._loadModel(VARIANTS.cartridges.modelUrl);
+            };
+            if ("requestIdleCallback" in window) {
+              window.requestIdleCallback(preloadOthers, { timeout: 2500 });
+            } else {
+              setTimeout(preloadOthers, 1200);
+            }
             resolve(s);
           }
         });

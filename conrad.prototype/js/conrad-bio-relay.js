@@ -238,21 +238,30 @@
 
     if (canvas && !visibilityObserver) {
       if ('IntersectionObserver' in window) {
-        visibilityObserver = new IntersectionObserver(function (entries) {
-          var entry = entries[0];
-          if (!entry) return;
-          trackVisible = entry.isIntersecting;
-          if (trackVisible) {
-            if (!bioRelayScene && !sceneLoading) {
-              initBioRelayScene();
+        var armObserver = function () {
+          if (visibilityObserver || !isHomeRoute() || !document.contains(track)) return;
+          visibilityObserver = new IntersectionObserver(function (entries) {
+            var entry = entries[0];
+            if (!entry) return;
+            trackVisible = entry.isIntersecting;
+            if (trackVisible) {
+              if (!bioRelayScene && !sceneLoading) {
+                initBioRelayScene();
+              } else if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
+                bioRelayScene.setPaused(false);
+              }
             } else if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
-              bioRelayScene.setPaused(false);
+              bioRelayScene.setPaused(true);
             }
-          } else if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
-            bioRelayScene.setPaused(true);
-          }
-        }, { rootMargin: '400px 0px' });
-        visibilityObserver.observe(track);
+          }, { rootMargin: '250px 0px' });
+          visibilityObserver.observe(track);
+        };
+        // Defer 3D engine import until browser is idle so initial hero/CSS/app hydration isn't starved
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(armObserver, { timeout: 1500 });
+        } else {
+          setTimeout(armObserver, 350);
+        }
       } else {
         trackVisible = true;
         initBioRelayScene();

@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration (optional parallel deployment alongside GitHub Pages)
+# Build command: pip install pillow && python3 scripts/build_site.py --src conrad.prototype --out _site --base /
+name = "conrad-drunkeast"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "_site"

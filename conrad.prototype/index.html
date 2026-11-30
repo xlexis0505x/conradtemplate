@@ -322,7 +322,6 @@ function qualifyUrl(url) {
 <script defer src="js/conrad-dispenser.js?v=20261129n"></script>
 <script defer src="js/conrad-biz.js?v=20261129i"></script>
 <script defer src="js/conrad-about.js"></script>
-<link as="image" href="_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png?w=1280&amp;fit=min&amp;auto=format" rel="preload"/>
 <link as="script" fetchpriority="high" href="assets/js/app.xxLxEUxLu6.js" rel="preload"/>
 <script defer="" src="assets/js/app.xxLxEUxLu6.js">
 </script>
@@ -331,8 +330,6 @@ function qualifyUrl(url) {
   </script>
 <link href="assets/css/style.xxyRp41atV.css" rel="stylesheet"/>
 <link as="script" href="assets/js/lib/lenis.xxGyAE8JBT.min.js" rel="preload"/>
-<link as="fetch" crossorigin="anonymous" href="assets/shaders/compiled.xxHIrmrl9w.vs" rel="preload"/>
-<link as="fetch" crossorigin="anonymous" href="assets/data/uil.xxNQBSEHA6.json" rel="preload"/>
 <link as="font" crossorigin="anonymous" href="assets/fonts/HelveticaNowDisplay-Regular.xxKomsIKdj.woff2" rel="preload"/>
 <link as="font" crossorigin="anonymous" href="assets/fonts/HelveticaNowDisplay-Bold.xxk3ETk4bz.woff2" rel="preload"/>
 <link as="font" crossorigin="anonymous" href="assets/fonts/SpaceGrotesk-Latin.woff2" rel="preload"/>
@@ -348,12 +345,7 @@ function qualifyUrl(url) {
 </script>
 </head>
 <body>
-<div id="conrad-prepaint-hero" style="position:fixed;inset:0;background:#050505;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.4s cubic-bezier(0.16,1,0.3,1);pointer-events:none;">
-  <img src="_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png?w=1280&amp;fit=min&amp;auto=format"
-       alt="Deep-Sea Plume Abatement"
-       fetchpriority="high"
-       width="1280" height="720"
-       style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;pointer-events:none;">
+<div id="conrad-prepaint-hero" style="position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%, #0c2233 0%, #050a10 55%, #020305 100%);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.35s cubic-bezier(0.16,1,0.3,1);pointer-events:none;">
   <div style="position:relative;z-index:2;text-align:center;color:#ffffff;padding:0 24px;max-width:1000px;">
     <div style="font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:#8E9291;margin-bottom:14px;font-weight:600;">Autonomous In-Situ Benthic Safeguards</div>
     <h1 style="font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:clamp(32px,5.5vw,60px);font-weight:700;letter-spacing:-0.03em;margin:0;line-height:1.05;text-transform:uppercase;">Deep-Sea Environmental Safeguards</h1>
@@ -368,7 +360,7 @@ function qualifyUrl(url) {
     p.style.opacity = '0';
     setTimeout(function() {
       if (p && p.parentNode) p.parentNode.removeChild(p);
-    }, 450);
+    }, 380);
   }
   window.__dismissPrepaint = dismissPrepaint;
   var checkTimer = setInterval(function() {
@@ -376,14 +368,26 @@ function qualifyUrl(url) {
     var hasStageContent = stage && stage.children.length > 0;
     if (document.querySelector('.home-hero') || document.querySelector('#bio-relay-sticky') || hasStageContent) {
       clearInterval(checkTimer);
-      setTimeout(dismissPrepaint, 150);
+      setTimeout(dismissPrepaint, 120);
     }
   }, 40);
-  // Fail-safe timeout of 60s so users on slower mobile/CDN edges never see a premature black screen
+  // Dismiss shortly after DOMContentLoaded so the shell paints progressively instead of blocking on heavy bundles
+  function scheduleGracefulDismiss() {
+    setTimeout(function() {
+      clearInterval(checkTimer);
+      dismissPrepaint();
+    }, 1200);
+  }
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    scheduleGracefulDismiss();
+  } else {
+    document.addEventListener('DOMContentLoaded', scheduleGracefulDismiss);
+  }
+  // Hard fail-safe cap of 4s so slow connections never get stuck on the cover screen
   setTimeout(function() {
     clearInterval(checkTimer);
     dismissPrepaint();
-  }, 60000);
+  }, 4000);
 })();
 </script>
 <noscript>
@@ -441,5 +445,13 @@ function qualifyUrl(url) {
 <script type="application/ld+json">
    {"@context":"https://schema.org","@type":"WebPage","@id":"https://drunkeast.com/#webpage","url":"https://drunkeast.com/","name":"Home","isPartOf":{"@type":"WebSite","@id":"https://drunkeast.com/#website","name":"Deep-Sea Plume Mitigation & Environmental Safeguards","url":"https://drunkeast.com","publisher":{"@type":"Organization","@id":"https://drunkeast.com/#organization","name":"DRUNKEAST","url":"https://drunkeast.com","description":"DRUNKEAST develops deep-sea environmental safeguards and closed-loop subsea operations for marine preservation.","foundingDate":"2025-01-01","industry":"Marine Technology"}},"description":"DRUNKEAST develops deep-sea environmental safeguards and closed-loop subsea operations for marine preservation.","about":{"@type":"Organization","@id":"https://drunkeast.com/#organization","name":"DRUNKEAST","url":"https://drunkeast.com","description":"DRUNKEAST develops deep-sea environmental safeguards and closed-loop subsea operations for marine preservation."}}
   </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      var swUrl = window.qualifyAssetUrl ? window.qualifyAssetUrl('/sw.js') : './sw.js';
+      navigator.serviceWorker.register(swUrl).catch(function() {});
+    });
+  }
+</script>
 </body>
 </html>
