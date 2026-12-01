@@ -343,8 +343,79 @@ function qualifyUrl(url) {
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style>
+  #conrad-portrait-gate {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: radial-gradient(ellipse at 50% 35%, #0c2233 0%, #050a10 55%, #020305 100%);
+    color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 24px;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+  @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    #conrad-portrait-gate {
+      display: flex !important;
+    }
+    html, body {
+      overflow: hidden !important;
+    }
+  }
+  #conrad-portrait-gate.is-portrait-gated {
+    display: flex !important;
+  }
+  @keyframes conradRotatePhone {
+    0%, 20% { transform: rotate(0deg); }
+    45%, 75% { transform: rotate(-90deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .conrad-rotate-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    color: #01B1C7;
+    animation: conradRotatePhone 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+</style>
 </head>
 <body>
+<div id="conrad-portrait-gate" role="dialog" aria-modal="true" aria-label="Orientation Notice">
+  <svg class="conrad-rotate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
+    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+  </svg>
+  <div id="conrad-portrait-brand" style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#01B1C7;margin-bottom:14px;font-weight:600;">DRUNKEAST // VIEWPORT NOTICE</div>
+  <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.02em;margin:0 0 12px;line-height:1.15;text-transform:uppercase;max-width:340px;">Rotate to Landscape</h2>
+  <p style="font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.72);margin:0;max-width:320px;">Please rotate your phone to landscape orientation or view this experience on a personal computer.</p>
+</div>
+<script>
+(function() {
+  var gate = document.getElementById('conrad-portrait-gate');
+  var brandEl = document.getElementById('conrad-portrait-brand');
+  function syncPortraitGate() {
+    if (!gate) return;
+    var isChina = window.CONRAD_EDITION === 'china' || window.location.pathname.indexOf('/cn') === 0 || window.location.pathname.indexOf('/conradtemplate/cn') === 0 || window.location.search.indexOf('edition=china') !== -1;
+    if (brandEl) {
+      brandEl.textContent = (isChina ? 'POSEIDON' : 'DRUNKEAST') + ' // VIEWPORT NOTICE';
+    }
+    var isTouch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    var isPortrait = window.innerHeight > window.innerWidth;
+    if (isTouch && isPortrait) {
+      gate.classList.add('is-portrait-gated');
+    } else {
+      gate.classList.remove('is-portrait-gated');
+    }
+  }
+  syncPortraitGate();
+  window.addEventListener('orientationchange', function() { setTimeout(syncPortraitGate, 60); });
+  window.addEventListener('resize', syncPortraitGate);
+})();
+</script>
 <div id="conrad-prepaint-hero" style="position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%, #0c2233 0%, #050a10 55%, #020305 100%);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.35s cubic-bezier(0.16,1,0.3,1);pointer-events:none;">
   <div style="position:relative;z-index:2;text-align:center;color:#ffffff;padding:0 24px;max-width:1000px;">
     <div style="font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:#8E9291;margin-bottom:14px;font-weight:600;">Autonomous In-Situ Benthic Safeguards</div>
