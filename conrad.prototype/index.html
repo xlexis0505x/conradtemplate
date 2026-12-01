@@ -293,8 +293,8 @@ function qualifyUrl(url) {
             window.UIL_ID = 'conrad-challenge';
             window.USE_PUBLISHED_UIL_FOR_ENVS = [];
             window.ENABLE_UIL_CMS = false;
-            window.Module=function(module){if(!this._q)this._q=[];this._q.push(module)};
-            window.requireNative=window.require;window.require=function(module){return window.Module._q.find(m=>m.name===module)};
+            window.Module=function(module){if(!window.Module._q)window.Module._q=[];window.Module._q.push(module)};
+            window.requireNative=window.require;window.require=function(module){return (window.Module._q||[]).find(m=>m.name===module)};
 
             // Disable hacker text scrambler loop on bento cards (Option B)
             var _TA = null;
