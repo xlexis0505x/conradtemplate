@@ -3309,14 +3309,15 @@ video,
 .HomeHero {
   background-color: #010101 !important;
   min-height: 711px !important;
+  height: auto !important;
   position: relative !important;
 }
 
 .HomeHero .mediaWrapper {
   background-color: #010101 !important;
   width: 100% !important;
-  height: 711px !important;
-  min-height: 600px !important;
+  min-height: 711px !important;
+  height: auto !important;
   position: relative !important;
 }
 
@@ -3328,51 +3329,125 @@ video,
 }
 
 .conrad-home-hero-placeholder {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 711px !important;
+  background-color: #010101 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  z-index: 2 !important;
+}
+
+.conrad-hero-ocean-canvas {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  background-color: #010101 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  box-sizing: border-box !important;
-  z-index: 2 !important;
+  display: block !important;
+  pointer-events: none !important;
+  image-rendering: pixelated !important;
+  z-index: 1 !important;
 }
 
 .conrad-home-hero-inner {
+  position: relative !important;
+  z-index: 2 !important;
   width: 100% !important;
   max-width: 1440px !important;
   margin: 0 auto !important;
-  padding-top: 224px !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
+  padding: 168px 32px 64px !important;
   box-sizing: border-box !important;
+}
+
+.conrad-hero-kicker {
+  font-family: var(--font-kicker, monospace) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  margin-bottom: 20px !important;
+}
+
+.HomeHero h1.conrad-home-hero-title,
+.conrad-home-hero-title {
+  font-family: "Space Grotesk", HelveticaNowDisplay, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: clamp(2.35rem, 5.2vw, 72px) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  max-width: 980px !important;
+  margin: 0 0 24px 0 !important;
+  padding: 0 !important;
+  text-transform: none !important;
+}
+
+.conrad-hero-lead {
+  font-size: clamp(1rem, 1.35vw, 1.2rem) !important;
+  line-height: 1.55 !important;
+  color: #ffffff !important;
+  max-width: 640px !important;
+  margin: 0 0 36px 0 !important;
+}
+
+.conrad-hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin-bottom: 0 !important;
+}
+
+.conrad-hero-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 13px 24px !important;
+  background-color: #ffffff !important;
+  color: #010101 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-decoration: none !important;
+  border-radius: 2px !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.conrad-hero-btn:hover {
+  opacity: 0.88 !important;
+}
+
+.conrad-hero-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.conrad-hero-link:hover {
+  opacity: 0.8 !important;
 }
 
 @media (max-width: 768px) {
   .HomeHero,
-  .HomeHero .mediaWrapper {
-    height: 480px !important;
-    min-height: 440px !important;
+  .HomeHero .mediaWrapper,
+  .conrad-home-hero-placeholder {
+    min-height: 540px !important;
+    height: auto !important;
   }
   .conrad-home-hero-inner {
-    padding-top: 140px !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    padding: 120px 20px 48px !important;
   }
-}
-
-.conrad-home-hero-title {
-  font-family: "Space Grotesk", HelveticaNowDisplay, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: clamp(3rem, 7vw, 100px) !important;
-  font-weight: 700 !important;
-  line-height: 1.1 !important;
-  letter-spacing: -2px !important;
-  color: #ffffff !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-transform: none !important;
+  .conrad-hero-actions {
+    gap: 18px !important;
+  }
 }
 
 /* Neutral Monochrome Chip (No Blue Box, No Blue Font) */

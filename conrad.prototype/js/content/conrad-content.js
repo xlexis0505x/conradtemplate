@@ -449,18 +449,75 @@ window.Conrad = window.Conrad || {};
       v.remove();
     });
 
-    // 2. Home Hero Video Placeholder (Solid black background + white text, no AI background, no blue chip/font)
+    // 2. Clean Editorial Home Hero (Solid #010101, edition-aware typography, no video)
     var homeHero = document.querySelector(".HomeHero");
     if (homeHero) {
       homeHero.style.backgroundColor = "#010101";
       var mediaWrapper = homeHero.querySelector(".mediaWrapper");
       if (mediaWrapper) {
         mediaWrapper.querySelectorAll(".ResponsiveVideo, video, img, .conrad-video-placeholder").forEach(function(el) { el.remove(); });
-        if (!mediaWrapper.querySelector(".conrad-home-hero-placeholder")) {
+        var heroEdition = (Conrad && Conrad.isChina) ? "cn" : "en";
+        var existingHero = mediaWrapper.querySelector(".conrad-home-hero-placeholder");
+        if (!existingHero || existingHero.dataset.edition !== heroEdition) {
+          if (existingHero) existingHero.remove();
+
+          var heroKickerText = (Conrad && Conrad.content && Conrad.content.get("home.heroKicker")) || "ENVIRONMENTAL OCEAN ENGINEERING // 2026";
+          var heroTitleText = (Conrad && Conrad.content && Conrad.content.get("home.heroTitle")) || "Restoring the Abyss: Bio-Based Deep-Sea Plume Mitigation";
+          var heroLeadText = (Conrad && Conrad.content && Conrad.content.get("home.heroLead")) || "";
+
           var heroPlaceholder = document.createElement("div");
           heroPlaceholder.className = "conrad-home-hero-placeholder";
-          heroPlaceholder.innerHTML = '<div class="conrad-home-hero-inner"><h1 class="conrad-home-hero-title">HOME PAGE(placeholder)</h1></div>';
+          heroPlaceholder.dataset.edition = heroEdition;
+
+          var inner = document.createElement("div");
+          inner.className = "conrad-home-hero-inner";
+
+          var kicker = document.createElement("div");
+          kicker.className = "conrad-hero-kicker";
+          kicker.textContent = heroKickerText;
+
+          var title = document.createElement("h1");
+          title.className = "conrad-home-hero-title";
+          title.textContent = heroTitleText;
+
+          var lead = document.createElement("p");
+          lead.className = "conrad-hero-lead";
+          lead.textContent = heroLeadText;
+
+          var actions = document.createElement("div");
+          actions.className = "conrad-hero-actions";
+
+          var primaryBtn = document.createElement("a");
+          primaryBtn.className = "conrad-hero-btn";
+          primaryBtn.href = (typeof window.qualifyUrl === "function") ? window.qualifyUrl("/technology") : "/technology";
+          primaryBtn.textContent = "Explore Technology \u2192";
+
+          var secondaryLink = document.createElement("a");
+          secondaryLink.className = "conrad-hero-link";
+          secondaryLink.href = "#bio-relay-track";
+          secondaryLink.textContent = "View Bio-Relay \u2193";
+          secondaryLink.addEventListener("click", function(e) {
+            var target = document.getElementById("bio-relay-track");
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+
+          actions.appendChild(primaryBtn);
+          actions.appendChild(secondaryLink);
+
+          inner.appendChild(kicker);
+          inner.appendChild(title);
+          inner.appendChild(lead);
+          inner.appendChild(actions);
+          heroPlaceholder.appendChild(inner);
           mediaWrapper.appendChild(heroPlaceholder);
+          if (window.ConradHeroOcean && typeof window.ConradHeroOcean.mount === "function") {
+            window.ConradHeroOcean.mount(heroPlaceholder, homeHero);
+          }
+        } else if (window.ConradHeroOcean && typeof window.ConradHeroOcean.mount === "function") {
+          window.ConradHeroOcean.mount(existingHero, homeHero);
         }
       }
     }
