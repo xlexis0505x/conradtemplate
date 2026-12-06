@@ -43,6 +43,12 @@
 
     var email = (window.Conrad && Conrad.content && Conrad.content.get("about.contact.email")) || (isChina ? "teamposeidon@gmail.com" : "teamdrunkeast@gmail.com");
 
+    var qUrl = function(p) {
+      return (typeof window.qualifyUrl === "function") ? window.qualifyUrl(p) : p;
+    };
+    var dilemmaImg = qUrl("/assets/images/subsea/biz-01-plume-dilemma.jpg");
+    var approachImg = qUrl("/assets/images/subsea/biz-02-our-approach.jpg");
+
     var doctrineHTML = `
     <section id="conrad-biz-doctrine" class="conrad-biz-section">
       <div class="conrad-biz-inner">
@@ -61,10 +67,14 @@
               <li><strong>Broken Options:</strong> Models only watch plumes drift; synthetic PAM is toxic and fails in 35 ppt seawater.</li>
               <li><strong>Permit Gate:</strong> ISA and Cook Islands SBMA G09 require structured EIA and EMMP proof.</li>
             </ul>
+            <div class="doctrine-img-wrap">
+              <img src="${dilemmaImg}" alt="Uncontrolled Deep-Sea Particulate Plume" />
+              <span class="conrad-tech-credit">Photo: NOAA Photo Library (Public Domain)</span>
+            </div>
           </div>
 
           <div class="conrad-doctrine-card solution-card">
-            <div class="doctrine-badge">THE ${esc(brand)} APPROACH</div>
+            <div class="doctrine-badge">Our Approach</div>
             <h3 class="doctrine-title">Crawler-Released Bio-Flocculation</h3>
             <ul class="doctrine-list">
               <li><strong>3-Part Mix:</strong> Chitosan (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.chitosanRange) || "0–3 mg/L")}), starch (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.starchRange) || "0–120 mg/L")}), and bentonite (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.bentoniteRange) || "0–20% dry mass")}).</li>
@@ -72,7 +82,8 @@
               <li><strong>Clear Roles:</strong> Env teams use it, operators pay for it, and regulators set the bar.</li>
             </ul>
             <div class="doctrine-img-wrap">
-              <img src="${(typeof window.qualifyUrl === 'function') ? window.qualifyUrl((window.Conrad && Conrad.MEDIA && Conrad.MEDIA.collector) || '/assets/images/subsea/benthic-collector.jpg') : ((window.Conrad && Conrad.MEDIA && Conrad.MEDIA.collector) || '/assets/images/subsea/benthic-collector.jpg')}" alt="Deep-Sea Sediment Mitigation Operation" />
+              <img src="${approachImg}" alt="NOAA ROV Deep Discoverer Over Undisturbed Seabed" />
+              <span class="conrad-tech-credit">Photo: NOAA Ocean Exploration (Public Domain)</span>
             </div>
           </div>
         </div>
@@ -146,7 +157,6 @@
               ${pipelineRegions.map(function(r, idx) {
                 var num = "0" + (idx + 1);
                 var rid = esc(r.id || ("r" + idx));
-                var fit = (String(r.match || "").match(/\u2605/g) || []).length;
                 var ops = splitActors(r.actors);
                 return `
                 <li class="conrad-globe-item" data-region="${rid}">
@@ -160,7 +170,6 @@
                       <dl class="conrad-globe-facts">
                         ${r.jurisdiction ? `<div><dt>Framework</dt><dd>${esc(r.jurisdiction)}</dd></div>` : ""}
                         ${r.resource ? `<div><dt>Resource</dt><dd>${esc(r.resource)}</dd></div>` : ""}
-                        <div><dt>Product fit</dt><dd><span class="conrad-globe-dots" aria-label="${fit} of 5">${[1,2,3,4,5].map(function(n){ return '<i class="' + (n <= fit ? "on" : "") + '"></i>'; }).join("")}</span></dd></div>
                       </dl>
                       <div class="conrad-globe-ops-label">Operators &amp; sponsors</div>
                       <ul class="conrad-globe-ops">
@@ -256,44 +265,10 @@
     </section>
     `;
 
-    var roadmapHTML = `
-    <section id="conrad-biz-roadmap" class="conrad-biz-section">
-      <div class="conrad-biz-inner">
-        <div class="conrad-biz-header">
-          <div class="conrad-kicker">${biz.pestle.kicker ? esc(biz.pestle.kicker) : "04 // PESTLE STRATEGIC FRAMEWORK"}</div>
-          <h2 class="conrad-section-title">${biz.pestle.title ? esc(biz.pestle.title) : "Sovereign, Ecological &amp; Regulatory Drivers"}</h2>
-          <p class="conrad-section-lead">${biz.pestle.lead ? esc(biz.pestle.lead) : "A comprehensive macro-environmental evaluation anchoring our technology in legal frameworks, economic efficiency, and ocean preservation."}</p>
-        </div>
-
-        <div class="conrad-pestle-grid">
-          ${pestleFactors.map(function(item, idx) {
-            var num = "0" + (idx + 1);
-            return `
-              <div class="conrad-pestle-card">
-                <div class="pestle-card-header">
-                  <span class="pestle-num">${esc(num)} // ${esc(item.letter)}</span>
-                  <span class="pestle-factor-tag">${esc(item.name)}</span>
-                  ${item.stat ? `<span class="pestle-stat">${esc(item.stat)}</span>` : ""}
-                </div>
-                <div class="pestle-divider"></div>
-                <ul class="pestle-point-list">
-                  ${item.points.map(function(pt) {
-                    return `<li class="pestle-point-item"><span class="pestle-bullet">—</span><span>${esc(pt)}</span></li>`;
-                  }).join("")}
-                </ul>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </div>
-    </section>
-    `;
-
     return {
       doctrineHTML: doctrineHTML,
       economicsHTML: economicsHTML,
-      factoryHTML: factoryHTML,
-      roadmapHTML: roadmapHTML
+      factoryHTML: factoryHTML
     };
   }
 
@@ -327,14 +302,15 @@
 
     var richText = document.querySelector(".TwoColumnRichText");
     var header = document.querySelector(".ProductHeaderSlice");
-    if (!richText) return;
-    var anchor = richText;
+    var anchor = richText || header;
+    if (!anchor) return;
 
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
     var isChina = (activeEdition === "china");
 
-    // Update ProductHeaderSlice titles & details
+    // Update ProductHeaderSlice titles & lead text
     if (header) {
+      header.classList.add("conrad-biz-header-slice");
       var titleEl = header.querySelector("h1.titleWrapper span.title, .title");
       if (titleEl && titleEl.dataset.customizedEdition !== activeEdition) {
         titleEl.dataset.customizedEdition = activeEdition;
@@ -343,43 +319,28 @@
       var para = header.querySelector(".paragraph1");
       if (para && para.dataset.customizedEdition !== activeEdition) {
         para.dataset.customizedEdition = activeEdition;
-        para.innerHTML = isChina ? `
-          <p class="detail">Global Seabed Concessions Pipeline</p>
-          <p class="detail">In-Situ Plume Mitigation & Permitting</p>
-          <p class="detail">Commercialization & Market Strategy</p>
-        ` : `
-          <p class="detail">PACIFIC &amp; GLOBAL SEABED CONCESSIONS</p>
-          <p class="detail">IN-SITU PLUME MITIGATION &amp; SEABED LICENSING</p>
-          <p class="detail">COMMERCIAL LICENSING ROADMAP</p>
-        `;
+        para.innerHTML = "";
       }
       var paraHidden = header.querySelector(".paragraph1Hidden");
       if (paraHidden && paraHidden.dataset.customizedEdition !== activeEdition) {
         paraHidden.dataset.customizedEdition = activeEdition;
-        paraHidden.innerHTML = isChina ? `
-          <p class="detail" aria-hidden="true">Global Seabed Concessions Pipeline</p>
-          <p class="detail" aria-hidden="true">In-Situ Plume Mitigation & Permitting</p>
-          <p class="detail" aria-hidden="true">Commercialization & Market Strategy</p>
-        ` : `
-          <p class="detail" aria-hidden="true">PACIFIC &amp; GLOBAL SEABED CONCESSIONS</p>
-          <p class="detail" aria-hidden="true">IN-SITU PLUME MITIGATION &amp; SEABED LICENSING</p>
-          <p class="detail" aria-hidden="true">COMMERCIAL LICENSING ROADMAP</p>
-        `;
+        paraHidden.innerHTML = "";
+      }
+      var para2 = header.querySelector(".paragraph2");
+      if (para2 && para2.dataset.customizedEdition !== activeEdition) {
+        para2.dataset.customizedEdition = activeEdition;
+        para2.innerHTML = '<h5>Unlocking the Environmental License to Operate</h5><p>Autonomous In-Situ Sediment Control for Seabed Mining Concessions. Turning environmental compliance into a permitted, bankable commercial asset.</p>';
+      }
+      var para2Hidden = header.querySelector(".paragraph2Hidden");
+      if (para2Hidden && para2Hidden.dataset.customizedEdition !== activeEdition) {
+        para2Hidden.dataset.customizedEdition = activeEdition;
+        para2Hidden.innerHTML = '<h5 aria-hidden="true">Unlocking the Environmental License to Operate</h5><p aria-hidden="true">Autonomous In-Situ Sediment Control for Seabed Mining Concessions. Turning environmental compliance into a permitted, bankable commercial asset.</p>';
       }
     }
 
-    // Update TwoColumnRichText
+    // Hide legacy TwoColumnRichText if still present in DOM
     if (richText) {
-      var col1 = richText.querySelector(".column1 p, .column1");
-      if (col1 && col1.dataset.customizedEdition !== activeEdition) {
-        col1.dataset.customizedEdition = activeEdition;
-        col1.innerHTML = '<p class="detail">THE COMMERCIAL LICENSING MODEL</p>';
-      }
-      var col2 = richText.querySelector(".column2 p, .column2");
-      if (col2 && col2.dataset.customizedEdition !== activeEdition) {
-        col2.dataset.customizedEdition = activeEdition;
-        col2.innerHTML = '<p>Autonomous In-Situ Sediment Control for Seabed Mining Concessions. Turning environmental compliance into a permitted, bankable commercial asset.</p>';
-      }
+      richText.style.display = "none";
     }
 
     var needsRebuild = (currentMountedEdition !== activeEdition);
@@ -439,18 +400,11 @@
 
     if (factory) mountGlobe(factory.querySelector(".conrad-globe"));
 
-    // 4. Mount or reposition Roadmap / PESTLE
-    if (!roadmap && factory) {
-      var w4 = document.createElement("div");
-      w4.innerHTML = htmlBlocks.roadmapHTML;
-      roadmap = w4.firstElementChild;
-      factory.parentNode.insertBefore(roadmap, factory.nextSibling);
+    // Clean up removed PESTLE roadmap & diligence elements
+    if (roadmap) {
+      roadmap.remove();
       newlyMounted = true;
-    } else if (roadmap && factory && roadmap.previousElementSibling !== factory) {
-      factory.parentNode.insertBefore(roadmap, factory.nextSibling);
     }
-
-    // Clean up any lingering diligence elements
     var ctaModal = document.getElementById("conrad-biz-diligence");
     if (ctaModal) {
       ctaModal.remove();

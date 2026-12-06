@@ -105,35 +105,37 @@ def test_walk_alone_conveyor_modal(page, base_url):
 
 @pytest.mark.interactive
 def test_business_sections_and_footer_termination(page, base_url):
-    """Verify that /business cleanly renders sections 01-04, diligence 05 is removed, and footer terminates without gap."""
+    """Verify that /business cleanly renders sections 01-03, PESTLE 04 & diligence 05 are removed, and footer terminates without gap."""
     page.goto(f"{base_url}/business", wait_until="domcontentloaded")
 
     page.wait_for_selector("#conrad-prepaint-hero", state="hidden", timeout=12000)
     page.wait_for_selector(".LoaderView", state="hidden", timeout=12000)
 
-    # Verify sections 01 - 04 are mounted
+    # Verify sections 01 - 03 are mounted
     page.wait_for_selector("#conrad-biz-doctrine", timeout=12000)
     page.wait_for_selector("#conrad-biz-economics", timeout=12000)
     page.wait_for_selector("#conrad-biz-factory", timeout=12000)
-    page.wait_for_selector("#conrad-biz-roadmap", timeout=12000)
 
-    # Verify section 05 (diligence banner) and modal are removed
+    # Verify removed sections (PESTLE 04, diligence 05, modal) are absent
+    pestle_section = page.locator("#conrad-biz-roadmap")
+    assert pestle_section.count() == 0 or not pestle_section.is_visible()
+
     diligence_banner = page.locator("#conrad-biz-diligence")
     assert diligence_banner.count() == 0 or not diligence_banner.is_visible()
 
     diligence_modal = page.locator("#conrad-diligence-modal")
     assert diligence_modal.count() == 0 or not diligence_modal.is_visible()
 
-    # Verify clean gap between section 04 and footer
+    # Verify clean gap between section 03 and footer
     gap = page.evaluate("""() => {
-        const rm = document.getElementById("conrad-biz-roadmap");
+        const fac = document.getElementById("conrad-biz-factory");
         const footer = document.querySelector(".Footer");
-        if (!rm || !footer) return 999;
-        const rmRect = rm.getBoundingClientRect();
+        if (!fac || !footer) return 999;
+        const facRect = fac.getBoundingClientRect();
         const footerRect = footer.getBoundingClientRect();
-        return Math.abs(footerRect.top - rmRect.bottom);
+        return Math.abs(footerRect.top - facRect.bottom);
     }""")
-    assert gap < 120, f"Gap between section 04 and footer is too large: {gap}px"
+    assert gap < 120, f"Gap between section 03 and footer is too large: {gap}px"
 
 
 @pytest.mark.interactive

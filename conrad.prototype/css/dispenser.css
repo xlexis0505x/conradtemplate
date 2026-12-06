@@ -1,27 +1,61 @@
-/* Tighten technology page header, remove left sub-labels, widen lead text, align arrow, and pull cards up */
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) {
+/* Tighten technology & business page headers, remove left sub-labels, widen lead text, align arrow */
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice),
+.ProductHeaderSlice.conrad-biz-header-slice,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine),
+.ProductHeaderSlice:has(+ .TwoColumnRichText) {
   padding-bottom: 0 !important;
 }
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .textContainer {
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .textContainer,
+.ProductHeaderSlice.conrad-biz-header-slice .textContainer,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .textContainer,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .textContainer {
   padding-top: 10.5rem !important;
   padding-bottom: 0.75rem !important;
 }
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column1 {
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column1,
+.ProductHeaderSlice.conrad-biz-header-slice .column1,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column1,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column1 {
   display: none !important;
 }
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 {
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2,
+.ProductHeaderSlice.conrad-biz-header-slice .column2,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 {
   grid-column: 1 / 12 !important;
 }
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 .RichText {
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 .RichText,
+.ProductHeaderSlice.conrad-biz-header-slice .column2 .RichText,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2 .RichText,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 .RichText {
   width: 100% !important;
 }
 .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 .detail,
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 p {
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 p,
+.ProductHeaderSlice.conrad-biz-header-slice .column2 h5,
+.ProductHeaderSlice.conrad-biz-header-slice .column2 .detail,
+.ProductHeaderSlice.conrad-biz-header-slice .column2 p,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2 h5,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2 .detail,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2 p,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 h5,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 .detail,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 p {
   font-size: clamp(1.15rem, 1.45vw, 1.45rem) !important;
   line-height: 1.4 !important;
   text-transform: none !important;
 }
-.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column3 {
+.ProductHeaderSlice.conrad-biz-header-slice .column2 h5,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2 h5,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 h5 {
+  font-weight: 600 !important;
+  margin: 0 0 0.35rem !important;
+  color: #ffffff !important;
+}
+.ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column3,
+.ProductHeaderSlice.conrad-biz-header-slice .column3,
+.ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column3,
+.ProductHeaderSlice:has(+ .TwoColumnRichText) .column3 {
   grid-column: 12 / 13 !important;
   align-items: center !important;
   justify-content: flex-end !important;
@@ -31,13 +65,22 @@
   min-height: 0.75rem !important;
 }
 @media (max-width: 768px) {
-  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .textContainer {
+  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .textContainer,
+  .ProductHeaderSlice.conrad-biz-header-slice .textContainer,
+  .ProductHeaderSlice:has(~ #conrad-biz-doctrine) .textContainer,
+  .ProductHeaderSlice:has(+ .TwoColumnRichText) .textContainer {
     padding-top: 8.5rem !important;
   }
-  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2 {
+  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column2,
+  .ProductHeaderSlice.conrad-biz-header-slice .column2,
+  .ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column2,
+  .ProductHeaderSlice:has(+ .TwoColumnRichText) .column2 {
     grid-area: 1 / 1 / auto / 12 !important;
   }
-  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column3 {
+  .ProductHeaderSlice:has(+ .SpacerSlice + .ProductVariationsSlice) .column3,
+  .ProductHeaderSlice.conrad-biz-header-slice .column3,
+  .ProductHeaderSlice:has(~ #conrad-biz-doctrine) .column3,
+  .ProductHeaderSlice:has(+ .TwoColumnRichText) .column3 {
     grid-area: 1 / 12 / auto / 13 !important;
   }
 }
@@ -146,6 +189,16 @@ body.modal-3d-open .ProductVariationsSlice .ProductVariationsCard.is-modal-sourc
   padding: 0.1rem 0.32rem;
   border-radius: 2px;
   pointer-events: none;
+}
+
+/* Align bottom photos across both Business Doctrine cards */
+.conrad-doctrine-card .doctrine-list {
+  margin-bottom: 1.5rem !important;
+}
+.conrad-doctrine-card .doctrine-img-wrap {
+  margin-top: auto !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
 }
 
 /* === FULLSCREEN 3D MODAL WITH SMOOTH OPEN & CLOSE === */
