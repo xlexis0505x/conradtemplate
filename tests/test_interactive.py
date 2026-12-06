@@ -54,22 +54,13 @@ def test_tech_clean_lean_architecture(page, base_url):
 
 @pytest.mark.interactive
 def test_spec_matrix_filters(page, base_url):
-    """Verifies that clicking a tab in the Spec Matrix filters the rows correctly."""
+    """Verifies that the Spec Matrix displays all rows without filter tabs."""
     page.goto(f"{base_url}/technology", wait_until="domcontentloaded")
 
-    # Wait for the spec matrix tabs to be injected
-    page.wait_for_selector(".conrad-spec-tab[data-filter='sensing']", timeout=12000)
-
-    tab = page.locator(".conrad-spec-tab[data-filter='sensing']")
-    tab.scroll_into_view_if_needed()
-    tab.click()
-
-    # Check that sensing rows are visible and materials rows are hidden
-    sensing_row = page.locator(".conrad-spec-row[data-category='sensing']").first
-    materials_row = page.locator(".conrad-spec-row[data-category='materials']").first
-
-    sensing_row.wait_for(state="visible", timeout=5000)
-    materials_row.wait_for(state="hidden", timeout=5000)
+    page.wait_for_selector("#conrad-spec-table .conrad-spec-row", timeout=12000)
+    assert page.locator(".conrad-spec-tab").count() == 0, "Spec matrix filter tabs should be removed"
+    assert page.locator("#conrad-spec-table .conrad-spec-row").count() > 0, "Spec matrix rows should be visible"
+    assert page.locator(".conrad-spec-preview-panel").count() == 0, "Spec preview panel should be removed"
 
 
 @pytest.mark.interactive

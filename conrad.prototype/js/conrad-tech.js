@@ -59,28 +59,6 @@
           <div class="conrad-kicker">${escapeHTML(data.kicker)}</div>
           <h2 class="conrad-section-title">${escapeHTML(data.title)}</h2>
           <p class="conrad-section-lead">${escapeHTML(data.lead)}</p>
-          
-          <div class="conrad-spec-tabs" role="tablist">
-            ${data.tabs.map(function(t, idx) {
-              return `<button class="conrad-spec-tab ${idx === 0 ? 'active' : ''}" data-filter="${escapeHTML(t.filter)}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">${escapeHTML(t.label)}</button>`;
-            }).join("")}
-          </div>
-        </div>
-
-        <div class="conrad-spec-preview-panel">
-          ${data.schematics.map(function(s, idx) {
-            return `
-              <div class="conrad-schematic-card ${idx === 0 ? 'active' : ''}" data-schematic="${escapeHTML(s.schematic)}">
-                <div class="schematic-media-wrap">
-                  <img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.title)}" />
-                </div>
-                <div class="schematic-meta-row">
-                  <span class="meta-title">${escapeHTML(s.title)}</span>
-                  <span class="meta-tag">${escapeHTML(s.tag)}</span>
-                </div>
-              </div>
-            `;
-          }).join("")}
         </div>
 
         <div class="conrad-spec-table" id="conrad-spec-table">
@@ -177,10 +155,6 @@
       if (titleEl && titleEl.textContent !== "Autonomous Benthic Plume Mitigation Architecture") {
         titleEl.textContent = "Autonomous Benthic Plume Mitigation Architecture";
       }
-      var para = header.querySelector(".paragraph1 .detail, .paragraph1 p");
-      if (para && para.textContent.includes("AUTONOMOUS SUBSEA")) {
-        para.textContent = "Autonomous Subsea Plume Mitigation Architecture";
-      }
     }
 
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
@@ -210,7 +184,6 @@
       } else if (header && header.nextSibling) {
         header.parentNode.insertBefore(specMatrix, header.nextSibling);
       }
-      bindSpecTabs();
       newlyMounted = true;
     } else {
       if (qualities && specMatrix.nextElementSibling !== qualities && specMatrix !== qualities) {
@@ -238,86 +211,131 @@
       window.Conrad.ensureDispenserSection(true, specMatrix);
     }
 
+    applyTechPhotosAndCredits();
+
     if (newlyMounted && window.Global && Global.lenis) {
       Global.lenis.resize();
     }
   }
 
-  function bindSpecTabs() {
-    var tabs = document.querySelectorAll(".conrad-spec-tab");
-    var rows = document.querySelectorAll(".conrad-spec-row");
-    var schematics = document.querySelectorAll(".conrad-schematic-card");
+  var TECH_QUALITY_MEDIA = [
+    {
+      src: "/assets/images/subsea/tech-01-chitosan.jpg",
+      alt: "Chitosan biopolymer material for ternary bio-flocculant charge neutralisation",
+      credit: "Image: Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      src: "/assets/images/subsea/tech-02-nodules-rov.png",
+      alt: "ROV Deep Discoverer traversing a polymetallic nodule seafloor field",
+      credit: "Image: NOAA Ocean Exploration (Public Domain)"
+    },
+    {
+      src: "/assets/images/subsea/tech-03-ctd-rosette.jpg",
+      alt: "Oceanographic CTD rosette water sampler prepared for salinity and turbidity profiling",
+      credit: "Image: Ifremer / Wikimedia Commons (CC BY 4.0)"
+    },
+    {
+      src: "/assets/images/subsea/tech-04-okeanos-vessel.jpg",
+      alt: "NOAA Ship Okeanos Explorer conducting deep-sea research operations",
+      credit: "Image: NOAA Ocean Explorer (Public Domain)"
+    }
+  ];
 
-    tabs.forEach(function(tab) {
-      tab.addEventListener("click", function() {
-        if (tab.classList.contains("active")) return;
+  var TECH_APP_MEDIA = [
+    {
+      src: "/assets/images/subsea/tech-05-seabed-sediment.png",
+      alt: "Abyssal muddy seafloor sediment surveyed by ROV Deep Discoverer",
+      credit: "Image: NOAA Ocean Exploration (Public Domain)"
+    },
+    {
+      src: "/assets/images/subsea/tech-06-deep-discoverer.jpg",
+      alt: "ROV Deep Discoverer operating above sedimented deep-sea terrain",
+      credit: "Image: NOAA / Wikimedia Commons (CC BY-SA 2.0)"
+    }
+  ];
 
-        tabs.forEach(function(t) {
-          t.classList.remove("active");
-          t.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("active");
-        tab.setAttribute("aria-selected", "true");
-        var filter = tab.getAttribute("data-filter");
+  function swapImageAndCredit(container, mediaItem) {
+    if (!container || !mediaItem) return;
+    var targetSrc = (typeof window.qualifyAssetUrl === "function")
+      ? window.qualifyAssetUrl(mediaItem.src)
+      : mediaItem.src;
 
-        // 1. Crossfade schematic preview cards
-        schematics.forEach(function(card) {
-          if (card.getAttribute("data-schematic") === filter) {
-            card.classList.add("active");
-          } else {
-            card.classList.remove("active");
-          }
-        });
+    var figure = container.querySelector("figure.ResponsiveMedia") || (container.matches("figure") ? container : null);
+    var host = figure || container;
 
-        // 2. Filter spec rows with smooth staggered slide-in
-        var matchingRows = [];
-        var nonMatchingRows = [];
+    host.querySelectorAll(".conrad-video-placeholder, .ResponsiveVideo, video, picture source").forEach(function(el) {
+      el.remove();
+    });
 
-        rows.forEach(function(r) {
-          if (filter === "all" || r.getAttribute("data-category") === filter) {
-            matchingRows.push(r);
-          } else {
-            nonMatchingRows.push(r);
-          }
-        });
+    var img = host.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "ResponsiveImage loaded";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      img.style.display = "block";
+      host.appendChild(img);
+    }
 
-        // Instantly hide non-matching rows to eliminate dead space
-        nonMatchingRows.forEach(function(r) {
-          r.style.setProperty("display", "none", "important");
-          r.style.opacity = "0";
-        });
+    if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+    if (img.hasAttribute("data-src")) img.removeAttribute("data-src");
+    if (img.hasAttribute("data-srcset")) img.removeAttribute("data-srcset");
+    if (!img.src || !img.src.includes(mediaItem.src)) {
+      img.src = targetSrc;
+    }
+    if (mediaItem.alt) img.alt = mediaItem.alt;
 
-        // Reveal matching rows with staggered entrance
-        matchingRows.forEach(function(r) {
-          r.style.setProperty("display", "grid", "important");
-        });
-
-        if (window.gsap) {
-          gsap.killTweensOf(matchingRows);
-          gsap.fromTo(matchingRows, 
-            { opacity: 0, y: 8 },
-            { 
-              opacity: 1, 
-              y: 0, 
-              duration: 0.35, 
-              stagger: 0.035, 
-              ease: "power2.out",
-              clearProps: "transform"
-            }
-          );
-        } else {
-          matchingRows.forEach(function(r, index) {
-            setTimeout(function() {
-              r.style.opacity = "1";
-            }, index * 30);
-          });
+    if (!img.dataset.conradTechImgLocked) {
+      img.dataset.conradTechImgLocked = targetSrc;
+      new MutationObserver(function() {
+        if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+        if (img.dataset.conradTechImgLocked && !img.src.includes(mediaItem.src)) {
+          img.src = img.dataset.conradTechImgLocked;
         }
+      }).observe(img, { attributes: true, attributeFilter: ["src", "srcset"] });
+    }
 
-        if (window.Global && Global.lenis) {
-          Global.lenis.resize();
+    // Remove any stale credit outside figure
+    if (figure && container !== figure) {
+      container.querySelectorAll(":scope > .conrad-tech-credit").forEach(function(el) { el.remove(); });
+    }
+
+    var creditEl = host.querySelector(".conrad-tech-credit");
+    if (!creditEl) {
+      creditEl = document.createElement("div");
+      creditEl.className = "conrad-tech-credit";
+      host.appendChild(creditEl);
+    }
+    if (creditEl.textContent !== mediaItem.credit) {
+      creditEl.textContent = mediaItem.credit;
+    }
+  }
+
+  function applyTechPhotosAndCredits() {
+    var qualityWrappers = document.querySelectorAll(".ProductQualitiesSlice .ProductQualityContent .imageWrapper");
+    qualityWrappers.forEach(function(wrap, idx) {
+      if (idx < TECH_QUALITY_MEDIA.length) {
+        swapImageAndCredit(wrap, TECH_QUALITY_MEDIA[idx]);
+      }
+    });
+
+    var appBlocks = document.querySelectorAll(".ProductApplicationSlice .ProductApplicationBlock, .ProductApplicationSlice [data-block-index]");
+    if (!appBlocks.length) {
+      var appMedia = document.querySelectorAll(".ProductApplicationSlice .ResponsiveMedia");
+      appMedia.forEach(function(mediaEl, idx) {
+        if (idx < TECH_APP_MEDIA.length) {
+          swapImageAndCredit(mediaEl, TECH_APP_MEDIA[idx]);
         }
       });
-    });
+    } else {
+      appBlocks.forEach(function(block, idx) {
+        if (idx < TECH_APP_MEDIA.length) {
+          var mediaEl = block.querySelector(".ResponsiveMedia") || block.querySelector(".imageWrapper") || block;
+          swapImageAndCredit(mediaEl, TECH_APP_MEDIA[idx]);
+        }
+      });
+    }
   }
 
   window.ensureTechSections = ensureTechSections;
@@ -331,8 +349,12 @@
     var p = (window.getAppPath ? window.getAppPath() : window.location.pathname.replace(/\/$/, "")) || "/";
     var specMatrix = document.getElementById("conrad-tech-spec-matrix");
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
-    if (p.includes("technology") && (!specMatrix || currentMountedEdition !== activeEdition)) {
-      ensureTechSections();
+    if (p.includes("technology")) {
+      if (!specMatrix || currentMountedEdition !== activeEdition) {
+        ensureTechSections();
+      } else if (document.querySelector(".ProductQualitiesSlice .ProductQualityContent .imageWrapper:not(:has(.conrad-tech-credit)), .ProductApplicationSlice .ResponsiveMedia:not(:has(.conrad-tech-credit))")) {
+        applyTechPhotosAndCredits();
+      }
     }
   }
   setInterval(checkTechRoute, 150);

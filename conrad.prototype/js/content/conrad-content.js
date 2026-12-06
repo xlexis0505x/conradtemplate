@@ -607,26 +607,7 @@ window.Conrad = window.Conrad || {};
       }
     });
 
-    // 5. ProductQualitiesSlice (tab with video on /technology)
-    var qualitySlices = document.querySelectorAll(".ProductQualitiesSlice");
-    qualitySlices.forEach(function(slice) {
-      var imageWrappers = slice.querySelectorAll(".ProductQualityContent .imageWrapper");
-      imageWrappers.forEach(function(wrap) {
-        if (wrap.querySelector("video") || wrap.dataset.videoReplaced || wrap.closest(".ProductQualityContent[data-index='2']")) {
-          if (!wrap.querySelector(".conrad-video-placeholder")) {
-            wrap.querySelectorAll(".ResponsiveMedia, .ResponsiveVideo, video").forEach(function(el) { el.remove(); });
-            wrap.dataset.videoReplaced = "true";
-            var qNode = createPlaceholderNode(
-              "/assets/images/subsea/bento-03-adcp.jpg",
-              "Acoustic Doppler Telemetry Sensor Array",
-              "ACOUSTIC DOPPLER PROFILER // TELEMETRY STREAM",
-              "quality-placeholder"
-            );
-            wrap.appendChild(qNode);
-          }
-        }
-      });
-    });
+    // 5. ProductQualitiesSlice media is managed by conrad-tech.js on /technology
   }
 
   function syncEdition() {

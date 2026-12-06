@@ -37,50 +37,7 @@
         "metadata": null,
         "name": "Black"
       },
-      "column1": [
-        {
-          "_key": "f52e523340bf",
-          "_type": "block",
-          "children": [
-            {
-              "_key": "ce9b27318a26",
-              "_type": "span",
-              "marks": [],
-              "text": "Autonomous Subsea Plume Mitigation Architecture"
-            }
-          ],
-          "markDefs": [],
-          "style": "detail"
-        },
-        {
-          "_key": "920cc05b98e2",
-          "_type": "block",
-          "children": [
-            {
-              "_key": "e138c7ea33a8",
-              "_type": "span",
-              "marks": [],
-              "text": ""
-            }
-          ],
-          "markDefs": [],
-          "style": "normal"
-        },
-        {
-          "_key": "540189ead93b",
-          "_type": "block",
-          "children": [
-            {
-              "_key": "492d535ca959",
-              "_type": "span",
-              "marks": [],
-              "text": "[DRUNKEAST // SYSTEM ARCHITECTURE]"
-            }
-          ],
-          "markDefs": [],
-          "style": "detailElios"
-        }
-      ],
+      "column1": [],
       "column2": [
         {
           "_key": "9d33190a71e2",
@@ -320,111 +277,22 @@
           "media": [
             {
               "_key": "5a12c8737b48",
-              "_type": "videoWithMeta",
-              "alt": "Acoustic Doppler current profiler and optical backscatter sensor array verifying real-time benthic plume containment",
+              "_type": "imageWithMeta",
+              "alt": "Oceanographic CTD rosette water sampler prepared for salinity and turbidity profiling",
               "asset": {
-                "_id": "file-0de27f9b22dda6dc19eac77bb0abe07ea43e18e9-mp4",
-                "_type": "sanity.fileAsset",
-                "mimeType": "video/mp4",
-                "duration": 4.004,
-                "width": 864,
-                "height": 1080,
-                "optimized": [
-                  {
-                    "_key": "2dc7542986d6",
-                    "_type": "videoWithMeta",
-                    "asset": {
-                      "_id": "file-c074a9d63b8043ba10a589e765c606f16fed8983-mp4",
-                      "_type": "sanity.fileAsset",
-                      "mimeType": "video/mp4",
-                      "duration": 4.004,
-                      "width": 864,
-                      "height": 1080,
-                      "thumbnail": {
-                        "_type": "image",
-                        "asset": {
-                          "_ref": "image-bfe3e6c2432cc72e59087ed65392ff588c67c1ef-864x1080-png",
-                          "_type": "reference"
-                        }
-                      }
-                    }
+                "_id": "image-4ed92e43d440533df466e95897802ef7c288899d-2000x1501-jpg",
+                "_type": "sanity.imageAsset",
+                "mimeType": "image/jpeg",
+                "metadata": {
+                  "_type": "sanity.imageMetadata",
+                  "dimensions": {
+                    "_type": "sanity.imageDimensions",
+                    "aspectRatio": 1.3324450366422385,
+                    "height": 1501,
+                    "width": 2000
                   },
-                  {
-                    "_key": "619585d6d096",
-                    "_type": "videoWithMeta",
-                    "asset": {
-                      "_id": "file-27db5c4ad8a487398d3a17ed934bb1cc51a57099-mp4",
-                      "_type": "sanity.fileAsset",
-                      "mimeType": "video/mp4",
-                      "duration": 4.004,
-                      "width": 720,
-                      "height": 900,
-                      "thumbnail": {
-                        "_type": "image",
-                        "asset": {
-                          "_ref": "image-bfe3e6c2432cc72e59087ed65392ff588c67c1ef-864x1080-png",
-                          "_type": "reference"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "_key": "c385144b64e6",
-                    "_type": "videoWithMeta",
-                    "asset": {
-                      "_id": "file-52f529b0b3c449a675123d0e7c6dcbfa9a7cb039-mp4",
-                      "_type": "sanity.fileAsset",
-                      "mimeType": "video/mp4",
-                      "duration": 4.004,
-                      "width": 576,
-                      "height": 720,
-                      "thumbnail": {
-                        "_type": "image",
-                        "asset": {
-                          "_ref": "image-bfe3e6c2432cc72e59087ed65392ff588c67c1ef-864x1080-png",
-                          "_type": "reference"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "_key": "549153c69cde",
-                    "_type": "videoWithMeta",
-                    "asset": {
-                      "_id": "file-246c289ebd99beff5c9ba3fd1b088dd951681a8a-mp4",
-                      "_type": "sanity.fileAsset",
-                      "mimeType": "video/mp4",
-                      "duration": 4.004,
-                      "width": 384,
-                      "height": 480,
-                      "thumbnail": {
-                        "_type": "image",
-                        "asset": {
-                          "_ref": "image-bfe3e6c2432cc72e59087ed65392ff588c67c1ef-864x1080-png",
-                          "_type": "reference"
-                        }
-                      }
-                    }
-                  }
-                ],
-                "thumbnail": {
-                  "_type": "image",
-                  "asset": {
-                    "_id": "image-bfe3e6c2432cc72e59087ed65392ff588c67c1ef-864x1080-png",
-                    "_type": "sanity.imageAsset",
-                    "mimeType": "image/png",
-                    "metadata": {
-                      "_type": "sanity.imageMetadata",
-                      "dimensions": {
-                        "_type": "sanity.imageDimensions",
-                        "aspectRatio": 0.8,
-                        "height": 1080,
-                        "width": 864
-                      },
-                      "hasAlpha": false,
-                      "isOpaque": true
-                    }
-                  }
+                  "hasAlpha": false,
+                  "isOpaque": true
                 }
               }
             }
