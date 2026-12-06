@@ -149,7 +149,7 @@ window.Conrad = window.Conrad || {};
     telemetry: "/assets/images/subsea/bento-05-telemetry.jpg?v=20261206",
     offshoreSkid: "/assets/images/subsea/bento-06-offshore-skid.jpg?v=20261206",
     pressureVessel: "/assets/images/subsea/bento-07-pressure-vessel.jpg?v=20261206",
-    error404Bg: "/assets/images/subsea/error-404-subsea-bg.jpg",
+    error404Bg: "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206b",
     arsenalMinerals: "/assets/images/subsea/arsenal-01-minerals.jpg",
     arsenalFauna: "/assets/images/subsea/arsenal-02-fauna.jpg",
     arsenalCrawler: "/assets/images/subsea/arsenal-03-crawler.jpg",
@@ -362,11 +362,31 @@ window.Conrad = window.Conrad || {};
     var canvas = document.querySelector(".Container > canvas");
     if (fourOhFour) {
       document.body.classList.add("has-404");
-      fourOhFour.style.setProperty("background-image", "linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.7)), url('/assets/images/subsea/error-404-subsea-bg.jpg')", "important");
+      var rawErrBg = "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206b";
+      var errBgUrl = (typeof window.qualifyUrl === "function") ? window.qualifyUrl(rawErrBg) : rawErrBg;
+      fourOhFour.style.setProperty("background-image", "linear-gradient(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.34)), url('" + errBgUrl + "')", "important");
       fourOhFour.style.setProperty("background-size", "cover", "important");
       fourOhFour.style.setProperty("background-position", "center", "important");
       fourOhFour.style.setProperty("background-repeat", "no-repeat", "important");
       fourOhFour.style.setProperty("background-attachment", "fixed", "important");
+      var subtitleEl = fourOhFour.querySelector("p.subtitle");
+      if (subtitleEl && !fourOhFour.querySelector(".conrad-error-home-link")) {
+        var leftWrap = document.createElement("div");
+        leftWrap.className = "conrad-error-left";
+        subtitleEl.parentNode.insertBefore(leftWrap, subtitleEl);
+        leftWrap.appendChild(subtitleEl);
+        var homeLink = document.createElement("a");
+        homeLink.className = "conrad-error-home-link";
+        homeLink.href = (typeof window.qualifyUrl === "function") ? window.qualifyUrl("/") : "/";
+        homeLink.textContent = "Go to Home Page";
+        leftWrap.appendChild(homeLink);
+      }
+      if (!fourOhFour.querySelector(".conrad-error-credit")) {
+        var errCredit = document.createElement("div");
+        errCredit.className = "conrad-error-credit";
+        errCredit.textContent = "Photo: NOAA Ocean Exploration — Retriever Seamount (Public Domain)";
+        fourOhFour.appendChild(errCredit);
+      }
       if (canvas) {
         canvas.style.setProperty("display", "none", "important");
         canvas.style.setProperty("opacity", "0", "important");
