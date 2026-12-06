@@ -215,7 +215,8 @@
     var initBioRelayScene = function () {
       if (!canvas || bioRelayScene || sceneLoading || !isHomeRoute() || !document.contains(canvas)) return;
       sceneLoading = true;
-      var engineUrl = (window.qualifyAssetUrl ? window.qualifyAssetUrl('/bio-relay-engine.js?v=20261118b') : './bio-relay-engine.js?v=20261118b');
+      var ver = (window.Conrad && Conrad.ASSET_VER) || '20261206';
+      var engineUrl = (window.qualifyAssetUrl ? window.qualifyAssetUrl('/bio-relay-engine.js?v=' + ver) : './bio-relay-engine.js?v=' + ver);
       import(engineUrl).then(function (mod) {
         if (!isHomeRoute() || !document.contains(canvas)) {
           sceneLoading = false;

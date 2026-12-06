@@ -3,6 +3,7 @@
  */
 
 window.Conrad = window.Conrad || {};
+Conrad.ASSET_VER = "20261206";
 
 // ── Base & Route Path Normalizer ───────────────────────────
 window.getAppPath = function(pathname) {

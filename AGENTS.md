@@ -9,7 +9,7 @@ This document provides complete onboarding context, guardrails, architecture not
 This workspace hosts the **Conrad Challenge Prototype** (*Energy & Environment*: Deep-Sea Mining Sediment Plume Acoustic Suppression & Ternary Bio-Composite Mitigation) along with a separately cloned reference site:
 
 - **`conrad.prototype/` — Primary Platform (Active):**
-  - Client-side SPA with dual-edition branding, real-time Three.js WebGL 3D scrubbers (`bio-relay-engine.js`, `janus-engine.js`), interactive diagonal conveyor (`js/conrad-about.js`), technical spec matrix (`js/conrad-tech.js`), and 3-tier deployment pricing (`js/conrad-biz.js`).
+  - Client-side SPA with dual-edition branding, real-time Three.js WebGL 3D scrubbers (`bio-relay-engine.js`, `dispenser-engine.js`, `globe-engine.js`), interactive diagonal conveyor (`js/conrad-about.js`), technical spec matrix (`js/conrad-tech.js`), and 3-tier deployment pricing (`js/conrad-biz.js`).
   - **Global Edition:** Branded as **DRUNKEAST** (default on port `8087`).
   - **China Edition:** Branded as **POSEIDON** (toggled via header/footer edition pill, `/?edition=china`, `/cn/`, `--china`, or port `8088`).
 - **`CONRAD_DRUNKEAST_WEBSITE/` — Separate Cloned Repo (Reference / Independent):**
@@ -65,9 +65,10 @@ This workspace hosts the **Conrad Challenge Prototype** (*Energy & Environment*:
     2. **02:** Gelatinised plant-starch adsorption & shear reinforcement
     3. **03:** Fine-grained bentonite clay lamellae incorporation & pore-water expulsion
     4. **04:** Compacted floc settling onto the abyssal seabed & deposit stability
-- **`janus-engine.js` (`JanusScene`, mounted via `js/conrad-janus.js`):**
-  - Loads `models/reactor.glb` with `DRACOLoader`, applies custom `onBeforeCompile` shader wipe/glow patches, and renders an `InstancedMesh` globe (`data/us_population_points.json`).
-- **3D Models (`conrad.prototype/models/`):** `reactor.glb`, `seabed.glb`, `mineral_grains.glb`, `labels.glb`.
+- **`dispenser-engine.js` (`DispenserScene`, mounted by `js/conrad-dispenser.js`):**
+  - Interactive 3D product showcase on `/technology` (3-card layout: Portable Dispenser, Crawler-Mounted Subsea Dosing Module, Modular Reagent Cartridges) with live card previews and a fullscreen cream (`#f1f0ea`) inspection modal.
+  - Preloads and caches variants in `_sceneCache` using `DRACOLoader` + `window.qualifyAssetUrl()` (for `/conradtemplate/` & `/cn/` compatibility).
+- **3D Models (`conrad.prototype/models/`):** `reactor.glb`, `seabed.glb`, `mineral_grains.glb`, `labels.glb`, `dispenser.glb`, `crawler-dispenser.glb`, `cartridges.glb`.
 
 ### WebGL Smoothness & Performance Standards
 1. **In-Place Buffer Updates (Zero GC Churn):**
@@ -91,6 +92,21 @@ This workspace hosts the **Conrad Challenge Prototype** (*Energy & Environment*:
 7. **GLB Optimization & Blender 5 Offline Rendering (`scripts/render_cinema_v2.py`):**
    - Keep `.glb` assets minimal (e.g., `mineral_grains.glb` was reduced to ~1.7 KB) and prefer `InstancedMesh` over duplicated meshes.
    - In Blender 5 scripts: use the `channelbag` API for F-Curve noise (not legacy `fcurves`), use Hook empties for Bezier curve noise so `apply_brownian_noise` doesn't break handles, enable `use_raytracing = True` on EEVEE Next with `compositing_node_group`, and keep ambient seawater salt ions visible throughout rather than blinking them out.
+
+### Product Modelling, Studio Lighting & Interactive 3D UI Standards
+1. **Blender 5 Procedural Product Modelling (`scripts/build_dispenser.py`, `build_crawler_dispenser.py`, `build_cartridges.py`):**
+   - **Clean Silhouettes & Bevels:** Always apply smooth shading and angle-limited `BEVEL` modifiers (`segments=3`, `angle=30°`) on machined edges so studio soft-box highlights catch crisp metallic/polymer chamfers instead of razor-sharp CG edges.
+   - **Consistent Industrial PBR Palette:** Share calibrated materials across related assemblies (e.g., matte-to-satin anodized chassis `roughness ~0.40–0.45`, machined titanium `metallic: 0.90–0.92, roughness: 0.28–0.32`, dark steel `metallic: 0.85, roughness: 0.36`, brass fittings `metallic: 0.92, roughness: 0.25`, nitrile rubber `roughness: 0.78`, and `Coat Weight` clearcoat for reagent canisters) so multi-card lineups read as one cohesive hardware family.
+   - **Shared Sub-Assemblies & Scale:** Reuse exact sub-component geometry/proportions across variants (e.g., identical bayonet reagent cartridge geometry across the portable dispenser, rear crawler dosing module, and standalone cartridge lineup) rather than approximating different shapes.
+   - **Named `Anchor_*` Empties:** Author `Anchor_<partId>` empty nodes in Blender at exact part centers so Three.js projects 3D hotspots (`_scratchProj`) cleanly without hardcoded screen offsets.
+   - **Draco Compression:** Export `.glb` assets with `export_draco_mesh_compression_enable=True` (`level=6`) to keep rich mechanical models compact (~135–250 KB).
+2. **Studio Lighting, Tone Mapping & Grounding (`dispenser-engine.js`):**
+   - **Soft-Box PMREM Environment:** Build a procedural studio box with `MeshBasicMaterial` soft-box panels (key, right strip, rim strip, left kicker) and prefilter once via `THREE.PMREMGenerator.fromScene(envScene, 0.035)` into `scene.environment`, then immediately dispose the temporary `envScene` geometries/materials.
+   - **3-Point Key/Fill/Rim + ACES Filmic:** Pair `THREE.ACESFilmicToneMapping` (`toneMappingExposure = 1.05`, `SRGBColorSpace`) with a 3-point rig (warm key `2.2`, cool fill `0.95`, white rim `0.85`) and a subtle radial-gradient ground contact shadow plane (`rgba(18,20,24,0.62)` fading to `0`) so models feel physically grounded on the `#f1f0ea` backdrop.
+3. **Interactive Camera, Raycasting & Modal Transitions (`dispenser-engine.js`, `js/conrad-dispenser.js`):**
+   - **Smooth Orbit & Auto-Rotate Resume:** Damp `yaw`, `pitch`, `dist`, and `lookAt` in the RAF loop, pause auto-rotation when inspecting a part, and allow clicking either the active part button again or empty canvas whitespace (`THREE.Raycaster` miss) to clear selection (`onClearSelection`) and resume gentle auto-rotation.
+   - **Chamfered `clip-path` Continuity:** When expanding a chamfered card into a fullscreen modal, animate `.conrad-dispenser-bg` with a matching 5-vertex `polygon(...)` in `px` (computed from `--clip-path-width` / `--clip-path-height`) so Web Animations interpolates the top-right chamfer smoothly without a sharp rectangle corner poking out.
+   - **Synchronized Card Content Fade & Cloned Card Visibility:** Fade `.characteristicsContainer` and card titles (`opacity 0.24s ease` under `body.modal-3d-open .is-modal-source`) in sync with the header, and clear inline `opacity`/`transform` when cloning `InView`-animated cards so cloned variants never stay invisible.
 
 ---
 

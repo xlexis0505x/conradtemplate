@@ -12,7 +12,7 @@
 (function() {
   var TRANSITION_MS = 620;
   var TRANSITION_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-  var MODEL_VER = "20261129m";
+  var MODEL_VER = (window.Conrad && Conrad.ASSET_VER) || "20261206";
 
   var sceneInstance = null;          // shared fullscreen viewer scene
   var previewScenes = {};            // { portable: DispenserScene, crawler: DispenserScene }

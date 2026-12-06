@@ -9,15 +9,6 @@ import sys
 
 
 EXCLUDED_DIRS = {
-    "air",
-    "arsenal",
-    "land",
-    "lattice",
-    "news",
-    "sea",
-    "space",
-    "subterranean",
-    "infographic-fallback",
     "__pycache__",
 }
 

@@ -474,7 +474,7 @@
 
 
   // ── Contract globe ────────────────────────────────────────
-  var GLOBE_VER = "20261129c";
+  var GLOBE_VER = (window.Conrad && Conrad.ASSET_VER) || "20261206";
   var globeInstance = null;
   var globeObserver = null;
   var globeVisHandler = null;

@@ -149,7 +149,7 @@ window.Conrad = window.Conrad || {};
     telemetry: "/assets/images/subsea/bento-05-telemetry.jpg?v=20261206",
     offshoreSkid: "/assets/images/subsea/bento-06-offshore-skid.jpg?v=20261206",
     pressureVessel: "/assets/images/subsea/bento-07-pressure-vessel.jpg?v=20261206",
-    error404Bg: "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206b",
+    error404Bg: "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206",
     arsenalMinerals: "/assets/images/subsea/arsenal-01-minerals.jpg",
     arsenalFauna: "/assets/images/subsea/arsenal-02-fauna.jpg",
     arsenalCrawler: "/assets/images/subsea/arsenal-03-crawler.jpg",
@@ -362,7 +362,7 @@ window.Conrad = window.Conrad || {};
     var canvas = document.querySelector(".Container > canvas");
     if (fourOhFour) {
       document.body.classList.add("has-404");
-      var rawErrBg = "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206b";
+      var rawErrBg = "/assets/images/subsea/error-404-subsea-bg.jpg?v=20261206";
       var errBgUrl = (typeof window.qualifyUrl === "function") ? window.qualifyUrl(rawErrBg) : rawErrBg;
       fourOhFour.style.setProperty("background-image", "linear-gradient(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.34)), url('" + errBgUrl + "')", "important");
       fourOhFour.style.setProperty("background-size", "cover", "important");
