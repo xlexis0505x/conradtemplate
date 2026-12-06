@@ -215,9 +215,7 @@
     var initBioRelayScene = function () {
       if (!canvas || bioRelayScene || sceneLoading || !isHomeRoute() || !document.contains(canvas)) return;
       sceneLoading = true;
-      var ver = (window.Conrad && Conrad.ASSET_VER) || '20261206';
-      var engineUrl = (window.qualifyAssetUrl ? window.qualifyAssetUrl('/bio-relay-engine.js?v=' + ver) : './bio-relay-engine.js?v=' + ver);
-      import(engineUrl).then(function (mod) {
+      Conrad.loadEngine('/bio-relay-engine.js').then(function (mod) {
         if (!isHomeRoute() || !document.contains(canvas)) {
           sceneLoading = false;
           return;
@@ -239,10 +237,8 @@
       if ('IntersectionObserver' in window) {
         var armObserver = function () {
           if (visibilityObserver || !isHomeRoute() || !document.contains(track)) return;
-          visibilityObserver = new IntersectionObserver(function (entries) {
-            var entry = entries[0];
-            if (!entry) return;
-            trackVisible = entry.isIntersecting;
+          visibilityObserver = Conrad.ui.observeVisibility(track, function (visible) {
+            trackVisible = visible;
             if (trackVisible) {
               if (!bioRelayScene && !sceneLoading) {
                 initBioRelayScene();
@@ -253,7 +249,6 @@
               bioRelayScene.setPaused(true);
             }
           }, { rootMargin: '250px 0px' });
-          visibilityObserver.observe(track);
         };
         // Defer 3D engine import until browser is idle so initial hero/CSS/app hydration isn't starved
         if ('requestIdleCallback' in window) {

@@ -18,7 +18,7 @@ This workspace hosts the **Conrad Challenge Prototype** (*Energy & Environment*:
   - **Do not** merge, modify, or push this folder unless explicitly instructed by the user.
 - **`conrad website info/`:** Source design assets, logos, and business/innovation briefs.
 - **`scripts/`:** Automated test runner (`test.sh`) and Blender 5 offline render script (`render_cinema_v2.py`).
-- **`tests/`:** Pytest + Playwright end-to-end suite (`test_routing.py`, `test_interactive.py`, `test_editions.py`, `test_perf_health.py`, `test_server_fallback.py`, `test_server_video_range.py`, `test_ui_cleanups.py`).
+- **`tests/`:** Pytest + Playwright end-to-end suite (`test_routing.py`, `test_interactive.py`, `test_editions.py`, `test_biz_globe.py`, `test_dispenser.py`, `test_load_budget.py`, `test_perf_health.py`, `test_server_fallback.py`, `test_server_video_range.py`, `test_ui_cleanups.py`).
 - **`start.py`:** Multi-site local launcher (serves `conrad.prototype` on port `8087`).
 
 ### ⚠️ Strict Domain Boundary

@@ -105,7 +105,7 @@
 .ProductVariationsSlice .ProductVariationsCard[data-dispenser-variant="cartridges"] {
   opacity: 1 !important;
   transform: none !important;
-  visibility: visible !important;
+  visibility: inherit !important;
 }
 
 /* Hide immediately in CSS so neither title nor submarine flashes before JS mounts */

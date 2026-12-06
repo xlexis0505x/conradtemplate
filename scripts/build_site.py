@@ -22,11 +22,7 @@ ALLOWED_ROOT_JSON = {
     "400.json",
 }
 
-UNUSED_LIB_FILES = {
-    "sanity.BzxcjWhO.esm.js",
-    "algolia.RtFWnwuB.esm.js",
-    "three.min.js",
-}
+UNUSED_LIB_FILES = set()
 
 
 def collect_active_external_assets(src: str):

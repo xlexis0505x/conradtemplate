@@ -203,7 +203,7 @@ window.generateContactHTML = function(kicker, leadText) {
       return acronym.map(function(item, idx) {
         var num = idx + 1;
         var stageStr = (num < 10 ? "0" + num : num) + " // " + item.word.toUpperCase();
-        var imgPath = (typeof window.qualifyUrl === "function") ? window.qualifyUrl(item.image) : item.image;
+        var imgPath = Conrad.util.qualifyUrl(item.image);
         return {
           letter: item.letter,
           stage: stageStr,
@@ -837,7 +837,9 @@ window.generateContactHTML = function(kicker, leadText) {
       return;
     }
 
-    var hero = document.querySelector(".PageHero");
+    var rootPv = (window.Conrad && Conrad.claimPageView) ? Conrad.claimPageView("/about") : document;
+    if (!rootPv) return;
+    var hero = rootPv.querySelector(".PageHero");
     if (!hero) return;
 
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
@@ -856,9 +858,7 @@ window.generateContactHTML = function(kicker, leadText) {
     }
     function syncAboutHeroImage(heroEl) {
       if (!heroEl) return;
-      var aboutHeroPath = (typeof window.qualifyUrl === "function")
-        ? window.qualifyUrl("/assets/images/subsea/about-hero-rov.jpg")
-        : "/assets/images/subsea/about-hero-rov.jpg";
+      var aboutHeroPath = Conrad.util.qualifyUrl("/assets/images/subsea/about-hero-rov.jpg");
       var sources = heroEl.querySelectorAll("picture source");
       sources.forEach(function(s) {
         if (s.getAttribute("srcset") !== aboutHeroPath) {

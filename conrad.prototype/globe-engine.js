@@ -48,8 +48,9 @@ export class GlobeScene {
     this.paused = false;
     this.ready = false;
     this.rafId = null;
-    this.reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    this.isCoarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const env = window.Conrad && window.Conrad.env;
+    this.reduceMotion = env ? env.prefersReducedMotion() : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    this.isCoarse = env ? env.isCoarsePointer() : !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
     this.width = canvas.clientWidth || 800;
     this.height = canvas.clientHeight || 600;

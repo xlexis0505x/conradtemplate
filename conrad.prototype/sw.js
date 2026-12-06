@@ -1,4 +1,4 @@
-const CACHE_NAME = 'conrad-static-v1';
+const CACHE_NAME = 'conrad-static-v2';
 const IMMUTABLE_PREFIXES = ['/assets/', '/_external/', '/models/', '/draco/', '/data/'];
 
 self.addEventListener('install', (event) => {

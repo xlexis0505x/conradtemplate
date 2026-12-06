@@ -166,8 +166,7 @@
 
   function loadEngineModule() {
     if (!engineModulePromise) {
-      var url = window.qualifyAssetUrl ? window.qualifyAssetUrl("/dispenser-engine.js?v=" + MODEL_VER) : "./dispenser-engine.js?v=" + MODEL_VER;
-      engineModulePromise = import(url).then(function(mod) { engineMod = mod; return mod; });
+      engineModulePromise = Conrad.loadEngine("/dispenser-engine.js", MODEL_VER).then(function(mod) { engineMod = mod; return mod; });
     }
     return engineModulePromise;
   }
@@ -706,7 +705,7 @@
       if (previewObserver) previewObserver.observe(c);
       syncPreviewPause();
     }).catch(function(err) {
-      console.warn("[dispenser] Preview load failed for " + variantKey + ":", err);
+      Conrad.util.warn("[dispenser] Preview load failed for " + variantKey + ":", err);
     });
   }
 
@@ -727,8 +726,9 @@
   }
 
   function mountVariationsPreview() {
-    var grid = document.querySelector(".ProductVariationsSlice .grid-container");
-    var portableCard = document.querySelector(".ProductVariationsSlice .ProductVariationsCard");
+    var rootPv = (window.Conrad && Conrad.getActivePageView) ? Conrad.getActivePageView() : document;
+    var grid = rootPv.querySelector(".ProductVariationsSlice .grid-container");
+    var portableCard = rootPv.querySelector(".ProductVariationsSlice .ProductVariationsCard");
     if (!portableCard || !grid) return;
 
     // 1. Setup left card (Portable Dispenser)
@@ -743,11 +743,15 @@
     syncCardChamfers();
     requestAnimationFrame(syncCardChamfers);
 
-    mountPreviewScene("portable");
-    mountPreviewScene("crawler");
-    mountPreviewScene("cartridges");
+    // Stagger 3D preview initialization so route fade-in stays smooth
+    var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 60); };
+    idle(function() {
+      if (!document.getElementById(VARIANTS.portable.canvasId)) return;
+      mountPreviewScene("portable");
+      setTimeout(function() { mountPreviewScene("crawler"); }, 90);
+      setTimeout(function() { mountPreviewScene("cartridges"); }, 180);
+    }, { timeout: 250 });
 
-    var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 600); };
     idle(function() { warmModal(); }, { timeout: 2500 });
   }
 
@@ -783,6 +787,7 @@
       cleanupDispenser();
       return;
     }
+    if (window.Conrad && Conrad.claimPageView && !Conrad.claimPageView("/technology")) return;
     var legacySec = document.getElementById("conrad-dispenser-section");
     if (legacySec) legacySec.remove();
 

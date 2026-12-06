@@ -39,7 +39,7 @@
   z-index: 1 !important;
   display: block !important;
   opacity: 1 !important;
-  visibility: visible !important;
+  visibility: inherit !important;
   pointer-events: none !important;
   background-color: #020407 !important;
 }

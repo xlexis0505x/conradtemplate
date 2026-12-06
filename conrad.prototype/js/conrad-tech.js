@@ -4,20 +4,7 @@
  */
 
 (function() {
-  const charsToReplace = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    "'": '&#39;',
-    '"': '&quot;'
-  };
-
-  function escapeHTML(str) {
-    if (str == null) return '';
-    return String(str).replace(/[&<>'"]/g, function(tag) {
-      return charsToReplace[tag] || tag;
-    });
-  }
+  var escapeHTML = Conrad.util.escapeHTML;
 
   function getTechData() {
     var globalTech = (window.Conrad && Conrad.CONTENT_GLOBAL && Conrad.CONTENT_GLOBAL.tech) || {};
@@ -143,9 +130,11 @@
       p3d.remove();
       p3d = null;
     }
-    var variations = document.querySelector(".ProductVariationsSlice");
-    var header = document.querySelector(".ProductHeaderSlice");
-    var qualities = document.querySelector(".ProductQualitiesSlice");
+    var rootPv = (window.Conrad && Conrad.claimPageView) ? Conrad.claimPageView("/technology") : document;
+    if (!rootPv) return;
+    var variations = rootPv.querySelector(".ProductVariationsSlice");
+    var header = rootPv.querySelector(".ProductHeaderSlice");
+    var qualities = rootPv.querySelector(".ProductQualitiesSlice");
 
     var anchor = qualities || p3d || variations || header;
     if (!anchor) return;
@@ -256,9 +245,7 @@
 
   function swapImageAndCredit(container, mediaItem) {
     if (!container || !mediaItem) return;
-    var targetSrc = (typeof window.qualifyAssetUrl === "function")
-      ? window.qualifyAssetUrl(mediaItem.src)
-      : mediaItem.src;
+    var targetSrc = Conrad.util.qualifyAssetUrl(mediaItem.src);
 
     var figure = container.querySelector("figure.ResponsiveMedia") || (container.matches("figure") ? container : null);
     var host = figure || container;

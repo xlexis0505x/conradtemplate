@@ -96,7 +96,7 @@
       var rect = container.getBoundingClientRect();
       var w = Math.max(1, Math.floor(rect.width));
       var h = Math.max(1, Math.floor(rect.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = (window.Conrad && Conrad.env) ? Conrad.env.maxPixelRatio() : Math.min(window.devicePixelRatio || 1, 2);
 
       if (w === state.width && h === state.height && dpr === state.dpr) return;
       state.width = w;
@@ -168,14 +168,13 @@
       state.resizeObserver.observe(container);
     }
 
-    if (typeof IntersectionObserver !== "undefined") {
-      state.intersectionObserver = new IntersectionObserver(function (entries) {
-        state.visible = !!(entries[0] && entries[0].isIntersecting);
+    if (window.Conrad && Conrad.ui) {
+      state.intersectionObserver = Conrad.ui.observeVisibility(container, function (visible) {
+        state.visible = visible;
         if (state.visible && !document.hidden && !state.destroyed && !state.rafId) {
           state.rafId = requestAnimationFrame(tick);
         }
       }, { threshold: 0.01 });
-      state.intersectionObserver.observe(container);
     }
 
     function tick(now) {

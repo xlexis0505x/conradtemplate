@@ -5,15 +5,7 @@
 
 (function() {
 
-  function esc(str) {
-    if (str == null) return "";
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
+  var esc = Conrad.util.escapeHTML;
 
   function getBizData() {
     var globalBiz = (window.Conrad && Conrad.CONTENT_GLOBAL && Conrad.CONTENT_GLOBAL.biz) || {};
@@ -43,9 +35,7 @@
 
     var email = (window.Conrad && Conrad.content && Conrad.content.get("about.contact.email")) || (isChina ? "teamposeidon@gmail.com" : "teamdrunkeast@gmail.com");
 
-    var qUrl = function(p) {
-      return (typeof window.qualifyUrl === "function") ? window.qualifyUrl(p) : p;
-    };
+    var qUrl = Conrad.util.qualifyUrl;
     var dilemmaImg = qUrl("/assets/images/subsea/biz-01-plume-dilemma.jpg");
     var approachImg = qUrl("/assets/images/subsea/biz-02-our-approach.jpg");
 
@@ -288,6 +278,7 @@
     var ctaModal = document.getElementById("conrad-biz-diligence");
 
     if (!onBiz) {
+      if (bizDisposer) { bizDisposer.dispose(); bizDisposer = null; }
       disposeGlobe();
       if (doctrine) doctrine.remove();
       if (economics) economics.remove();
@@ -300,8 +291,10 @@
       return;
     }
 
-    var richText = document.querySelector(".TwoColumnRichText");
-    var header = document.querySelector(".ProductHeaderSlice");
+    var rootPv = (window.Conrad && Conrad.claimPageView) ? Conrad.claimPageView("/business") : document;
+    if (!rootPv) return;
+    var richText = rootPv.querySelector(".TwoColumnRichText");
+    var header = rootPv.querySelector(".ProductHeaderSlice");
     var anchor = richText || header;
     if (!anchor) return;
 
@@ -398,7 +391,19 @@
       economics.parentNode.insertBefore(factory, economics.nextSibling);
     }
 
-    if (factory) mountGlobe(factory.querySelector(".conrad-globe"));
+    if (factory && !globeInstance) {
+      var globeRoot = factory.querySelector(".conrad-globe");
+      if (globeRoot) {
+        var scheduleGlobe = function() {
+          if (isBizRoute() && document.contains(globeRoot)) mountGlobe(globeRoot);
+        };
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(scheduleGlobe, { timeout: 250 });
+        } else {
+          setTimeout(scheduleGlobe, 80);
+        }
+      }
+    }
 
     // Clean up removed PESTLE roadmap & diligence elements
     if (roadmap) {
@@ -418,7 +423,12 @@
     }
   }
 
+  var bizDisposer = null;
+
   function bindModalEvents() {
+    if (bizDisposer) bizDisposer.dispose();
+    bizDisposer = Conrad.createDisposer();
+
     var openBtn = document.getElementById("conrad-open-diligence-btn");
     var closeBtn = document.getElementById("conrad-close-modal-btn");
     var backdrop = document.getElementById("conrad-modal-backdrop");
@@ -426,47 +436,29 @@
     var form = document.getElementById("conrad-diligence-form");
     var success = document.getElementById("diligence-success-msg");
 
-    function openModal() {
-      if (modal) {
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
-    }
-
-    function closeModal() {
-      if (modal) {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-      }
-    }
-
-    if (openBtn) openBtn.addEventListener("click", openModal);
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    if (backdrop) backdrop.addEventListener("click", closeModal);
-
-    window.addEventListener("keydown", function(e) {
-      if (e.key === "Escape" && modal && modal.classList.contains("open")) {
-        closeModal();
-      }
+    var modalCtrl = Conrad.ui.bindModal({
+      modal: modal,
+      openBtn: openBtn,
+      closeBtn: closeBtn,
+      backdrop: backdrop,
+      disposer: bizDisposer
     });
+    var closeModal = modalCtrl.close;
 
     if (form) {
-      form.addEventListener("submit", function(e) {
+      bizDisposer.listen(form, "submit", function(e) {
         e.preventDefault();
         var submitBtn = document.getElementById("diligence-submit-btn");
-        var isChina = (window.Conrad && Conrad.isChina);
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.innerText = "VERIFYING CREDENTIALS...";
         }
-        setTimeout(function() {
+        bizDisposer.timeout(function() {
           if (success) success.style.display = "block";
           if (submitBtn) {
             submitBtn.innerText = "REQUEST SUBMITTED";
           }
-          setTimeout(closeModal, 2500);
+          bizDisposer.timeout(closeModal, 2500);
         }, 800);
       });
     }
@@ -494,8 +486,7 @@
 
   function loadGlobeModule() {
     if (!globeModulePromise) {
-      var url = window.qualifyAssetUrl ? window.qualifyAssetUrl("/globe-engine.js?v=" + GLOBE_VER) : "./globe-engine.js?v=" + GLOBE_VER;
-      globeModulePromise = import(url);
+      globeModulePromise = Conrad.loadEngine("/globe-engine.js", GLOBE_VER);
     }
     return globeModulePromise;
   }
@@ -567,14 +558,13 @@
           onReady: function() { stage.classList.add("is-ready"); }
         });
       } catch (err) {
-        console.warn("[biz globe] WebGL unavailable", err);
+        Conrad.util.warn("[biz globe] WebGL unavailable", err);
         root.classList.add("no-webgl");
         return;
       }
-      globeObserver = new IntersectionObserver(function(entries) {
-        if (globeInstance) globeInstance.setPaused(!entries[0].isIntersecting || document.hidden);
+      globeObserver = Conrad.ui.observeVisibility(stage, function(visible) {
+        if (globeInstance) globeInstance.setPaused(!visible || document.hidden);
       }, { threshold: 0.02 });
-      globeObserver.observe(stage);
       globeVisHandler = function() {
         if (!globeInstance) return;
         var r = stage.getBoundingClientRect();
@@ -583,7 +573,7 @@
       };
       document.addEventListener("visibilitychange", globeVisHandler);
     }).catch(function(err) {
-      console.warn("[biz globe] failed to load engine", err);
+      Conrad.util.warn("[biz globe] failed to load engine", err);
       root.classList.add("no-webgl");
     });
   }
@@ -597,12 +587,19 @@
   var lastBizRoute = null;
   function checkBizRoute() {
     var p = (window.getAppPath ? window.getAppPath() : window.location.pathname.replace(/\/$/, "")) || "/";
-    var richText = document.querySelector(".TwoColumnRichText");
-    var header = document.querySelector(".ProductHeaderSlice");
+    if (p !== lastBizRoute) {
+      lastBizRoute = p;
+      ensureBizTrack();
+      return;
+    }
+    if (!isBizRoute()) return;
+    if (window.Conrad && Conrad.isTransitioning && Conrad.isTransitioning()) return;
+    var rootPv = (window.Conrad && Conrad.getActivePageView) ? Conrad.getActivePageView() : document;
+    var richText = rootPv.querySelector(".TwoColumnRichText");
+    var header = rootPv.querySelector(".ProductHeaderSlice");
     var doctrine = document.getElementById("conrad-biz-doctrine");
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
-    if (p !== lastBizRoute || ((richText || header) && !doctrine) || (doctrine && currentMountedEdition !== activeEdition)) {
-      lastBizRoute = p;
+    if (((richText || header) && !doctrine) || (doctrine && currentMountedEdition !== activeEdition)) {
       ensureBizTrack();
     }
   }

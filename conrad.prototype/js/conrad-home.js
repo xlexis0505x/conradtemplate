@@ -3,15 +3,7 @@
  */
 
 (function() {
-  function escapeHTML(str) {
-    if (str == null) return "";
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  var escapeHTML = Conrad.util.escapeHTML;
 
   var DEFAULT_SUB_DATA = [
     {
@@ -122,8 +114,8 @@
 
     var cardImg = card.querySelector("img");
     var imgSrc = (cardImg && (cardImg.currentSrc || cardImg.src)) || data.image;
-    if (typeof window.qualifyUrl === "function" && imgSrc) {
-      imgSrc = window.qualifyUrl(imgSrc);
+    if (imgSrc) {
+      imgSrc = Conrad.util.qualifyUrl(imgSrc);
     }
 
     var BENTO_CREDITS = [
@@ -358,7 +350,7 @@
         }
         var imgEl = card.querySelector("img");
         if (imgEl && data.image) {
-          var targetImg = (typeof window.qualifyUrl === "function") ? window.qualifyUrl(data.image) : data.image;
+          var targetImg = Conrad.util.qualifyUrl(data.image);
           card.querySelectorAll("picture source").forEach(function(srcEl) { srcEl.remove(); });
           if (!imgEl.src || !imgEl.src.includes(data.image) || imgEl.hasAttribute("srcset")) {
             imgEl.removeAttribute("srcset");

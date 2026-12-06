@@ -66,7 +66,8 @@ export class DispenserScene {
 
     this.width = options.width || canvas.clientWidth || window.innerWidth;
     this.height = options.height || canvas.clientHeight || window.innerHeight;
-    this.isCoarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const env = window.Conrad && window.Conrad.env;
+    this.isCoarse = env ? env.isCoarsePointer() : !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
