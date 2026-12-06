@@ -267,33 +267,49 @@
       el.remove();
     });
 
-    var img = host.querySelector("img");
-    if (!img) {
-      img = document.createElement("img");
-      img.className = "ResponsiveImage loaded";
-      img.style.width = "100%";
-      img.style.height = "100%";
-      img.style.objectFit = "cover";
-      img.style.display = "block";
-      host.appendChild(img);
+    var imgs = container.querySelectorAll("img");
+    if (!imgs.length) {
+      var newImg = document.createElement("img");
+      newImg.className = "ResponsiveImage loaded";
+      newImg.style.width = "100%";
+      newImg.style.height = "100%";
+      newImg.style.objectFit = "cover";
+      newImg.style.display = "block";
+      host.appendChild(newImg);
+      imgs = [newImg];
     }
 
-    if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
-    if (img.hasAttribute("data-src")) img.removeAttribute("data-src");
-    if (img.hasAttribute("data-srcset")) img.removeAttribute("data-srcset");
-    if (!img.src || !img.src.includes(mediaItem.src)) {
-      img.src = targetSrc;
-    }
-    if (mediaItem.alt) img.alt = mediaItem.alt;
+    imgs.forEach(function(img) {
+      if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+      if (img.hasAttribute("data-src")) img.removeAttribute("data-src");
+      if (img.hasAttribute("data-srcset")) img.removeAttribute("data-srcset");
+      if (!img.src || !img.src.includes(mediaItem.src)) {
+        img.src = targetSrc;
+      }
+      if (mediaItem.alt) img.alt = mediaItem.alt;
 
-    if (!img.dataset.conradTechImgLocked) {
-      img.dataset.conradTechImgLocked = targetSrc;
+      if (!img.dataset.conradTechImgLocked) {
+        img.dataset.conradTechImgLocked = targetSrc;
+        new MutationObserver(function() {
+          if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+          if (img.dataset.conradTechImgLocked && !img.src.includes(mediaItem.src)) {
+            img.src = img.dataset.conradTechImgLocked;
+          }
+        }).observe(img, { attributes: true, attributeFilter: ["src", "srcset"] });
+      }
+    });
+
+    if (!container.dataset.conradTechHostObserved) {
+      container.dataset.conradTechHostObserved = "true";
       new MutationObserver(function() {
-        if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
-        if (img.dataset.conradTechImgLocked && !img.src.includes(mediaItem.src)) {
-          img.src = img.dataset.conradTechImgLocked;
+        var curImgs = container.querySelectorAll("img");
+        for (var j = 0; j < curImgs.length; j++) {
+          if (!curImgs[j].src || !curImgs[j].src.includes(mediaItem.src)) {
+            swapImageAndCredit(container, mediaItem);
+            break;
+          }
         }
-      }).observe(img, { attributes: true, attributeFilter: ["src", "srcset"] });
+      }).observe(container, { childList: true, subtree: true });
     }
 
     // Remove any stale credit outside figure
@@ -313,14 +329,15 @@
   }
 
   function applyTechPhotosAndCredits() {
-    var qualityWrappers = document.querySelectorAll(".ProductQualitiesSlice .ProductQualityContent .imageWrapper");
-    qualityWrappers.forEach(function(wrap, idx) {
-      if (idx < TECH_QUALITY_MEDIA.length) {
+    var qualityContents = document.querySelectorAll(".ProductQualitiesSlice .ProductQualityContent");
+    qualityContents.forEach(function(contentEl, idx) {
+      var wrap = contentEl.querySelector(".imageWrapper");
+      if (wrap && idx < TECH_QUALITY_MEDIA.length) {
         swapImageAndCredit(wrap, TECH_QUALITY_MEDIA[idx]);
       }
     });
 
-    var appBlocks = document.querySelectorAll(".ProductApplicationSlice .ProductApplicationBlock, .ProductApplicationSlice [data-block-index]");
+    var appBlocks = document.querySelectorAll(".ProductApplicationSlice .ProductApplicationBlock");
     if (!appBlocks.length) {
       var appMedia = document.querySelectorAll(".ProductApplicationSlice .ResponsiveMedia");
       appMedia.forEach(function(mediaEl, idx) {
@@ -330,8 +347,10 @@
       });
     } else {
       appBlocks.forEach(function(block, idx) {
-        if (idx < TECH_APP_MEDIA.length) {
-          var mediaEl = block.querySelector(".ResponsiveMedia") || block.querySelector(".imageWrapper") || block;
+        // Remove any stray direct-child img if previously injected before .ResponsiveMedia mounted
+        block.querySelectorAll(":scope > img").forEach(function(stray) { stray.remove(); });
+        var mediaEl = block.querySelector(".ResponsiveMedia");
+        if (mediaEl && idx < TECH_APP_MEDIA.length) {
           swapImageAndCredit(mediaEl, TECH_APP_MEDIA[idx]);
         }
       });
@@ -352,8 +371,22 @@
     if (p.includes("technology")) {
       if (!specMatrix || currentMountedEdition !== activeEdition) {
         ensureTechSections();
-      } else if (document.querySelector(".ProductQualitiesSlice .ProductQualityContent .imageWrapper:not(:has(.conrad-tech-credit)), .ProductApplicationSlice .ResponsiveMedia:not(:has(.conrad-tech-credit))")) {
-        applyTechPhotosAndCredits();
+      } else {
+        var mediaNodes = document.querySelectorAll(".ProductQualitiesSlice .ProductQualityContent .imageWrapper, .ProductApplicationSlice .ResponsiveMedia");
+        for (var i = 0; i < mediaNodes.length; i++) {
+          var nodeImgs = mediaNodes[i].querySelectorAll("img");
+          var hasWrongImg = nodeImgs.length === 0;
+          for (var j = 0; j < nodeImgs.length; j++) {
+            if (!nodeImgs[j].src || !nodeImgs[j].src.includes("/assets/images/subsea/tech-")) {
+              hasWrongImg = true;
+              break;
+            }
+          }
+          if (!mediaNodes[i].querySelector(".conrad-tech-credit") || hasWrongImg) {
+            applyTechPhotosAndCredits();
+            break;
+          }
+        }
       }
     }
   }
