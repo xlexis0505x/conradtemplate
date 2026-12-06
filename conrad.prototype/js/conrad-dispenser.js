@@ -46,21 +46,21 @@
       kicker: "01 // PORTABLE CARRIER · BENCH & FIELD PROTOTYPE",
       title: "Portable Settling-Solidification Dispenser",
       specs: {
-        "OPERATIONAL DEPTH": "Bench & Coastal Trials (Portable Sled · Anodized Pressure Envelope)",
-        "DISCHARGE VELOCITY": "< 0.3 m/s (Downward Flared Wake Dispersion Nozzle)",
-        "TURBIDITY REDUCTION": "> 85% Suspended Solids Settlement (35 ppt Seawater Trials)",
-        "ACOUSTIC MONITORING": "Optical & Acoustic Turbidity Pod (Real-Time Settling Feedback)",
-        "DOSING CHEMISTRY": "Ternary Bio-Composite (Chitosan · Plant Starch · Bentonite)",
-        "REGULATORY STANDARDS": "ISA Draft Exploitation Reg. 44 & EMMP Compliance Baseline"
+        "CAD ENVELOPE": "557 × 525 × 336 mm (Portable Sled · Anodized Shell)",
+        "OPERATIONAL SCOPE": "Bench & Coastal Jar-Test Carrier",
+        "DISCHARGE VELOCITY": "< 0.3 m/s (Downward Flared Dispersion Nozzle)",
+        "TURBIDITY & SETTLING": "Bench Validation Pending (35 ppt Seawater Protocol)",
+        "DOSING CHEMISTRY": "Chitosan (0–3 mg/L) · Plant Starch (0–120 mg/L) · Bentonite (0–20%)",
+        "REGULATORY TARGET": "ISA Draft Exploitation Reg. 44 & SBMA G09 Baseline"
       },
       parts: [
-        { id: "housing", label: "Sealed Housing", desc: "Graphite anodised shell with a gasketed lid, latch hardware and a rubber-footed sled frame for portable bench or deck deployment." },
-        { id: "cartridges", label: "Reagent Cartridges", desc: "Three modular quick-swap reservoirs housing chitosan biopolymer, gelatinised plant starch, and fine bentonite clay." },
-        { id: "pump", label: "Metering Pumps", desc: "Tri-channel ratio dosing ports maintaining exact stoichiometric feed rates into the manifold." },
-        { id: "mix", label: "Rapid-Mix Chamber", desc: "High-shear inline vortex chamber initiating immediate charge neutralisation and polymer bridging." },
-        { id: "nozzle", label: "Dispersion Nozzle", desc: "Downward flared wake-dispersion outlet engineered to seed suspended sediment plumes evenly." },
-        { id: "sensor", label: "Turbidity Sensor", desc: "Optical/acoustic sensor pod providing real-time closed-loop feedback on plume density and settling response." },
-        { id: "handle", label: "Carry Handle", desc: "Rubberised bridge handle on steel mounts for single-operator field transport and deck handling." }
+        { id: "housing", label: "Sealed Housing", desc: "Anodised shell with gasketed lid and rubber-footed bench sled." },
+        { id: "cartridges", label: "Reagent Cartridges", desc: "Three quick-swap canisters for chitosan, plant starch, and bentonite." },
+        { id: "pump", label: "Metering Pumps", desc: "Tri-channel dosing ports holding exact feed ratios." },
+        { id: "mix", label: "Rapid-Mix Chamber", desc: "Inline vortex chamber for fast charge binding and bridging." },
+        { id: "nozzle", label: "Dispersion Nozzle", desc: "Flared outlet seeding disturbed sediment plumes evenly." },
+        { id: "sensor", label: "Turbidity Sensor", desc: "Optical/acoustic pod tracking plume density and settling." },
+        { id: "handle", label: "Carry Handle", desc: "Rubberised bridge handle for single-operator field handling." }
       ]
     },
     crawler: {
@@ -71,21 +71,21 @@
       kicker: "02 // CRAWLER CARRIER · 6,000 M SUBSEA MODULE",
       title: "Crawler-Mounted Subsea Dosing Module",
       specs: {
-        "OPERATIONAL DEPTH": "Up to 6,000 m (Hydrostatic Titanium & Anodized Alloy Frame)",
-        "DISCHARGE VELOCITY": "< 0.3 m/s (5-Port Wide-Span Benthic Wake Diffuser Bar)",
-        "TURBIDITY REDUCTION": "> 85% Suspended Solids Settlement (In-Situ Plume Seeding)",
-        "ACOUSTIC MONITORING": "75 kHz / 300 kHz Dual ADCP Array (4-Beam Plume Telemetry)",
-        "DOSING CHEMISTRY": "High-Capacity Reagent Cartridges (Chitosan · Starch · Bentonite)",
-        "REGULATORY STANDARDS": "ISO Crawler Saddle Mount · ROV Wet-Mate Umbilical Ready"
+        "CAD ENVELOPE": "828 × 512 × 496 mm (Rear Crawler Saddle Module)",
+        "TARGET DEPTH": "Up to 6,000 m (Titanium & Anodized Alloy Frame)",
+        "DISCHARGE VELOCITY": "< 0.3 m/s (5-Port Wide-Span Wake Diffuser Bar)",
+        "TURBIDITY & SETTLING": "In-Plume Seeding (Bench Validation Pending)",
+        "ACOUSTIC MONITORING": "75 kHz / 300 kHz Dual ADCP + Optical Turbidity Pod",
+        "DOSING CHEMISTRY": "High-Capacity Cartridges (Chitosan · Starch · Bentonite)"
       },
       parts: [
-        { id: "chassis", label: "Mining Crawler", desc: "Tracked deep-sea polymetallic-nodule mining crawler carrying the rear-mounted settling-solidification dosing module directly over its discharge wake." },
-        { id: "tanks", label: "Reagent Cartridges", desc: "Three high-capacity quick-swap reagent cartridges housing chitosan biopolymer, gelatinised plant starch, and fine bentonite clay." },
-        { id: "pumps", label: "Dosing Manifold", desc: "Tri-channel high-pressure subsea positive-displacement manifold with proportional solenoids and stainless feed headers." },
-        { id: "intake", label: "Wake Vortex Mixer", desc: "Inline crawler exhaust shroud with bolted titanium coupler flange and static vortex ribs for rapid polymer dispersion." },
-        { id: "diffuser", label: "Benthic Diffuser Bar", desc: "Wide-span 5-port titanium diffuser bar engineered to seed disturbed seabed wakes evenly below 0.3 m/s." },
-        { id: "adcp", label: "Dual ADCP Array", desc: "75 kHz / 300 kHz 4-beam acoustic Doppler and optical turbidity sensor array for closed-loop dosing control." },
-        { id: "umbilical", label: "ROV Bail & Umbilical", desc: "Dual titanium ROV recovery arches paired with a wet-mateable power and fiber-optic telemetry bulkhead junction." }
+        { id: "chassis", label: "Mining Crawler", desc: "Tracked nodule crawler carrying the dosing module over its discharge wake." },
+        { id: "tanks", label: "Reagent Cartridges", desc: "Three high-capacity bayonet canisters for chitosan, starch, and bentonite." },
+        { id: "pumps", label: "Dosing Manifold", desc: "Tri-channel subsea manifold with proportional solenoids and stainless headers." },
+        { id: "intake", label: "Wake Vortex Mixer", desc: "Inline exhaust shroud with static vortex ribs for fast dispersion." },
+        { id: "diffuser", label: "Benthic Diffuser Bar", desc: "5-port titanium bar seeding disturbed wakes below 0.3 m/s." },
+        { id: "adcp", label: "Dual ADCP Array", desc: "75 / 300 kHz acoustic Doppler and turbidity array for dosing feedback." },
+        { id: "umbilical", label: "ROV Bail & Umbilical", desc: "Dual titanium recovery arches with wet-mate power and fiber junction." }
       ]
     },
     cartridges: {
@@ -96,17 +96,17 @@
       kicker: "03 // CONSUMABLE PAYLOAD · TERNARY BIO-COMPOSITE",
       title: "Modular Reagent Cartridges",
       specs: {
-        "OPERATIONAL DEPTH": "Up to 6,000 m (Pressure-Compensated Bayonet Canisters)",
-        "DISCHARGE VELOCITY": "Stoichiometric Feed (0–3 mg/L · 0–120 mg/L · 0–20%)",
-        "TURBIDITY REDUCTION": "> 85% Suspended Solids Settlement (Ternary Floc Synergy)",
-        "ACOUSTIC MONITORING": "Calibration Sight-Rings & Automated Level Telemetry",
+        "CAD ENVELOPE": "164 × 444 × 164 mm per Bayonet Canister",
+        "DOSAGE SWEEP": "0–3 mg/L Chitosan · 0–120 mg/L Starch · 0–20% Bentonite",
+        "TURBIDITY & SETTLING": "Bench Jar-Test Protocol (Pending Lab Data)",
+        "SALINITY CALIBRATION": "0, 10, 20, and 35 ppt Artificial Seawater",
         "DOSING CHEMISTRY": "Chitosan Biopolymer · Gelatinised Starch · Bentonite Clay",
-        "REGULATORY STANDARDS": "100% Biodegradable Marine-Safe · Quick-Swap Bayonet Lock"
+        "SAFETY PROFILE": "Bio-Derived & Natural Clay · No Synthetic Acrylamide"
       },
       parts: [
-        { id: "chitosan", label: "Chitosan Biopolymer", desc: "Positively charged marine biopolymer ([X mg/L]; 0–3 mg/L test range) neutralising fine sediment surface charge and initiating polymer bridging in 35 ppt seawater." },
-        { id: "starch", label: "Gelatinised Plant Starch", desc: "Biodegradable plant-starch chain reinforcement ([Y mg/L]; 0–120 mg/L test range) strengthening floc shear resistance under turbulent bottom currents." },
-        { id: "bentonite", label: "Bentonite Clay", desc: "Fine natural silicate mineral lamellae ([Z%] dry sediment mass; 0–20% test range) weighting flocs, expelling pore water and accelerating seabed settling." }
+        { id: "chitosan", label: "Chitosan Biopolymer", desc: "Marine biopolymer (0–3 mg/L) binding fine clay in 35 ppt seawater." },
+        { id: "starch", label: "Gelatinised Plant Starch", desc: "Plant starch (0–120 mg/L) holding flocs together in bottom currents." },
+        { id: "bentonite", label: "Bentonite Clay", desc: "Natural clay (0–20% dry mass) weighting flocs for faster settling." }
       ]
     }
   };

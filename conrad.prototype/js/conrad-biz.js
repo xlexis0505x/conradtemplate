@@ -57,22 +57,22 @@
             <div class="doctrine-badge">THE UNMITIGATED PLUME DILEMMA</div>
             <h3 class="doctrine-title">Uncontrolled Sediment Dispersion</h3>
             <ul class="doctrine-list">
-              <li><strong>Fragile Benthic Impact:</strong> Mining crawlers disturb fine abyssal sediment that can spread hundreds of kilometres, clogging filter feeders and driving a 37% drop in seabed animal abundance within tracks (Nature E&amp;E, 2025).</li>
-              <li><strong>Ineffective Current Options:</strong> Passive predictive models track plumes without physically removing sediment, while conventional industrial synthetic flocculants are toxic to marine life and fail in 35 ppt seawater.</li>
-              <li><strong>Regulatory Bottleneck:</strong> ISA environmental rules and Cook Islands SBMA G09 guidelines require structured EIS and EMMP proof before commercial exploitation can proceed.</li>
+              <li><strong>Benthic Impact:</strong> Crawlers kick up plumes that cut track fauna by 37% (Nature E&amp;E, 2025).</li>
+              <li><strong>Broken Options:</strong> Models only watch plumes drift; synthetic PAM is toxic and fails in 35 ppt seawater.</li>
+              <li><strong>Permit Gate:</strong> ISA and Cook Islands SBMA G09 require structured EIA and EMMP proof.</li>
             </ul>
           </div>
 
           <div class="conrad-doctrine-card solution-card">
-            <div class="doctrine-badge">THE ${esc(brand)} BIO-FLOCCULANT MODEL</div>
-            <h3 class="doctrine-title">Crawler-Released Ternary Bio-Flocculation</h3>
+            <div class="doctrine-badge">THE ${esc(brand)} APPROACH</div>
+            <h3 class="doctrine-title">Crawler-Released Bio-Flocculation</h3>
             <ul class="doctrine-list">
-              <li><strong>Clean Three-Material Formulation:</strong> Chitosan ([X mg/L]), plant-based starch ([Y mg/L]), and bentonite ([Z%]) bind fine suspended particles directly upon crawler release, reducing turbidity by [A%] and raising settling speed by [F%].</li>
-              <li><strong>Cost-Effective Viability:</strong> Estimated treatment cost of [$M / m³] delivers [O%] savings compared with conventional methods ([$N / m³]), saving [$R] per year at [Q m³] treated volume.</li>
-              <li><strong>Clear Industry Ecosystem:</strong> Mining engineers and environmental teams use our treatment, licensed operators and marine contractors finance purchases, and regulators (SBMA, NES, ISA) set environmental compliance standards.</li>
+              <li><strong>3-Part Mix:</strong> Chitosan (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.chitosanRange) || "0–3 mg/L")}), starch (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.starchRange) || "0–120 mg/L")}), and bentonite (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.bentoniteRange) || "0–20% dry mass")}).</li>
+              <li><strong>Lower Overhead:</strong> Natural feedstocks avoid 13k–50k+ RMB/ton synthetic PAM and dosing skids.</li>
+              <li><strong>Clear Roles:</strong> Env teams use it, operators pay for it, and regulators set the bar.</li>
             </ul>
             <div class="doctrine-img-wrap">
-              <img src="${(typeof window.qualifyUrl === 'function') ? window.qualifyUrl('/assets/images/subsea/benthic-collector.jpg') : '/assets/images/subsea/benthic-collector.jpg'}" alt="Deep-Sea Sediment Mitigation Operation" />
+              <img src="${(typeof window.qualifyUrl === 'function') ? window.qualifyUrl((window.Conrad && Conrad.MEDIA && Conrad.MEDIA.collector) || '/assets/images/subsea/benthic-collector.jpg') : ((window.Conrad && Conrad.MEDIA && Conrad.MEDIA.collector) || '/assets/images/subsea/benthic-collector.jpg')}" alt="Deep-Sea Sediment Mitigation Operation" />
             </div>
           </div>
         </div>
@@ -192,17 +192,15 @@
                 <span class="pricing-amount">100K–300K</span>
                 <span class="pricing-period">/ pilot contract</span>
               </div>
-              <p class="pricing-tagline">Initial Cook Islands beachhead pilot covering baseline sediment testing, plume modeling, and G09 data support.</p>
+              <p class="pricing-tagline">Cook Islands baseline trials and G09 data.</p>
               <div class="pricing-divider"></div>
+              <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Site-specific sediment &amp; 35 ppt seawater calibration</li>
-                <li><span class="pricing-check">✓</span> Chitosan ([X mg/L]), starch ([Y mg/L]) &amp; bentonite ([Z%]) ratio tuning</li>
-                <li><span class="pricing-check">✓</span> Turbidity ([A%]), solids ([B%]) &amp; settling ([D]→[E] mm/s) report</li>
-                <li><span class="pricing-check">✓</span> SBMA G09 &amp; ISA EMMP compliance documentation support</li>
-                <li><span class="pricing-check">✓</span> Plume dispersion modeling &amp; monitoring baseline</li>
-                <li><span class="pricing-check">✓</span> Technical onboarding for environmental &amp; engineering teams</li>
-                <li class="pricing-excluded"><span class="pricing-cross">–</span> Multi-vessel commercial reagent supply</li>
-                <li class="pricing-excluded"><span class="pricing-cross">–</span> Multi-concession fleet rollout</li>
+                <li><span class="pricing-check">✓</span> Site sediment &amp; 35 ppt calibration</li>
+                <li><span class="pricing-check">✓</span> 3-material ratio tuning</li>
+                <li><span class="pricing-check">✓</span> Turbidity &amp; settling report</li>
+                <li><span class="pricing-check">✓</span> SBMA G09 &amp; ISA EMMP support</li>
+                <li><span class="pricing-check">✓</span> Plume baseline modeling</li>
               </ul>
               <a href="mailto:${esc(email)}?subject=Pilot%20Trial%20Inquiry" class="pricing-cta pricing-cta--outline">Request Pilot Scope →</a>
             </div>
@@ -216,17 +214,14 @@
                 <span class="pricing-amount">200K–600K</span>
                 <span class="pricing-period">/ 3-yr project</span>
               </div>
-              <p class="pricing-tagline">Full sea-trial integration for licensed nodule exploration operators preparing collector trials and EIA/EMMP filings.</p>
+              <p class="pricing-tagline">Sea-trial integration for collector permits.</p>
               <div class="pricing-divider"></div>
+              <div class="pricing-includes-label">EVERYTHING IN PILOT, PLUS</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Crawler-released bio-flocculant supply at [$M / m³] est. cost</li>
-                <li><span class="pricing-check">✓</span> [O%] unit cost savings vs. conventional methods ([$N / m³])</li>
-                <li><span class="pricing-check">✓</span> Collector discharge mixing &amp; dosage calibration</li>
-                <li><span class="pricing-check">✓</span> Continuous turbidity, settling &amp; resuspension verification</li>
-                <li><span class="pricing-check">✓</span> Auditable SBMA G09 &amp; ISA EIS/EMMP reporting package</li>
-                <li><span class="pricing-check">✓</span> Integration partnership with collector equipment providers</li>
-                <li><span class="pricing-check">✓</span> Salinity-calibrated QA across 0–35 ppt test sweeps</li>
-                <li><span class="pricing-check">✓</span> Dedicated bioengineering &amp; environmental liaison</li>
+                <li><span class="pricing-check">✓</span> Sea-trial bio-flocculant supply</li>
+                <li><span class="pricing-check">✓</span> Cost benchmark vs. synthetic PAM</li>
+                <li><span class="pricing-check">✓</span> Crawler discharge mixing calibration</li>
+                <li><span class="pricing-check">✓</span> Collector OEM integration support</li>
               </ul>
               <a href="mailto:${esc(email)}?subject=Operator%20Program%20Inquiry" class="pricing-cta pricing-cta--primary">Request Operator Program →</a>
             </div>
@@ -239,17 +234,14 @@
                 <span class="pricing-amount" style="font-size: 2.2rem;">Custom</span>
                 <span class="pricing-period">/ multi-concession</span>
               </div>
-              <p class="pricing-tagline">${isChina ? "Commercial-scale bio-flocculant supply across ISA seabed fleets and China marine dredging/remediation operators (CCCC/CNOOC)." : "Commercial-scale bio-flocculant supply and ongoing EMMP verification across multi-vessel ISA and sovereign concessions."}</p>
+              <p class="pricing-tagline">${isChina ? "Commercial supply for ISA fleets and China dredging." : "Commercial supply across multi-vessel concessions."}</p>
               <div class="pricing-divider"></div>
+              <div class="pricing-includes-label">EVERYTHING IN OPERATOR, PLUS</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Volume-tiered chitosan, plant starch &amp; bentonite supply</li>
-                <li><span class="pricing-check">✓</span> [$R] estimated annual savings at [Q m³] treated volume</li>
-                <li><span class="pricing-check">✓</span> Multi-concession crawler dosing standardization</li>
-                <li><span class="pricing-check">✓</span> Regulator-ready reporting alignment (SBMA / NES / ISA)</li>
-                <li><span class="pricing-check">✓</span> ${isChina ? "Adjacent dredging &amp; coastal restoration deployment ($7–$10/ton)" : "Cross-concession benthic deposit stability verification"}</li>
-                <li><span class="pricing-check">✓</span> Long-term biological recovery &amp; resuspension tracking</li>
-                <li><span class="pricing-check">✓</span> Bio-derived supply chain QA &amp; batch certification</li>
-                <li><span class="pricing-check">✓</span> Annual operational review &amp; dosage optimization</li>
+                <li><span class="pricing-check">✓</span> Volume-tiered reagent supply</li>
+                <li><span class="pricing-check">✓</span> Multi-concession dosing standards</li>
+                <li><span class="pricing-check">✓</span> ${isChina ? "China dredging &amp; coastal option ($7–$10/ton)" : "Batch QA &amp; supply certification"}</li>
+                <li><span class="pricing-check">✓</span> Annual dosage &amp; cost review</li>
               </ul>
               <a href="mailto:${esc(email)}?subject=Fleet%20Scale%20Proposal" class="pricing-cta pricing-cta--outline">Contact for Fleet Proposal →</a>
             </div>
@@ -257,9 +249,7 @@
           </div>
 
           <div class="pricing-footnote">
-            All project expenditure figures represent illustrative 3-year planning scenarios pending operator tender validation; SBMA G09 provides EMMP guidance rather than a mandatory equipment purchase order.
-            <strong style="color: rgba(255,255,255,0.55);">Estimated treatment cost: [$M / m³] ([O%] savings vs. conventional methods).</strong>
-            Contact us at <a href="mailto:${esc(email)}" class="contact-email" style="color: #01B1C7; text-decoration: none;">${esc(email)}</a>.
+            Illustrative 3-year planning estimates pending customer validation. Inquiries: <a href="mailto:${esc(email)}" class="contact-email" style="color: #01B1C7; text-decoration: none;">${esc(email)}</a>.
           </div>
         </div>
       </div>
@@ -283,6 +273,7 @@
                 <div class="pestle-card-header">
                   <span class="pestle-num">${esc(num)} // ${esc(item.letter)}</span>
                   <span class="pestle-factor-tag">${esc(item.name)}</span>
+                  ${item.stat ? `<span class="pestle-stat">${esc(item.stat)}</span>` : ""}
                 </div>
                 <div class="pestle-divider"></div>
                 <ul class="pestle-point-list">
@@ -355,11 +346,11 @@
         para.innerHTML = isChina ? `
           <p class="detail">Global Seabed Concessions Pipeline</p>
           <p class="detail">In-Situ Plume Mitigation & Permitting</p>
-          <p class="detail">[Commercialization & Market Strategy]</p>
+          <p class="detail">Commercialization & Market Strategy</p>
         ` : `
           <p class="detail">PACIFIC &amp; GLOBAL SEABED CONCESSIONS</p>
           <p class="detail">IN-SITU PLUME MITIGATION &amp; SEABED LICENSING</p>
-          <p class="detail">[COMMERCIAL LICENSING ROADMAP]</p>
+          <p class="detail">COMMERCIAL LICENSING ROADMAP</p>
         `;
       }
       var paraHidden = header.querySelector(".paragraph1Hidden");
@@ -368,11 +359,11 @@
         paraHidden.innerHTML = isChina ? `
           <p class="detail" aria-hidden="true">Global Seabed Concessions Pipeline</p>
           <p class="detail" aria-hidden="true">In-Situ Plume Mitigation & Permitting</p>
-          <p class="detail" aria-hidden="true">[Commercialization & Market Strategy]</p>
+          <p class="detail" aria-hidden="true">Commercialization & Market Strategy</p>
         ` : `
           <p class="detail" aria-hidden="true">PACIFIC &amp; GLOBAL SEABED CONCESSIONS</p>
           <p class="detail" aria-hidden="true">IN-SITU PLUME MITIGATION &amp; SEABED LICENSING</p>
-          <p class="detail" aria-hidden="true">[COMMERCIAL LICENSING ROADMAP]</p>
+          <p class="detail" aria-hidden="true">COMMERCIAL LICENSING ROADMAP</p>
         `;
       }
     }

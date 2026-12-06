@@ -5,7 +5,7 @@
   width: 100% !important;
   background-color: #000000 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  padding: 1.5rem 0 1rem !important;
+  padding: 4.5rem 0 4rem !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
@@ -26,12 +26,12 @@
 }
 
 .conrad-spec-tab {
-  padding: 0.45rem 0.95rem !important;
+  padding: 0.6rem 1.15rem !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   background: transparent !important;
   color: rgba(255, 255, 255, 0.65) !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.68rem !important;
+  font-size: 0.82rem !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   cursor: pointer !important;
@@ -68,9 +68,10 @@
 
 .conrad-spec-row {
   display: grid;
-  grid-template-columns: 280px 1fr 240px;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
   align-items: center;
-  padding: 0.65rem 0;
+  padding: 1.05rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background-color 0.2s ease, opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
@@ -86,19 +87,20 @@
 
 .conrad-spec-param {
   font-family: var(--font-heading) !important;
-  font-size: 0.8rem !important;
+  font-size: 0.96rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.03em !important;
   text-transform: uppercase !important;
-  color: #ffffff !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   transition: color 0.2s ease !important;
 }
 
 .conrad-spec-val {
   font-family: var(--font-body) !important;
-  font-size: 0.95rem !important;
+  font-size: 1.12rem !important;
   font-weight: 500 !important;
   color: #ffffff !important;
+  line-height: 1.45 !important;
 }
 
 .conrad-spec-meta {
@@ -115,7 +117,7 @@
   width: 100% !important;
   background-color: var(--color-bg) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  padding: 1.5rem 0 2rem !important;
+  padding: 4.5rem 0 5rem !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
@@ -140,10 +142,10 @@
 }
 
 .conrad-compare-table th {
-  padding: 1.25rem 1.75rem !important;
+  padding: 1.35rem 1.75rem !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.72rem !important;
-  letter-spacing: 0.15em !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.03) !important;
@@ -151,10 +153,10 @@
 }
 
 .conrad-compare-table td {
-  padding: 1.5rem 1.75rem !important;
+  padding: 1.65rem 1.75rem !important;
   font-family: var(--font-body) !important;
-  font-size: 0.95rem !important;
-  line-height: 1.45 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.5 !important;
   color: #ffffff !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
@@ -182,24 +184,24 @@
 }
 
 .col-conrad strong {
-  font-size: 1.15rem !important;
+  font-size: 1.22rem !important;
   color: #ffffff !important;
   margin-right: 0.6rem !important;
 }
 
 .col-conrad .tag {
-  display: inline-block !important;
+  display: block !important;
+  margin-top: 0.3rem !important;
   padding: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.65rem !important;
+  font-size: 0.78rem !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   color: #01B1C7 !important;
-  vertical-align: middle !important;
 }
 
 /* Active moving underline bar for product quality tabs */

@@ -89,7 +89,6 @@
               <div class="conrad-spec-row" data-category="${escapeHTML(sp.category)}">
                 <span class="conrad-spec-param">${escapeHTML(sp.param)}</span>
                 <span class="conrad-spec-val">${escapeHTML(sp.val)}</span>
-                <span class="conrad-spec-meta">${escapeHTML(sp.meta)}</span>
               </div>
             `;
           }).join("")}

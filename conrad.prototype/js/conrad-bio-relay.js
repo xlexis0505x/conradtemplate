@@ -19,39 +19,41 @@
   var CANVAS_ID    = 'bio-relay-canvas';
 
   /* Stage descriptions — English across both Global and China editions */
-  var STAGE_DATA_EN = [
-    {
-      num:     '01',
-      heading: 'Chitosan Polymer Bridging & Charge Neutralisation',
-      desc:    'Released directly from the mining crawler into disturbed sediment, chitosan ([X mg/L]; 0–3 mg/L test range) binds fine particles via amino-group charge neutralisation and bridges suspended silt into larger flocs in 35 ppt seawater.',
-      tags:    ['Chitosan [X mg/L]', 'Fine Sediment Bridging']
-    },
-    {
-      num:     '02',
-      heading: 'Gelatinised Starch Floc Reinforcement',
-      desc:    'Gelatinised plant-based starch ([Y mg/L]; 0–120 mg/L test range) adsorbs onto chitosan-bound flocs, chaining particles together to increase floc integrity and resistance to break-up under turbulent bottom flow.',
-      tags:    ['Plant Starch [Y mg/L]', 'Floc Shear Reinforcement']
-    },
-    {
-      num:     '03',
-      heading: 'Bentonite Fine-Clay Incorporation',
-      desc:    'Natural bentonite clay ([Z%] of dry sediment mass; 0–20% test range) integrates fine mineral lamellae into the floc matrix, expelling trapped pore water and increasing settling velocity from [D] to [E] mm/s ([F%] increase).',
-      tags:    ['Bentonite [Z%] Mass', 'Settling [D] → [E] mm/s']
-    },
-    {
-      num:     '04',
-      heading: 'Seabed Settling & Deposit Stability',
-      desc:    'Dense ternary flocs reduce residual turbidity by [A%] and suspended solids by [B%], cutting settling time from [G] to [H] min and leaving a compacted seabed deposit resistant to current-driven resuspension.',
-      tags:    ['[A%] Lower Turbidity', 'Compacted Seabed Deposit']
-    }
-  ];
-
   function getActiveStageData() {
-    return STAGE_DATA_EN;
+    var m = (window.Conrad && window.Conrad.METRICS) || {};
+    var chi = m.chitosanRange || '0–3 mg/L';
+    var sta = m.starchRange || '0–120 mg/L';
+    var ben = m.bentoniteRange || '0–20% dry mass';
+    return [
+      {
+        num:     '01',
+        heading: 'Chitosan Charge Binding',
+        desc:    'Chitosan (' + chi + ') binds negatively charged clay particles into primary flocs in 35 ppt seawater.',
+        tags:    ['Chitosan ' + chi, 'Fine Silt Binding']
+      },
+      {
+        num:     '02',
+        heading: 'Plant-Starch Floc Bridging',
+        desc:    'Gelatinised plant starch (' + sta + ') links flocs into tougher chains that hold up in currents.',
+        tags:    ['Plant Starch ' + sta, 'Shear Resistance']
+      },
+      {
+        num:     '03',
+        heading: 'Bentonite Clay Weighting',
+        desc:    'Natural bentonite clay (' + ben + ') packs into flocs, adding weight so particles drop faster.',
+        tags:    ['Bentonite ' + ben, 'Faster Settling']
+      },
+      {
+        num:     '04',
+        heading: 'Seabed Settling & Stability',
+        desc:    'Dense flocs settle back onto the mining track and resist resuspension by bottom currents.',
+        tags:    ['Lower Turbidity', 'Compacted Deposit']
+      }
+    ];
   }
 
   function getMainTitle() {
-    return 'Ternary Bio-Composite Kinetics';
+    return 'Three-Part Bio-Flocculation';
   }
 
   /* ─── DOM Template Generator ─────────────────────────────────── */
@@ -70,14 +72,10 @@
       '',
       '      <div class="hud-step-container">',
       stageData.map(function (s, i) {
-        var tagsHTML = s.tags.map(function(t) {
-          return '<span class="hud-chem-tag">' + t + '</span>';
-        }).join('');
         return [
           '        <div class="relay-step-text' + (i === 0 ? ' active' : '') + '" data-step="' + i + '">',
           '          <div class="relay-step-heading relay-line">' + s.num + ' // ' + s.heading + '</div>',
           '          <p class="relay-step-desc relay-line">' + s.desc + '</p>',
-          '          <div class="hud-tag-row">' + tagsHTML + '</div>',
           '        </div>'
         ].join('\n');
       }).join('\n'),

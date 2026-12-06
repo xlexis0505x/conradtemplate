@@ -17,98 +17,98 @@ window.Conrad.CONTENT_CHINA = {
   home: {
     heroKicker: "MARINE ENVIRONMENTAL ENGINEERING // 2026",
     heroTitle: "Inspired by the Sea. Driven by Innovation.",
-    heroLead: "Combining chitosan, plant-based starch, and bentonite into a clean bio-based flocculant released directly by mining crawlers to settle disturbed sediment faster — because net zero should not come at the expense of our oceans.",
+    heroLead: "POSEIDON mixes chitosan, plant starch, and bentonite into a bio-based crawler treatment that settles seabed mining plumes faster.",
     
     // Stats Bar
     stats: [
       {
         value: "+10% / yr",
         label: "CRITICAL MINERAL DEMAND",
-        sub: "Annual global demand growth for energy-key minerals (IEA Outlook 2026)"
+        sub: "Annual clean-energy mineral growth (IEA 2026)"
       },
       {
         value: "-37%",
         label: "SEABED FAUNA LOSS",
-        sub: "Animal abundance reduction inside unmitigated mining tracks (Nature E&E, 2025)"
+        sub: "Fauna drop inside unmitigated tracks (Nature E&E, 2025)"
       },
       {
         value: "254,654 km²",
-        label: "COOK ISLANDS EEZ BASELINE",
-        sub: "Initial validation footprint across CIC Limited, Moana Minerals & CSR"
+        label: "COOK ISLANDS EEZ",
+        sub: "Three exploration areas (CIC, Moana, CSR)"
       },
       {
         value: "3-Part Formula",
-        label: "TERNARY BIO-FLOCCULANT",
-        sub: "Chitosan ([X mg/L]), plant starch ([Y mg/L]) & bentonite ([Z%]) in 35 ppt seawater"
+        label: "BIO-BASED TREATMENT",
+        sub: "Chitosan, plant starch & bentonite in 35 ppt seawater"
       }
     ],
 
     // 7 Core Bento Cards
     bentoCards: [
       {
-        title: "01 // Chitosan Primary Bridging",
-        subtitle: "Bio-Derived Amino Charge Neutralisation ([X mg/L])",
-        desc: "Chitosan (tested across 0–3 mg/L in 35 ppt seawater) binds fine negatively charged abyssal sediment particles through amino-group interactions, initiating rapid primary flocculation without synthetic toxicity.",
-        image: "/assets/images/subsea/bento-01-flocculation.jpg"
+        title: "01 // Chitosan Binding",
+        subtitle: "Charge Binding ({{metrics.chitosanRange}})",
+        desc: "Binds negatively charged abyssal clay in 35 ppt seawater without synthetic acrylamide monomers.",
+        image: "{{media.flocculation}}"
       },
       {
-        title: "02 // Plant-Starch Reinforcement",
-        subtitle: "Gelatinised Polymer Chain Bridging ([Y mg/L])",
-        desc: "Gelatinised plant-based starch (tested across 0–120 mg/L) adsorbs onto chitosan-bound flocs to chain particles together, increasing floc integrity and preventing break-up under turbulent bottom currents.",
-        image: "/assets/images/subsea/bento-02-manifold.jpg"
+        title: "02 // Plant-Starch Bridging",
+        subtitle: "Floc Support ({{metrics.starchRange}})",
+        desc: "Links chitosan-bound particles into tougher flocs that hold together in bottom currents.",
+        image: "{{media.manifold}}"
       },
       {
-        title: "03 // Bentonite Deposit Compaction",
-        subtitle: "Layered Mineral Lamellae Ballasting ([Z%] Mass)",
-        desc: "Natural fine-grained bentonite clay (tested at 0–20% of dry sediment mass; 0–200 mg/L at 1.0 g/L sediment) packs closely into the floc matrix, raising settling velocity from [D] to [E] mm/s and resisting resuspension.",
-        image: "/assets/images/subsea/bento-03-adcp.jpg"
+        title: "03 // Bentonite Weighting",
+        subtitle: "Mineral Ballast ({{metrics.bentoniteRange}})",
+        desc: "Natural clay weights the floc matrix to speed settling and resist resuspension.",
+        image: "{{media.adcp}}"
       },
       {
         title: "04 // Crawler-Mounted Release",
-        subtitle: "Direct Chemical Dosing Into Disturbed Sediment",
-        desc: "Engineered as a drop-in bio-flocculant treatment released directly by existing seabed mining crawlers into the discharge plume, eliminating bespoke vessel reconstructions while treating sediment at the source.",
-        image: "/assets/images/subsea/bento-04-digital-twin.jpg"
+        subtitle: "Source Treatment",
+        desc: "Dosed directly from existing mining crawlers into the discharge plume — no ship rebuilds.",
+        image: "{{media.digitalTwin}}"
       },
       {
-        title: "05 // G09 & ISA Compliance Proof",
-        subtitle: "Auditable Turbidity, Settling & Resuspension Metrics",
-        desc: "Generates measured suspended solids ([B%] reduction), turbidity ([A%] reduction), and settling data aligned with Cook Islands SBMA G09 guidelines and International Seabed Authority (ISA) EIS/EMMP requirements.",
-        image: "/assets/images/subsea/bento-05-telemetry.jpg"
+        title: "05 // Built for G09 & ISA Rules",
+        subtitle: "Permit-Ready Data",
+        desc: "Logs turbidity, suspended solids, and settling rates for SBMA G09 and ISA reviews.",
+        image: "{{media.telemetry}}"
       },
       {
-        title: "06 // High-Salinity Seawater Kinetics",
-        subtitle: "Calibrated Across 0–35 ppt Abyssal Salinity",
-        desc: "Conventional land-based synthetic flocculants degrade in saline water. Our three-material recipe is specifically formulated and benchmarked at 35 ppt full-strength seawater across 0, 10, 20, and 35 ppt salinity sweeps.",
-        image: "/assets/images/subsea/bento-06-offshore-skid.jpg"
+        title: "06 // Works in 35 ppt Seawater",
+        subtitle: "0–35 ppt Salinity Sweep",
+        desc: "Formulated for full-strength 35 ppt seawater where standard land flocculants lose strength.",
+        image: "{{media.offshoreSkid}}"
       },
       {
-        title: "07 // Marine Ecological Compatibility",
-        subtitle: "Bio-Based Alternative to Toxic Synthetic Polymers",
-        desc: "Uses biologically sourced chitosan and plant starch alongside natural bentonite to curb suspended plumes that clog filter feeders and bury benthic habitats, cutting treatment cost to [$M/m³] ([O%] savings).",
-        image: "/assets/images/subsea/bento-07-pressure-vessel.jpg"
+        title: "07 // Safer for Marine Life",
+        subtitle: "Bio-Based vs. Synthetic PAM",
+        desc: "Replaces synthetic polyacrylamide with chitosan, starch, and clay to protect benthic life.",
+        image: "{{media.pressureVessel}}"
       }
     ],
 
     scrubber: {
-      kicker: "02 // PLUME MITIGATION DISSECTION",
-      title: "Crawler-Released Bio-Flocculation Cycle",
-      lead: "Scroll through disturbed seabed sediment capture, ternary bio-flocculant release, and compacted benthic redeposition.",
+      kicker: "02 // HOW IT WORKS",
+      title: "Crawler-Released Bio-Flocculation",
+      lead: "Four steps from seafloor disturbance to settled sediment.",
       steps: [
         {
-          heading: "01 // Benthic Extraction & Sediment Disturbance",
-          desc: "Mining crawlers stir up fine abyssal clay at the seafloor, creating sediment plumes that can travel hundreds of kilometres and reduce seabed animal abundance by 37%."
+          heading: "01 // Seafloor Disturbance",
+          desc: "Crawlers stir up fine clay plumes that cut seabed animal abundance by 37%."
         },
         {
-          heading: "02 // Crawler-Released Ternary Bio-Flocculant",
-          desc: "The crawler releases our bio-based formulation—chitosan ([X mg/L]), gelatinised plant starch ([Y mg/L]), and bentonite ([Z%])—directly into the turbulent discharge flow."
+          heading: "02 // Crawler Release",
+          desc: "The crawler doses chitosan, plant starch, and bentonite directly into the wake."
         },
         {
-          heading: "03 // Macro-Floc Agglomeration & Compaction",
-          desc: "Chitosan bridges fine particles, starch reinforces floc chains against shear, and bentonite packs the matrix to increase settling speed from [D] to [E] mm/s ([F%] increase)."
+          heading: "03 // Clumping & Weighting",
+          desc: "Chitosan binds silt, starch holds flocs together, and bentonite weights them down."
         },
         {
-          heading: "04 // Rapid Seabed Redeposition & Compliance",
-          desc: "Residual turbidity drops by [A%] and suspended solids by [B%], cutting settling time from [G] to [H] min and generating auditable EMMP metrics for ISA and SBMA G09."
+          heading: "04 // Settling & Monitoring",
+          desc: "Heavier flocs drop back onto the track while sensors log G09 and ISA data."
         }
       ]
     }
@@ -116,54 +116,54 @@ window.Conrad.CONTENT_CHINA = {
 
   // ── Business Route Content Overrides ──────────────────────
   biz: {
-    kicker: "01 // COMMERCIAL STRATEGY & VALUE PROPOSITION",
-    title: "Unlocking the Environmental License to Operate",
-    lead: "Seabed mineral developers face an existential hurdle: without verifiable sediment plume control, regulatory bodies cannot grant commercial exploitation contracts. POSEIDON turns environmental compliance into a permitted, defensible asset.",
+    kicker: "01 // MARKET & VALUE",
+    title: "Built for Seabed Plume Rules",
+    lead: "Helping mining operators hit plume limits and permit targets without slowing operations.",
     
     // Market Sizing TAM / SAM / SOM
     sizing: {
-      kicker: "02 // MARKET SIZING & EXPANSION RUNWAY",
-      title: "From Island Testbed to Global Abyssal Concessions",
-      lead: "A structured beachhead strategy validating in-situ plume mitigation in the Cook Islands before expanding across global International Seabed Authority concessions.",
+      kicker: "02 // MARKET SIZING",
+      title: "Cook Islands to Global & Dredging Scale",
+      lead: "Start with Cook Islands trials, then expand to ISA concessions and marine dredging.",
       cards: [
         {
-          stage: "INITIAL SOM // 3-YEAR PILOT CONTRACT",
+          stage: "INITIAL SOM // 3-YEAR PILOT",
           cost: "US$100k – US$300k",
-          sub: "1 PILOT RESEARCH & MONITORING CONTRACT",
+          sub: "1 PILOT RESEARCH CONTRACT",
           meta: [
-            { label: "Target Client", value: "Cook Islands Operator (e.g. CSR / CIC)" },
-            { label: "Deliverable", value: "In-situ plume simulation & trial skid" },
-            { label: "Objective", value: "Validate G09 baseline compliance" }
+            { label: "Target", value: "CIC / Moana / CSR" },
+            { label: "Scope", value: "Plume model & pilot skid" },
+            { label: "Goal", value: "SBMA G09 baseline" }
           ]
         },
         {
-          stage: "INITIAL SAM // COOK ISLANDS BEACHHEAD",
+          stage: "INITIAL SAM // COOK ISLANDS",
           cost: "US$450k – US$1.5M",
-          sub: "3 LICENSED EXPLORATION HOLDERS",
+          sub: "3 LICENSED OPERATORS",
           meta: [
-            { label: "Market Base", value: "CIC Ltd, Moana Minerals, CSR Ltd" },
-            { label: "Monitored Area", value: "254,654 km² Exploration Licences" },
-            { label: "Scope", value: "Monitoring & modeling ($150k–$500k/operator)" }
+            { label: "Holders", value: "CIC, Moana Minerals, CSR" },
+            { label: "Area", value: "254,654 km² EEZ" },
+            { label: "Budget", value: "$150k–$500k / operator" }
           ]
         },
         {
-          stage: "LOCAL TAM // COOK ISLANDS SEABED",
+          stage: "LOCAL TAM // COOK ISLANDS",
           cost: "US$1.5M – US$4.5M",
-          sub: "OVER 3 YEARS ACROSS ALL 3 CONCESSIONS",
+          sub: "3-YEAR SPEND ACROSS 3 LICENCES",
           meta: [
-            { label: "Average Concession", value: "$500k – $1.5M per operator" },
-            { label: "Services", value: "Monitoring, modeling, bio-flocculation trials" },
-            { label: "Driver", value: "Environment Regulations 2023 & G09" }
+            { label: "Average", value: "$500k–$1.5M / operator" },
+            { label: "Services", value: "Monitoring, modeling, trials" },
+            { label: "Driver", value: "2023 Regs & SBMA G09" }
           ]
         },
         {
-          stage: "ADJACENT CHINA & GLOBAL SCALE // DREDGING & SEABED",
+          stage: "CHINA & GLOBAL // DREDGING + SEABED",
           cost: "US$14B – US$16B",
-          sub: "MARINE DREDGING REMEDIATION + $6.18B→$65.56B SEABED MINING",
+          sub: "DREDGING + $6.18B→$65.56B SEABED",
           meta: [
-            { label: "China Infrastructure", value: "CCCC/CHEC (800M–1B m³/yr) & CNOOC" },
-            { label: "Accessible Sediment Market", value: "~$3.5B (350–500M tons/yr @ $7–$10/ton)" },
-            { label: "Global Seabed Pipeline", value: "22 ISA & national nodule contracts (34.3% CAGR)" }
+            { label: "China Infra", value: "CCCC (800M–1B m³/yr) & CNOOC" },
+            { label: "Sediment", value: "~$3.5B @ $7–$10/ton" },
+            { label: "Seabed", value: "22 contracts (34.3% CAGR)" }
           ]
         }
       ]
@@ -171,74 +171,68 @@ window.Conrad.CONTENT_CHINA = {
 
     // PESTLE Matrix
     pestle: {
-      kicker: "03 // PESTLE STRATEGIC FRAMEWORK",
-      title: "Cook Islands & Global Seabed Macro Operating Environment",
-      lead: "A comprehensive six-dimensional analysis grounding our technology within sovereign Pacific EEZ jurisdiction, global seabed treaties, and environmental imperatives.",
+      kicker: "03 // PESTLE ANALYSIS",
+      title: "Policy, Market & Ocean Context",
+      lead: "Key forces shaping deep-sea plume control and marine remediation.",
       factors: [
         {
           letter: "P",
-          name: "POLITICAL & REGULATORY DIRECTION",
+          name: "POLITICAL",
+          stat: "46 ISA states back a pause",
           points: [
-            "Cook Islands Seabed Minerals Authority (SBMA) exercises direct sovereign EEZ jurisdiction, independent of ISA CCZ treaty negotiations.",
-            "Three exploration licenses granted in 2022 establish immediate, identifiable customer entities (CIC, Moana Minerals, CSR).",
-            "Government maintains strict evidence-first policy: exploration licensing does not guarantee automatic commercial extraction approval.",
-            "State investment participation via Cook Islands Investment Corporation (CIIC) strengthens public-private alignment.",
-            "Dual regulatory oversight involving both SBMA and the National Environment Service (NES) requires integrated, tamper-proof reporting."
+            "Only exploration rules are binding today",
+            "US unilateral licensing faces ISA pushback",
+            "Cook Islands SBMA regulates its own EEZ"
           ]
         },
         {
           letter: "E",
-          name: "ECONOMIC & CLIENT DYNAMICS",
+          name: "ECONOMIC",
+          stat: "+10%/yr demand · 2033 cost parity",
           points: [
-            "Highly concentrated initial client base (3 licensed operators: CIC, Moana Minerals, CSR); high single-customer retention priority.",
-            "Polymetallic nodule resource value does not automatically equal immediate commercial profit margins.",
-            "Extreme subsea vessel, robotics, and sensor costs make operators intensely scrutinize offshore trial budgets.",
-            "Asset-light software modeling and modular hardware leasing lower initial client adoption hurdles.",
-            "Early revenue secured through scientific trial grants and pre-mining environmental data verification."
+            "IEA sees critical mineral demand doubling by 2040",
+            "UBS projects land-mining cost parity by 2033",
+            "Avoids 13k–50k+ RMB/ton imported synthetic PAM"
           ]
         },
         {
           letter: "S",
-          name: "SOCIAL & COMMUNITY LICENSE",
+          name: "SOCIAL",
+          stat: "High ocean concern, active NGOs",
           points: [
-            "Pacific marine ecology, fisheries health, and indigenous cultural heritage demand robust social license to operate.",
-            "Public consultation and transparent environmental disclosure require tamper-proof, auditable third-party sensor telemetry.",
-            "Local Pacific employment, technical training, and supply chain participation foster long-term community trust.",
-            "Monitoring outputs must be fully auditable and scientifically explainable rather than reliant on operator self-certification.",
-            "Public communication focused strictly on risk mitigation, never claiming unproven environmental harmlessness."
+            "Low daily awareness of seabed mining itself",
+            "WWF & NGOs push for a global moratorium",
+            "Communities expect verifiable plume data"
           ]
         },
         {
           letter: "T",
-          name: "TECHNOLOGICAL RELIABILITY",
+          name: "TECHNOLOGICAL",
+          stat: "Built for 35 ppt seawater",
           points: [
-            "6,000m abyssal conditions (600 bar hydrostatic pressure, 2°C temperature, zero ambient light) demand flawless hardware endurance.",
-            "Sediment dispersion depends on abyssal bottom currents, particle size, and flocculation kinetics—requiring in-situ calibration.",
-            "Integrated sensor suite includes dual ADCP acoustic profiling, optical turbidity backscatter, and hydrographic profiling.",
-            "Hydrodynamic models guide sensor placement and threshold selection, but real-time telemetry remains indispensable.",
-            "Prioritize deliverable architecture: 'Monitor — Predict — Alert — Report', with mechanical injectors verified in subsequent trials."
+            "Standard PAM degrades in high salinity",
+            "Tested across 0, 10, 20, and 35 ppt seawater",
+            "Direct crawler dosing — no ship rebuilds"
           ]
         },
         {
           letter: "E",
-          name: "ECOLOGICAL IMPACT",
+          name: "ENVIRONMENTAL",
+          stat: "40–44 yr seabed recovery",
           points: [
-            "Nodule collection physically disturbs benthic micro-habitats; plume mitigation confines settling within the primary collection swath.",
-            "Prevents transboundary sediment redeposition and cross-concession drift across marine protected areas.",
-            "Midwater slurry discharge must be independently evaluated to prevent pelagic water-column disruption.",
-            "Long-term biological recovery in abyssal tracks requires continuous, verifiable multi-year scientific monitoring.",
-            "Validate mitigation efficacy and ensure zero toxic residual accumulation from biopolymer flocculant chemistry."
+            "Unmitigated tracks cut fauna by 37%",
+            "Faster settling limits wider plume drift",
+            "Bio-based mix avoids acrylamide residue"
           ]
         },
         {
           letter: "L",
-          name: "LEGAL & COMPLIANCE",
+          name: "LEGAL",
+          stat: "SBMA G09 & EIA mandates",
           points: [
-            "Seabed Minerals Act 2019 defines statutory framework for marine exploration and extraction licenses.",
-            "Environment (Seabed Minerals Activities) Regulations 2023 mandate strict Environmental Impact Assessments (EIA).",
-            "2024 Harvesting and Mining Regulations establish future mining license framework, which is not automatically granted.",
-            "Cook Islands G09 Standards guide Environmental Management & Monitoring Plans (EMMP), establishing clear demand for plume controls.",
-            "Trials and extraction require independent environmental permits; compliance telemetry serves as primary evidentiary proof."
+            "Cook Islands Seabed Minerals Act 2019",
+            "2023 Regulations mandate formal EIAs",
+            "G09 guidelines require structured EMMPs"
           ]
         }
       ]
@@ -268,7 +262,7 @@ window.Conrad.CONTENT_CHINA = {
   about: {
     heroKicker: "ABOUT US // POSEIDON",
     heroTitle: "Inspired by the Sea. Driven by Innovation.",
-    heroLead: "In ancient Greek mythology, Poseidon was the god of the sea, a symbol of the ocean's immense power, mystery, and influence over the natural world. Inspired by this legacy, POSEIDON represents our ambition to explore the deep ocean while developing innovative solutions to its environmental challenges.",
+    heroLead: "A five-person student team building bio-based plume mitigation for responsible deep-sea engineering.",
     
     // Origin Story Details
     storyTitle: "The Story Behind POSEIDON",
@@ -287,49 +281,49 @@ window.Conrad.CONTENT_CHINA = {
         letter: "P",
         word: "Protection",
         principle: "Safeguarding marine ecosystems through responsible innovation.",
-        image: "/assets/images/subsea/benthic-collector.jpg"
+        image: "{{media.collector}}"
       },
       {
         letter: "O",
         word: "Ocean",
         principle: "Placing the ocean at the heart of our research and development.",
-        image: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png"
+        image: "{{media.sanityEnv}}"
       },
       {
         letter: "S",
         word: "Sustainability",
         principle: "Designing solutions with long-term environmental impact in mind.",
-        image: "/assets/images/subsea/bento-01-flocculation.jpg"
+        image: "{{media.flocculation}}"
       },
       {
         letter: "E",
         word: "Exploration",
         principle: "Investigating the deep sea and the challenges that remain unknown.",
-        image: "/assets/images/subsea/bento-06-offshore-skid.jpg"
+        image: "{{media.offshoreSkid}}"
       },
       {
         letter: "I",
         word: "Innovation",
         principle: "Turning scientific ideas into practical, effective solutions.",
-        image: "/assets/images/subsea/bento-02-manifold.jpg"
+        image: "{{media.manifold}}"
       },
       {
         letter: "D",
         word: "Discovery",
         principle: "Using experimentation and research to deepen our understanding.",
-        image: "/assets/images/subsea/bento-04-digital-twin.jpg"
+        image: "{{media.digitalTwin}}"
       },
       {
         letter: "O",
         word: "Observation",
         principle: "Examining environmental changes through evidence and scientific measurement.",
-        image: "/assets/images/subsea/bento-03-adcp.jpg"
+        image: "{{media.adcp}}"
       },
       {
         letter: "N",
         word: "Navigation",
         principle: "Finding a path towards a more sustainable relationship between technology and the ocean.",
-        image: "/assets/images/subsea/bento-05-telemetry.jpg"
+        image: "{{media.telemetry}}"
       }
     ],
 

@@ -4,10 +4,10 @@
 /* === CONRAD PROTOTYPE: COMPANY STATS STRIP === */
 .conrad-stats-section {
   width: 100% !important;
-  background-color: #030303 !important;
+  background-color: #010101 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 4rem 2rem !important;
+  border-bottom: none !important;
+  padding: 3.25rem 2rem 0.25rem !important;
   box-sizing: border-box !important;
 }
 
@@ -19,7 +19,14 @@
 }
 
 .conrad-stats-header {
-  margin-bottom: 2.25rem !important;
+  margin-bottom: 0 !important;
+}
+
+.conrad-stats-header .conrad-section-lead {
+  max-width: none !important;
+  font-size: clamp(1.08rem, 1.25vw, 1.28rem) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 0 !important;
 }
 
 .conrad-stats-grid {
@@ -110,6 +117,15 @@
 }
 
 /* === OPTION B: SMOOTH EDITORIAL RISE FOR BENTO TEXT === */
+.FeaturedProductsCard .title,
+.FeaturedProductsCard h2.title {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  max-width: 100% !important;
+  padding-right: 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
 .FeaturedProductsCard .descriptionWrapper {
   overflow: hidden !important;
 }
@@ -206,8 +222,22 @@
   display: block;
 }
 
+.bento-modal-credit {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.65rem;
+  font-family: var(--font-kicker);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.38);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .bento-modal-info {
-  padding: 1.75rem 2.25rem 2rem;
+  padding: 1.4rem 2rem 1.65rem;
   background: #080808;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-body);
@@ -215,31 +245,31 @@
 
 .bento-modal-title {
   font-family: var(--font-heading) !important;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: 700;
   line-height: 1.15;
   color: #ffffff;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .bento-modal-subtitle {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 0.65rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.5rem;
 }
 
 .bento-modal-desc {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
   margin: 0;
-  max-width: 820px;
+  max-width: 860px;
 }
 
 /* === 2. ARSENAL STRIPS: Vertical Columns with exact original hover & style === */
@@ -247,7 +277,7 @@
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
   gap: 1.5rem !important;
-  padding: 4rem 2rem !important;
+  padding: 0.75rem 2rem 4rem !important;
   width: 100% !important;
   box-sizing: border-box !important;
   background-color: #010101 !important;
@@ -323,12 +353,13 @@
 }
 
 .ArsenalSlice .ArsenalItem .title {
-  font-size: 3.8rem !important;
+  font-size: clamp(2.25rem, 2.9vw, 3.2rem) !important;
   font-weight: 700 !important;
-  line-height: 1 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
   color: #ffffff !important;
   margin: 0 !important;
+  white-space: nowrap !important;
   grid-area: auto !important;
   transition: color 0.3s ease-out !important;
   font-family: var(--font-heading) !important;
@@ -342,11 +373,37 @@
 }
 
 .ArsenalSlice .ArsenalItem .ResponsiveImage {
-  max-height: 160px !important;
+  height: 245px !important;
+  min-height: 245px !important;
+  max-height: 245px !important;
   width: 100% !important;
-  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  object-fit: cover !important;
   grid-area: auto !important;
-  margin: auto 0 !important;
+  margin: 0 !important;
+  border-radius: 2px !important;
+}
+
+.ArsenalSlice .ArsenalItem .ResponsiveImage img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+.ArsenalSlice .ArsenalItem .arsenal-credit {
+  margin-top: 0.3rem !important;
+  font-family: var(--font-kicker) !important;
+  font-size: 0.58rem !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  transition: color 0.3s ease-out !important;
+}
+
+.ArsenalSlice .ArsenalItem:hover .arsenal-credit {
+  color: rgba(0, 0, 0, 0.45) !important;
 }
 
 .ArsenalSlice .ArsenalItem .bottom {
@@ -356,9 +413,12 @@
 }
 
 .ArsenalSlice .ArsenalItem .subtitle {
-  font-size: 0.95rem !important;
-  line-height: 1.45 !important;
-  font-weight: 400 !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.35rem, 1.65vw, 1.85rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
   text-transform: none !important;
   letter-spacing: 0.01rem !important;
   white-space: pre-wrap !important;

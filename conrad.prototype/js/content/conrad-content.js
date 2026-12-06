@@ -120,6 +120,67 @@ window.Conrad = window.Conrad || {};
     return output;
   }
 
+  // ── Centralized Post-Experiment Swap Config ─────────────────────────
+  // When lab experiments & photography are ready, update values here once.
+  Conrad.METRICS = {
+    chitosanRange: "0–3 mg/L",
+    starchRange: "0–120 mg/L",
+    bentoniteRange: "0–20% dry mass",
+    salinitySweep: "0, 10, 20, 35 ppt",
+    sedimentLoad: "1.0 g/L",
+    chitosanOptimal: "0–3 mg/L test range",
+    starchOptimal: "0–120 mg/L test range",
+    bentoniteOptimal: "0–20% dry mass test range",
+    turbidityReduction: "Pending jar-test data",
+    solidsReduction: "Pending jar-test data",
+    settlingVelocity: "Pending Stokes measurement",
+    settlingTime: "Pending bench timing",
+    mixingSchedule: "1–2 min rapid mix (bench protocol)",
+    unitCost: "Pending lab cost model",
+    costSavings: "Pending benchmark vs. PAM"
+  };
+
+  Conrad.MEDIA = {
+    collector: "/assets/images/subsea/benthic-collector.jpg",
+    flocculation: "/assets/images/subsea/bento-01-flocculation.jpg?v=20261206",
+    manifold: "/assets/images/subsea/bento-02-manifold.jpg?v=20261206",
+    adcp: "/assets/images/subsea/bento-03-adcp.jpg?v=20261206",
+    digitalTwin: "/assets/images/subsea/bento-04-digital-twin.jpg?v=20261206",
+    telemetry: "/assets/images/subsea/bento-05-telemetry.jpg?v=20261206",
+    offshoreSkid: "/assets/images/subsea/bento-06-offshore-skid.jpg?v=20261206",
+    pressureVessel: "/assets/images/subsea/bento-07-pressure-vessel.jpg?v=20261206",
+    error404Bg: "/assets/images/subsea/error-404-subsea-bg.jpg",
+    arsenalMinerals: "/assets/images/subsea/arsenal-01-minerals.jpg",
+    arsenalFauna: "/assets/images/subsea/arsenal-02-fauna.jpg",
+    arsenalCrawler: "/assets/images/subsea/arsenal-03-crawler.jpg",
+    arsenalFlocculation: "/assets/images/subsea/arsenal-04-flocculation.jpg",
+    sanityNav: "/_external/cdn.sanity.io/images/61nocsj5/production/0126fc76978b2fedd63aeeacd2e3b1f55f5c617f-952x952.png",
+    sanityEnv: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png"
+  };
+
+  function resolveTokens(val) {
+    if (typeof val === "string") {
+      if (val.indexOf("{{") === -1) return val;
+      return val.replace(/\{\{(metrics|media)\.([a-zA-Z0-9_]+)\}\}/g, function(m, ns, key) {
+        var dict = ns === "metrics" ? Conrad.METRICS : Conrad.MEDIA;
+        return (dict && dict[key] !== undefined) ? dict[key] : m;
+      });
+    }
+    if (Array.isArray(val)) {
+      return val.map(resolveTokens);
+    }
+    if (val && typeof val === "object") {
+      var out = {};
+      for (var k in val) {
+        if (Object.prototype.hasOwnProperty.call(val, k)) {
+          out[k] = resolveTokens(val[k]);
+        }
+      }
+      return out;
+    }
+    return val;
+  }
+
   // Content Store Object
   Conrad.edition = activeEdition;
   Conrad.isChina = (activeEdition === "china");
@@ -138,21 +199,21 @@ window.Conrad = window.Conrad || {};
         if (chinaVal !== undefined && chinaVal !== null) {
           if (typeof chinaVal === "object" && !Array.isArray(chinaVal) &&
               typeof globalVal === "object" && !Array.isArray(globalVal)) {
-            return deepMerge(globalVal, chinaVal);
+            return resolveTokens(deepMerge(globalVal, chinaVal));
           }
-          return chinaVal;
+          return resolveTokens(chinaVal);
         }
-        if (globalVal !== undefined && globalVal !== null) return globalVal;
+        if (globalVal !== undefined && globalVal !== null) return resolveTokens(globalVal);
       } else {
-        if (globalVal !== undefined && globalVal !== null) return globalVal;
+        if (globalVal !== undefined && globalVal !== null) return resolveTokens(globalVal);
       }
 
-      return defaultValue !== undefined ? defaultValue : "";
+      return defaultValue !== undefined ? resolveTokens(defaultValue) : "";
     },
     getAll: function() {
       var globalDict = window.Conrad.CONTENT_GLOBAL || {};
       var chinaDict = window.Conrad.CONTENT_CHINA || {};
-      return deepMerge(globalDict, (Conrad.edition === "china") ? chinaDict : {});
+      return resolveTokens(deepMerge(globalDict, (Conrad.edition === "china") ? chinaDict : {}));
     }
   };
 

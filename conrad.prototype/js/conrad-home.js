@@ -15,45 +15,45 @@
 
   var DEFAULT_SUB_DATA = [
     {
-      title: "01 // Chitosan Primary Bridging",
-      subtitle: "Bio-Derived Amino Charge Neutralisation ([X mg/L])",
-      desc: "Chitosan (tested across 0–3 mg/L in 35 ppt seawater) binds fine negatively charged abyssal sediment particles through amino-group interactions, initiating rapid primary flocculation without synthetic toxicity.",
+      title: "01 // Chitosan Binding",
+      subtitle: "Charge Neutralisation (0–3 mg/L)",
+      desc: "Chitosan binds negatively charged abyssal clay particles in 35 ppt seawater, clumping fine suspended silt together without synthetic acrylamide monomers.",
       image: "/assets/images/subsea/bento-01-flocculation.jpg"
     },
     {
-      title: "02 // Plant-Starch Reinforcement",
-      subtitle: "Gelatinised Polymer Chain Bridging ([Y mg/L])",
-      desc: "Gelatinised plant-based starch (tested across 0–120 mg/L) adsorbs onto chitosan-bound flocs to chain particles together, increasing floc integrity and preventing break-up under turbulent bottom currents.",
+      title: "02 // Plant-Starch Bridging",
+      subtitle: "Floc Chain Support (0–120 mg/L)",
+      desc: "Gelatinised plant starch links chitosan-bound particles into larger, tougher flocs so they do not break apart in bottom currents.",
       image: "/assets/images/subsea/bento-02-manifold.jpg"
     },
     {
-      title: "03 // Bentonite Deposit Compaction",
-      subtitle: "Layered Mineral Lamellae Ballasting ([Z%] Mass)",
-      desc: "Natural fine-grained bentonite clay (tested at 0–20% of dry sediment mass; 0–200 mg/L at 1.0 g/L sediment) packs closely into the floc matrix, raising settling velocity from [D] to [E] mm/s and resisting resuspension.",
+      title: "03 // Bentonite Weighting",
+      subtitle: "Mineral Ballasting (0–20% Mass)",
+      desc: "Fine natural bentonite clay packs into the floc structure, adding weight to speed up settling and help the settled layer resist resuspension.",
       image: "/assets/images/subsea/bento-03-adcp.jpg"
     },
     {
       title: "04 // Crawler-Mounted Release",
-      subtitle: "Direct Chemical Dosing Into Disturbed Sediment",
-      desc: "Engineered as a drop-in bio-flocculant treatment released directly by existing seabed mining crawlers into the discharge plume, eliminating bespoke vessel reconstructions while treating sediment at the source.",
+      subtitle: "Treated Right at the Source",
+      desc: "Released directly from existing mining crawlers into the discharge plume, so operators can treat disturbed sediment on site without rebuilding ships.",
       image: "/assets/images/subsea/bento-04-digital-twin.jpg"
     },
     {
-      title: "05 // G09 & ISA Compliance Proof",
-      subtitle: "Auditable Turbidity, Settling & Resuspension Metrics",
-      desc: "Generates measured suspended solids ([B%] reduction), turbidity ([A%] reduction), and settling data aligned with Cook Islands SBMA G09 guidelines and International Seabed Authority (ISA) EIS/EMMP requirements.",
+      title: "05 // Built for G09 & ISA Rules",
+      subtitle: "Practical Data for Environmental Permits",
+      desc: "Tracks turbidity, suspended solids, and settling rates to support Cook Islands SBMA G09 management plans and International Seabed Authority (ISA) reviews.",
       image: "/assets/images/subsea/bento-05-telemetry.jpg"
     },
     {
-      title: "06 // High-Salinity Seawater Kinetics",
-      subtitle: "Calibrated Across 0–35 ppt Abyssal Salinity",
-      desc: "Conventional land-based synthetic flocculants degrade in saline water. Our three-material recipe is specifically formulated and benchmarked at 35 ppt full-strength seawater across 0, 10, 20, and 35 ppt salinity sweeps.",
+      title: "06 // Works in 35 ppt Seawater",
+      subtitle: "Tested Across 0–35 ppt Salinity",
+      desc: "Many land-based synthetic flocculants lose performance in salty water. Our three-part mix is formulated for full-strength 35 ppt seawater across a 0, 10, 20, and 35 ppt sweep.",
       image: "/assets/images/subsea/bento-06-offshore-skid.jpg"
     },
     {
-      title: "07 // Marine Ecological Compatibility",
-      subtitle: "Bio-Based Alternative to Toxic Synthetic Polymers",
-      desc: "Uses biologically sourced chitosan and plant starch alongside natural bentonite to curb suspended plumes that clog filter feeders and bury benthic habitats, cutting treatment cost to [$M/m³] ([O%] savings).",
+      title: "07 // Safer for Marine Life",
+      subtitle: "Bio-Based Alternative to Synthetic PAM",
+      desc: "Replaces petroleum-derived polyacrylamide (which carries toxic acrylamide monomer risks) with chitosan, plant starch, and natural clay to protect filter feeders and benthic habitats.",
       image: "/assets/images/subsea/bento-07-pressure-vessel.jpg"
     }
   ];
@@ -87,6 +87,7 @@
       <div class="bento-modal-container">
         <div class="bento-modal-media">
           <img id="bento-modal-img" src="" alt="Subsystem Expanded View">
+          <div class="bento-modal-credit" id="bento-modal-credit"></div>
         </div>
         <div class="bento-modal-info">
           <h3 class="bento-modal-title" id="bento-modal-title"></h3>
@@ -123,6 +124,20 @@
     var imgSrc = (cardImg && (cardImg.currentSrc || cardImg.src)) || data.image;
     if (typeof window.qualifyUrl === "function" && imgSrc) {
       imgSrc = window.qualifyUrl(imgSrc);
+    }
+
+    var BENTO_CREDITS = [
+      "Image: Wikimedia Commons (CC BY-SA 2.0)",
+      "Image: Wikimedia Commons (CC BY 4.0)",
+      "Image: Wikimedia Commons (CC BY-SA 3.0)",
+      "Image: NOAA Photo Library (Public Domain)",
+      "Image: NOAA Photo Library (Public Domain)",
+      "Image: NOAA Ocean Explorer (Public Domain)",
+      "Image: NOAA Ocean Explorer (Public Domain)"
+    ];
+    var creditEl = document.getElementById("bento-modal-credit");
+    if (creditEl) {
+      creditEl.textContent = data.credit || BENTO_CREDITS[index] || "";
     }
 
     imgEl.src = imgSrc;
@@ -242,10 +257,11 @@
     arsenalItems: null
   };
 
-  function isNodeValid(nodeOrList) {
+  function isNodeValid(nodeOrList, minLen) {
     if (!nodeOrList) return false;
     if (nodeOrList instanceof NodeList || Array.isArray(nodeOrList)) {
-      return nodeOrList.length > 0 && document.contains(nodeOrList[0]);
+      var needed = minLen || 1;
+      return nodeOrList.length >= needed && document.contains(nodeOrList[0]) && document.contains(nodeOrList[nodeOrList.length - 1]);
     }
     return document.contains(nodeOrList);
   }
@@ -279,38 +295,31 @@
 
     if (anchor) {
       if (!statsEl) {
-        var statsList = (window.Conrad && Conrad.content && Conrad.content.get("home.stats")) || [];
-        if (statsList.length) {
-          var sec = document.createElement("section");
-          sec.id = "conrad-company-stats";
-          sec.className = "conrad-stats-section";
-          sec.innerHTML = `
-            <div class="conrad-stats-inner">
-              <div class="conrad-stats-header">
-                <div class="conrad-kicker">01 // THE PROBLEM &amp; VALIDATION BASELINE</div>
-                <h2 class="conrad-section-title">Net Zero Without Costing Our Oceans</h2>
-                <p class="conrad-section-lead">Clean-energy mineral demand is rising 10% annually while deep-sea mining plumes cut seabed animal abundance by 37% — driving our bio-based chitosan, starch, and bentonite treatment.</p>
-              </div>
-              <div class="conrad-stats-grid">
-                ${statsList.map(function(s) {
-                  return `
-                    <div class="conrad-stat-card">
-                      <div>
-                        <div class="conrad-stat-val">${escapeHTML(s.value)}</div>
-                        <div class="conrad-stat-label">${escapeHTML(s.label)}</div>
-                      </div>
-                      <div class="conrad-stat-sub">${escapeHTML(s.sub)}</div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
+        var sec = document.createElement("section");
+        sec.id = "conrad-company-stats";
+        sec.className = "conrad-stats-section";
+        sec.style.cssText = "padding-bottom: 0; border-bottom: none;";
+        sec.innerHTML = `
+          <div class="conrad-stats-inner">
+            <div class="conrad-stats-header" style="margin-bottom: 0;">
+              <div class="conrad-kicker">01 // THE PROBLEM &amp; VALIDATION BASELINE</div>
+              <h2 class="conrad-section-title">Net Zero Without Costing Our Oceans</h2>
+              <p class="conrad-section-lead">Mineral demand grows 10%/yr while plumes cut seafloor fauna 37% — driving our chitosan, starch, and bentonite treatment.</p>
             </div>
-          `;
-          anchor.parentNode.insertBefore(sec, anchor.nextSibling);
-          if (window.Global && Global.lenis) Global.lenis.resize();
-        }
+          </div>
+        `;
+        anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+        statsEl = sec;
+        if (window.Global && Global.lenis) Global.lenis.resize();
       } else if (statsEl.previousElementSibling !== anchor) {
         anchor.parentNode.insertBefore(statsEl, anchor.nextSibling);
+      }
+
+      // Move .ArsenalSlice (4 visual stat cards) directly under the stats header
+      var arsenalSlice = document.querySelector(".ArsenalSlice");
+      if (arsenalSlice && statsEl && arsenalSlice.previousElementSibling !== statsEl) {
+        statsEl.parentNode.insertBefore(arsenalSlice, statsEl.nextSibling);
+        if (window.Global && Global.lenis) Global.lenis.resize();
       }
     }
 
@@ -329,9 +338,9 @@
     }
 
     // 3. Update 7 Bento Cards text on Home
-    if (!isNodeValid(cachedDOM.cards)) cachedDOM.cards = document.querySelectorAll(".FeaturedProductsCard");
-    var cards = cachedDOM.cards;
     var subData = getSubData();
+    if (!isNodeValid(cachedDOM.cards, subData.length)) cachedDOM.cards = document.querySelectorAll(".FeaturedProductsCard");
+    var cards = cachedDOM.cards;
     cards.forEach(function(card, idx) {
       if (idx < subData.length) {
         var data = subData[idx];
@@ -348,21 +357,56 @@
           descHidden.innerText = data.subtitle;
         }
         var imgEl = card.querySelector("img");
-        if (imgEl && data.image && !imgEl.src.endsWith(data.image)) {
-          imgEl.src = data.image;
-          imgEl.removeAttribute("srcset");
+        if (imgEl && data.image) {
+          var targetImg = (typeof window.qualifyUrl === "function") ? window.qualifyUrl(data.image) : data.image;
+          card.querySelectorAll("picture source").forEach(function(srcEl) { srcEl.remove(); });
+          if (!imgEl.src || !imgEl.src.includes(data.image) || imgEl.hasAttribute("srcset")) {
+            imgEl.removeAttribute("srcset");
+            imgEl.removeAttribute("data-src");
+            imgEl.removeAttribute("data-srcset");
+            imgEl.src = targetImg;
+          }
+          if (!imgEl.dataset.conradImgLocked) {
+            imgEl.dataset.conradImgLocked = targetImg;
+            new MutationObserver(function() {
+              var locked = imgEl.dataset.conradImgLocked;
+              if (imgEl.hasAttribute("srcset")) imgEl.removeAttribute("srcset");
+              if (locked && !imgEl.src.includes(data.image)) {
+                imgEl.src = locked;
+              }
+            }).observe(imgEl, { attributes: true, attributeFilter: ["src", "srcset"] });
+          }
         }
       }
     });
 
     // 4. Update 4 ArsenalSlice metric cards images on Home
-    if (!isNodeValid(cachedDOM.arsenalItems)) cachedDOM.arsenalItems = document.querySelectorAll(".ArsenalSlice .ArsenalItem");
+    if (!isNodeValid(cachedDOM.arsenalItems, 4)) cachedDOM.arsenalItems = document.querySelectorAll(".ArsenalSlice .ArsenalItem");
     var arsenalItems = cachedDOM.arsenalItems;
+    var M = (window.Conrad && window.Conrad.MEDIA) || {};
     var arsenalImages = [
-      "/assets/images/subsea/bento-01-flocculation.jpg",
-      "/assets/images/subsea/bento-06-offshore-skid.jpg",
-      "/assets/images/subsea/bento-02-manifold.jpg",
-      "/assets/images/subsea/bento-05-telemetry.jpg"
+      M.arsenalMinerals || "/assets/images/subsea/arsenal-01-minerals.jpg",
+      M.arsenalFauna || "/assets/images/subsea/arsenal-02-fauna.jpg",
+      M.arsenalCrawler || "/assets/images/subsea/arsenal-03-crawler.jpg",
+      M.arsenalFlocculation || "/assets/images/subsea/arsenal-04-flocculation.jpg"
+    ];
+    var arsenalSources = [
+      "https://www.iea.org/reports/global-critical-minerals-outlook-2026/market-overview#abstract",
+      "https://www.nature.com/articles/s41559-025-02911-4",
+      "https://isa.org.jm/exploration-contracts/",
+      null
+    ];
+    var arsenalLabels = [
+      "Critical Mineral Demand",
+      "Seabed Fauna Loss",
+      "Global Seabed Contracts",
+      "Chitosan · Starch · Clay"
+    ];
+    var arsenalCredits = [
+      "Image: Tetra Tech",
+      "Image: Twinkl",
+      "Image: Stimson Center",
+      "Image: Smalted"
     ];
     arsenalItems.forEach(function(item, idx) {
       if (idx < arsenalImages.length) {
@@ -371,6 +415,34 @@
           img.src = arsenalImages[idx];
           img.removeAttribute("srcset");
         }
+      }
+      var sub = item.querySelector(".subtitle");
+      if (sub && arsenalLabels[idx] && sub.innerText !== arsenalLabels[idx]) {
+        sub.innerText = arsenalLabels[idx];
+      }
+      var bottom = item.querySelector(".bottom");
+      if (bottom && arsenalCredits[idx] && !bottom.querySelector(".arsenal-credit")) {
+        var creditEl = document.createElement("div");
+        creditEl.className = "arsenal-credit";
+        creditEl.textContent = arsenalCredits[idx];
+        bottom.appendChild(creditEl);
+      }
+      var srcUrl = arsenalSources[idx];
+      if (srcUrl && !item.dataset.sourceBound) {
+        item.dataset.sourceBound = "true";
+        item.style.cursor = "pointer";
+        var linkEl = item.tagName === "A" ? item : item.querySelector("a");
+        if (linkEl) {
+          linkEl.setAttribute("href", srcUrl);
+          linkEl.setAttribute("target", "_blank");
+          linkEl.setAttribute("rel", "noopener noreferrer");
+        }
+        item.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          window.open(srcUrl, "_blank", "noopener,noreferrer");
+        }, true);
       }
     });
   }
@@ -382,7 +454,8 @@
     ensureModalDOM();
     updateHomeContent();
 
-    if (!isNodeValid(cachedDOM.cards)) cachedDOM.cards = document.querySelectorAll(".FeaturedProductsCard");
+    var subDataLen = getSubData().length;
+    if (!isNodeValid(cachedDOM.cards, subDataLen)) cachedDOM.cards = document.querySelectorAll(".FeaturedProductsCard");
     var cards = cachedDOM.cards;
     cards.forEach(function(card, idx) {
       var pill = card.querySelector(".inspect-pill");

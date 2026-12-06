@@ -288,7 +288,7 @@ def test_tech_page_styling_and_table_html(page, base_url):
     page.wait_for_selector(".conrad-compare-table", timeout=12000)
     table_html = page.evaluate("() => document.querySelector('.conrad-compare-table')?.innerHTML || ''")
     assert "&lt;strong&gt;" not in table_html, "Comparison table should render HTML tags rather than escaped &lt;strong&gt;"
-    assert "<strong>Accelerated" in table_html, "Comparison table should contain unescaped <strong> tags"
+    assert "<strong>Bio-Derived" in table_html, "Comparison table should contain unescaped <strong> tags"
 
 
 @pytest.mark.interactive
@@ -321,7 +321,7 @@ def test_bio_relay_3d_scrubber(page, base_url):
 
     # 3. Verify stage 1 active initially
     active_stage = page.locator("#bio-relay-track .relay-step-text.active")
-    assert "01 // Chitosan Polymer Bridging" in active_stage.inner_text()
+    assert "01 // Chitosan Charge Binding" in active_stage.inner_text()
 
     # 4. Verify progress cells and navigation buttons
     cells = page.locator("#bio-relay-track .relay-cell")

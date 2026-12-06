@@ -103,7 +103,7 @@ h1, h2, h3, h4,
   font-family: var(--font-kicker) !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
-  font-size: 0.72rem !important;
+  font-size: 0.84rem !important;
 }
 
 /* === Micro-telemetry, Code & Readouts === */
@@ -273,10 +273,10 @@ h1, h2, h3, h4,
 /* === CONRAD PROTOTYPE: COMPANY STATS STRIP === */
 .conrad-stats-section {
   width: 100% !important;
-  background-color: #030303 !important;
+  background-color: #010101 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 4rem 2rem !important;
+  border-bottom: none !important;
+  padding: 3.25rem 2rem 0.25rem !important;
   box-sizing: border-box !important;
 }
 
@@ -288,7 +288,14 @@ h1, h2, h3, h4,
 }
 
 .conrad-stats-header {
-  margin-bottom: 2.25rem !important;
+  margin-bottom: 0 !important;
+}
+
+.conrad-stats-header .conrad-section-lead {
+  max-width: none !important;
+  font-size: clamp(1.08rem, 1.25vw, 1.28rem) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 0 !important;
 }
 
 .conrad-stats-grid {
@@ -379,6 +386,15 @@ h1, h2, h3, h4,
 }
 
 /* === OPTION B: SMOOTH EDITORIAL RISE FOR BENTO TEXT === */
+.FeaturedProductsCard .title,
+.FeaturedProductsCard h2.title {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  max-width: 100% !important;
+  padding-right: 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
 .FeaturedProductsCard .descriptionWrapper {
   overflow: hidden !important;
 }
@@ -475,8 +491,22 @@ h1, h2, h3, h4,
   display: block;
 }
 
+.bento-modal-credit {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.65rem;
+  font-family: var(--font-kicker);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.38);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .bento-modal-info {
-  padding: 1.75rem 2.25rem 2rem;
+  padding: 1.4rem 2rem 1.65rem;
   background: #080808;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-body);
@@ -484,31 +514,31 @@ h1, h2, h3, h4,
 
 .bento-modal-title {
   font-family: var(--font-heading) !important;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: 700;
   line-height: 1.15;
   color: #ffffff;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .bento-modal-subtitle {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 0.65rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.5rem;
 }
 
 .bento-modal-desc {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
   margin: 0;
-  max-width: 820px;
+  max-width: 860px;
 }
 
 /* === 2. ARSENAL STRIPS: Vertical Columns with exact original hover & style === */
@@ -516,7 +546,7 @@ h1, h2, h3, h4,
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
   gap: 1.5rem !important;
-  padding: 4rem 2rem !important;
+  padding: 0.75rem 2rem 4rem !important;
   width: 100% !important;
   box-sizing: border-box !important;
   background-color: #010101 !important;
@@ -592,12 +622,13 @@ h1, h2, h3, h4,
 }
 
 .ArsenalSlice .ArsenalItem .title {
-  font-size: 3.8rem !important;
+  font-size: clamp(2.25rem, 2.9vw, 3.2rem) !important;
   font-weight: 700 !important;
-  line-height: 1 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
   color: #ffffff !important;
   margin: 0 !important;
+  white-space: nowrap !important;
   grid-area: auto !important;
   transition: color 0.3s ease-out !important;
   font-family: var(--font-heading) !important;
@@ -611,11 +642,37 @@ h1, h2, h3, h4,
 }
 
 .ArsenalSlice .ArsenalItem .ResponsiveImage {
-  max-height: 160px !important;
+  height: 245px !important;
+  min-height: 245px !important;
+  max-height: 245px !important;
   width: 100% !important;
-  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  object-fit: cover !important;
   grid-area: auto !important;
-  margin: auto 0 !important;
+  margin: 0 !important;
+  border-radius: 2px !important;
+}
+
+.ArsenalSlice .ArsenalItem .ResponsiveImage img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+.ArsenalSlice .ArsenalItem .arsenal-credit {
+  margin-top: 0.3rem !important;
+  font-family: var(--font-kicker) !important;
+  font-size: 0.58rem !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  transition: color 0.3s ease-out !important;
+}
+
+.ArsenalSlice .ArsenalItem:hover .arsenal-credit {
+  color: rgba(0, 0, 0, 0.45) !important;
 }
 
 .ArsenalSlice .ArsenalItem .bottom {
@@ -625,9 +682,12 @@ h1, h2, h3, h4,
 }
 
 .ArsenalSlice .ArsenalItem .subtitle {
-  font-size: 0.95rem !important;
-  line-height: 1.45 !important;
-  font-weight: 400 !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.35rem, 1.65vw, 1.85rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
   text-transform: none !important;
   letter-spacing: 0.01rem !important;
   white-space: pre-wrap !important;
@@ -1065,7 +1125,7 @@ h1, h2, h3, h4,
   width: 100% !important;
   background-color: #000000 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  padding: 1.5rem 0 1rem !important;
+  padding: 4.5rem 0 4rem !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
@@ -1086,12 +1146,12 @@ h1, h2, h3, h4,
 }
 
 .conrad-spec-tab {
-  padding: 0.45rem 0.95rem !important;
+  padding: 0.6rem 1.15rem !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   background: transparent !important;
   color: rgba(255, 255, 255, 0.65) !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.68rem !important;
+  font-size: 0.82rem !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   cursor: pointer !important;
@@ -1128,9 +1188,10 @@ h1, h2, h3, h4,
 
 .conrad-spec-row {
   display: grid;
-  grid-template-columns: 280px 1fr 240px;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
   align-items: center;
-  padding: 0.65rem 0;
+  padding: 1.05rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background-color 0.2s ease, opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
@@ -1146,19 +1207,20 @@ h1, h2, h3, h4,
 
 .conrad-spec-param {
   font-family: var(--font-heading) !important;
-  font-size: 0.8rem !important;
+  font-size: 0.96rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.03em !important;
   text-transform: uppercase !important;
-  color: #ffffff !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   transition: color 0.2s ease !important;
 }
 
 .conrad-spec-val {
   font-family: var(--font-body) !important;
-  font-size: 0.95rem !important;
+  font-size: 1.12rem !important;
   font-weight: 500 !important;
   color: #ffffff !important;
+  line-height: 1.45 !important;
 }
 
 .conrad-spec-meta {
@@ -1175,7 +1237,7 @@ h1, h2, h3, h4,
   width: 100% !important;
   background-color: var(--color-bg) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  padding: 1.5rem 0 2rem !important;
+  padding: 4.5rem 0 5rem !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
@@ -1200,10 +1262,10 @@ h1, h2, h3, h4,
 }
 
 .conrad-compare-table th {
-  padding: 1.25rem 1.75rem !important;
+  padding: 1.35rem 1.75rem !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.72rem !important;
-  letter-spacing: 0.15em !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.03) !important;
@@ -1211,10 +1273,10 @@ h1, h2, h3, h4,
 }
 
 .conrad-compare-table td {
-  padding: 1.5rem 1.75rem !important;
+  padding: 1.65rem 1.75rem !important;
   font-family: var(--font-body) !important;
-  font-size: 0.95rem !important;
-  line-height: 1.45 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.5 !important;
   color: #ffffff !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
@@ -1242,24 +1304,24 @@ h1, h2, h3, h4,
 }
 
 .col-conrad strong {
-  font-size: 1.15rem !important;
+  font-size: 1.22rem !important;
   color: #ffffff !important;
   margin-right: 0.6rem !important;
 }
 
 .col-conrad .tag {
-  display: inline-block !important;
+  display: block !important;
+  margin-top: 0.3rem !important;
   padding: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
   font-family: var(--font-kicker) !important;
-  font-size: 0.65rem !important;
+  font-size: 0.78rem !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   color: #01B1C7 !important;
-  vertical-align: middle !important;
 }
 
 /* Active moving underline bar for product quality tabs */
@@ -1436,9 +1498,9 @@ h1, h2, h3, h4,
 
 .doctrine-list li {
   font-family: 'HelveticaNowDisplay', Helvetica, Arial, sans-serif !important;
-  font-size: 0.95rem !important;
-  line-height: 1.55 !important;
-  color: rgba(255, 255, 255, 0.65) !important;
+  font-size: 1.08rem !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
 }
 
 .doctrine-list li strong {
@@ -1492,7 +1554,7 @@ h1, h2, h3, h4,
 
 .step-num {
   font-family: var(--font-kicker) !important;
-  font-size: 0.75rem !important;
+  font-size: 0.86rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   color: #01B1C7 !important;
@@ -1500,10 +1562,10 @@ h1, h2, h3, h4,
 
 .step-stage {
   font-family: var(--font-kicker) !important;
-  font-size: 0.65rem !important;
-  letter-spacing: 0.14em !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.65) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 .step-val {
@@ -1701,12 +1763,12 @@ h1, h2, h3, h4,
 .conrad-pestle-grid {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
-  gap: 1.75rem !important;
+  gap: 2.25rem !important;
   margin-top: 3.5rem !important;
 }
 
 .conrad-pestle-card {
-  padding: 2.25rem 1.85rem !important;
+  padding: 2.5rem 2.2rem !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   background: rgba(255, 255, 255, 0.018) !important;
   box-sizing: border-box !important;
@@ -1728,7 +1790,7 @@ h1, h2, h3, h4,
 
 .pestle-num {
   font-family: var(--font-kicker) !important;
-  font-size: 0.68rem !important;
+  font-size: 0.82rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #01B1C7 !important;
@@ -1737,11 +1799,20 @@ h1, h2, h3, h4,
 
 .pestle-factor-tag {
   font-family: var(--font-heading) !important;
-  font-size: 1.15rem !important;
+  font-size: 1.35rem !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;
   color: #ffffff !important;
   line-height: 1.3 !important;
+}
+
+.pestle-stat {
+  font-family: var(--font-heading) !important;
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  margin-top: 0.45rem !important;
+  line-height: 1.35 !important;
 }
 
 .pestle-divider {
@@ -1765,9 +1836,9 @@ h1, h2, h3, h4,
   align-items: flex-start !important;
   gap: 0.65rem !important;
   font-family: var(--font-body) !important;
-  font-size: 0.88rem !important;
-  line-height: 1.6 !important;
-  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 1.04rem !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
 }
 
 .pestle-bullet {
@@ -2159,17 +2230,27 @@ h1, h2, h3, h4,
 
 .pricing-tier-badge {
   font-family: var(--font-kicker) !important;
-  font-size: 0.68rem !important;
+  font-size: 0.8rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.45) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
   margin-bottom: 1.2rem !important;
   margin-top: 0.6rem !important;
 }
 
 .pricing-tier-badge--featured {
   color: #01B1C7 !important;
+}
+
+.pricing-includes-label {
+  font-family: var(--font-kicker) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  margin-bottom: 1rem !important;
 }
 
 .pricing-price {
@@ -2206,11 +2287,11 @@ h1, h2, h3, h4,
 }
 
 .pricing-tagline {
-  font-size: 0.88rem !important;
+  font-size: 1.05rem !important;
   line-height: 1.5 !important;
-  color: rgba(255, 255, 255, 0.6) !important;
-  margin: 0 0 1.25rem !important;
-  min-height: 4rem !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  margin: 0 0 1.4rem !important;
+  min-height: 2.5rem !important;
 }
 
 .pricing-divider {
@@ -2223,20 +2304,20 @@ h1, h2, h3, h4,
 .pricing-features {
   list-style: none !important;
   padding: 0 !important;
-  margin: 0 0 1.75rem !important;
+  margin: 0 0 2rem !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.75rem !important;
+  gap: 0.9rem !important;
   flex: 1 !important;
 }
 
 .pricing-features li {
   display: flex !important;
   align-items: flex-start !important;
-  gap: 0.6rem !important;
-  font-size: 0.86rem !important;
-  line-height: 1.45 !important;
-  color: rgba(255, 255, 255, 0.82) !important;
+  gap: 0.65rem !important;
+  font-size: 1.04rem !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
 }
 
 .pricing-features li.pricing-excluded {
