@@ -155,7 +155,20 @@ window.Conrad = window.Conrad || {};
     arsenalCrawler: "/assets/images/subsea/arsenal-03-crawler.jpg",
     arsenalFlocculation: "/assets/images/subsea/arsenal-04-flocculation.jpg",
     sanityNav: "/_external/cdn.sanity.io/images/61nocsj5/production/0126fc76978b2fedd63aeeacd2e3b1f55f5c617f-952x952.png",
-    sanityEnv: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png"
+    sanityEnv: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png",
+    aboutHeroRov: "/assets/images/subsea/about-hero-rov.jpg",
+    aboutExploration: "/assets/images/subsea/about-d-exploration.jpg",
+    aboutRestoration: "/assets/images/subsea/about-r-restoration.jpg",
+    aboutUncertainty: "/assets/images/subsea/about-u-uncertainty.jpg",
+    aboutNavigation: "/assets/images/subsea/about-n-navigation.jpg",
+    aboutKnowledge: "/assets/images/subsea/about-k-knowledge.jpg",
+    aboutProtection: "/assets/images/subsea/biz-02-our-approach.jpg",
+    aboutAdaptation: "/assets/images/subsea/about-a-adaptation.jpg",
+    aboutSustainability: "/assets/images/subsea/about-s-sustainability.jpg",
+    aboutTechnology: "/assets/images/subsea/tech-06-deep-discoverer.jpg",
+    aboutOcean: "/assets/images/subsea/tech-04-okeanos-vessel.jpg",
+    aboutDiscovery: "/assets/images/subsea/about-d-discovery.jpg",
+    aboutObservation: "/assets/images/subsea/tech-03-ctd-rosette.jpg"
   };
 
   function resolveTokens(val) {
@@ -226,6 +239,21 @@ window.Conrad = window.Conrad || {};
     if (metaTitle && (!document.title || document.title.includes("Anduril") || !document.title.includes(companyName))) {
       document.title = metaTitle;
     }
+
+    var brandUpper = isCn ? "POSEIDON" : "DRUNKEAST";
+    var metaDesc = isCn
+      ? "POSEIDON develops deep-sea environmental safeguards and closed-loop subsea operations for marine preservation."
+      : "DRUNKEAST develops deep-sea environmental safeguards and closed-loop subsea operations for marine preservation.";
+    var metaSiteEl = document.querySelector('meta[property="og:site_name"]');
+    if (metaSiteEl && metaSiteEl.getAttribute("content") !== brandUpper) metaSiteEl.setAttribute("content", brandUpper);
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach(function(sel) {
+      var el = document.querySelector(sel);
+      if (el && metaTitle && el.getAttribute("content") !== metaTitle) el.setAttribute("content", metaTitle);
+    });
+    ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'].forEach(function(sel) {
+      var el = document.querySelector(sel);
+      if (el && el.getAttribute("content") !== metaDesc) el.setAttribute("content", metaDesc);
+    });
 
     var rawEmblem = isCn ? "/assets/images/brand/poseidon-trident.png" : "/assets/images/brand/drunkeast-swirl.png";
     var rawEmblemSvg = isCn ? "/assets/images/brand/poseidon-trident.svg" : "/assets/images/brand/drunkeast-swirl.svg";

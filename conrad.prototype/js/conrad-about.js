@@ -12,7 +12,7 @@ window.generateContactHTML = function(kicker, leadText) {
   var company = isChina ? "POSEIDON" : "DRUNKEAST";
   var k = kicker || contactData.kicker || "02 // GET IN TOUCH";
   var l = leadText || contactData.lead || "Have a question, an idea, or an opportunity to collaborate? We welcome conversations with fellow innovators, ocean researchers, and mining concession operators.";
-  var email = contactData.email || "teamdrunkeast@gmail.com";
+  var email = contactData.email || (isChina ? "teamposeidon@gmail.com" : "teamdrunkeast@gmail.com");
   var mission = aboutData.mission || "";
   var vision = aboutData.vision || "";
   var storyParas = aboutData.storyParagraphs || [];
@@ -126,7 +126,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Deep-Sea Exploration",
       subtitle: "D — Deep-Sea Exploration",
       desc: "Investigating the mysteries, extreme pressures, and environmental dynamics of the abyssal plain.",
-      image: "/assets/images/subsea/benthic-collector.jpg"
+      image: "/assets/images/subsea/about-d-exploration.jpg"
     },
     {
       letter: "R",
@@ -134,7 +134,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Restoration",
       subtitle: "R — Restoration",
       desc: "Developing solutions that support the recovery of marine environments.",
-      image: "/assets/images/subsea/bento-01-flocculation.jpg"
+      image: "/assets/images/subsea/about-r-restoration.jpg"
     },
     {
       letter: "U",
@@ -142,7 +142,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Uncertainty",
       subtitle: "U — Uncertainty",
       desc: "Embracing the unknown through research, experimentation, and critical thinking.",
-      image: "/assets/images/subsea/bento-04-digital-twin.jpg"
+      image: "/assets/images/subsea/about-u-uncertainty.jpg"
     },
     {
       letter: "N",
@@ -150,7 +150,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Navigation",
       subtitle: "N — Navigation",
       desc: "Finding pathways through complex scientific and environmental challenges.",
-      image: "/_external/cdn.sanity.io/images/61nocsj5/production/0126fc76978b2fedd63aeeacd2e3b1f55f5c617f-952x952.png"
+      image: "/assets/images/subsea/about-n-navigation.jpg"
     },
     {
       letter: "K",
@@ -158,7 +158,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Knowledge",
       subtitle: "K — Knowledge",
       desc: "Turning research and evidence into informed decisions.",
-      image: "/assets/images/subsea/bento-05-telemetry.jpg"
+      image: "/assets/images/subsea/about-k-knowledge.jpg"
     },
     {
       letter: "E",
@@ -166,7 +166,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Environmental Protection",
       subtitle: "E — Environmental Protection",
       desc: "Prioritising the health and resilience of marine ecosystems.",
-      image: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png"
+      image: "/assets/images/subsea/biz-02-our-approach.jpg"
     },
     {
       letter: "A",
@@ -174,7 +174,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Adaptation",
       subtitle: "A — Adaptation",
       desc: "Responding to changing conditions with flexible, innovative solutions.",
-      image: "/assets/images/subsea/bento-02-manifold.jpg"
+      image: "/assets/images/subsea/about-a-adaptation.jpg"
     },
     {
       letter: "S",
@@ -182,7 +182,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Sustainability",
       subtitle: "S — Sustainability",
       desc: "Balancing technological progress with long-term environmental responsibility.",
-      image: "/assets/images/subsea/bento-03-adcp.jpg"
+      image: "/assets/images/subsea/about-s-sustainability.jpg"
     },
     {
       letter: "T",
@@ -190,7 +190,7 @@ window.generateContactHTML = function(kicker, leadText) {
       title: "Technology",
       subtitle: "T — Technology",
       desc: "Applying science and engineering to tackle real-world problems.",
-      image: "/assets/images/subsea/bento-07-pressure-vessel.jpg"
+      image: "/assets/images/subsea/tech-06-deep-discoverer.jpg"
     }
   ];
 
@@ -854,15 +854,25 @@ window.generateContactHTML = function(kicker, leadText) {
     if (h2 && h2.innerText !== heroTitle) {
       h2.innerText = heroTitle;
     }
-    var heroImg = hero.querySelector("img.ResponsiveImage, img");
-    var subseaCollectorPath = (typeof window.qualifyUrl === "function") 
-      ? window.qualifyUrl("/assets/images/subsea/benthic-collector.jpg") 
-      : "/assets/images/subsea/benthic-collector.jpg";
-    if (heroImg && (!heroImg.src.includes("benthic-collector") || heroImg.hasAttribute("srcset"))) {
-      heroImg.src = subseaCollectorPath;
-      heroImg.removeAttribute("srcset");
-      heroImg.alt = "Autonomous Deep-Sea Plume Mitigation Platform";
+    function syncAboutHeroImage(heroEl) {
+      if (!heroEl) return;
+      var aboutHeroPath = (typeof window.qualifyUrl === "function")
+        ? window.qualifyUrl("/assets/images/subsea/about-hero-rov.jpg")
+        : "/assets/images/subsea/about-hero-rov.jpg";
+      var sources = heroEl.querySelectorAll("picture source");
+      sources.forEach(function(s) {
+        if (s.getAttribute("srcset") !== aboutHeroPath) {
+          s.setAttribute("srcset", aboutHeroPath);
+        }
+      });
+      var heroImg = heroEl.querySelector("img.ResponsiveImage, img");
+      if (heroImg && (!heroImg.src.includes("about-hero-rov") || heroImg.hasAttribute("srcset"))) {
+        heroImg.src = aboutHeroPath;
+        heroImg.removeAttribute("srcset");
+        heroImg.alt = "NOAA ROV Deep Discoverer conducting abyssal ocean exploration";
+      }
     }
+    syncAboutHeroImage(hero);
 
     var needsRebuild = (currentMountedEdition !== activeEdition);
 
@@ -937,7 +947,9 @@ window.generateContactHTML = function(kicker, leadText) {
     var hero = document.querySelector(".PageHero");
     var track = document.getElementById("conrad-walkalone-track");
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
-    if (p !== lastAboutRoute || (hero && !track) || (track && currentMountedEdition !== activeEdition)) {
+    var heroImg = hero ? hero.querySelector("img.ResponsiveImage, img") : null;
+    var heroNeedsSwap = isAboutRoute() && heroImg && !heroImg.src.includes("about-hero-rov");
+    if (p !== lastAboutRoute || (hero && !track) || (track && currentMountedEdition !== activeEdition) || heroNeedsSwap) {
       lastAboutRoute = p;
       ensureAboutTrack();
     }

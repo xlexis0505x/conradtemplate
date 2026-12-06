@@ -423,55 +423,55 @@ window.Conrad.CONTENT_GLOBAL = {
         letter: "D",
         word: "Deep-Sea Exploration",
         principle: "Investigating the mysteries and challenges of the deep ocean.",
-        image: "{{media.collector}}"
+        image: "{{media.aboutExploration}}"
       },
       {
         letter: "R",
         word: "Restoration",
         principle: "Developing solutions that support the recovery of marine environments.",
-        image: "{{media.flocculation}}"
+        image: "{{media.aboutRestoration}}"
       },
       {
         letter: "U",
         word: "Uncertainty",
         principle: "Embracing the unknown through research, experimentation, and critical thinking.",
-        image: "{{media.digitalTwin}}"
+        image: "{{media.aboutUncertainty}}"
       },
       {
         letter: "N",
         word: "Navigation",
         principle: "Finding pathways through complex scientific and environmental challenges.",
-        image: "{{media.sanityNav}}"
+        image: "{{media.aboutNavigation}}"
       },
       {
         letter: "K",
         word: "Knowledge",
         principle: "Turning research and evidence into informed decisions.",
-        image: "{{media.telemetry}}"
+        image: "{{media.aboutKnowledge}}"
       },
       {
         letter: "E",
         word: "Environmental Protection",
         principle: "Prioritising the health and resilience of marine ecosystems.",
-        image: "{{media.sanityEnv}}"
+        image: "{{media.aboutProtection}}"
       },
       {
         letter: "A",
         word: "Adaptation",
         principle: "Responding to changing conditions with flexible, innovative solutions.",
-        image: "{{media.manifold}}"
+        image: "{{media.aboutAdaptation}}"
       },
       {
         letter: "S",
         word: "Sustainability",
         principle: "Balancing technological progress with long-term environmental responsibility.",
-        image: "{{media.adcp}}"
+        image: "{{media.aboutSustainability}}"
       },
       {
         letter: "T",
         word: "Technology",
         principle: "Applying science and engineering to tackle real-world problems.",
-        image: "{{media.pressureVessel}}"
+        image: "{{media.aboutTechnology}}"
       }
     ],
 

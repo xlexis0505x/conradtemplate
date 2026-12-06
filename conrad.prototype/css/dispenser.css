@@ -469,3 +469,40 @@ body.modal-3d-open .ProductVariationsSlice .ProductVariationsCard.is-modal-sourc
     display: none;
   }
 }
+
+/* ==========================================================================
+   About Page: Enlarged Right-Side Acronym Slider Typography
+   ========================================================================== */
+#conrad-walkalone-sticky .walkalone-info-panel {
+  width: clamp(290px, 27vw, 430px);
+}
+
+#conrad-walkalone-sticky .walkalone-info-stage {
+  font-size: clamp(0.88rem, 1.05vw, 1.05rem);
+  letter-spacing: 0.16em;
+  margin-bottom: 0.65rem;
+}
+
+#conrad-walkalone-sticky .walkalone-info-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  margin-bottom: 0.85rem;
+  line-height: 1.08;
+}
+
+#conrad-walkalone-sticky .walkalone-info-desc {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.48;
+}
+
+@media (max-width: 960px) {
+  #conrad-walkalone-sticky .walkalone-info-panel {
+    width: min(88vw, 380px);
+  }
+  #conrad-walkalone-sticky .walkalone-info-title {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+  #conrad-walkalone-sticky .walkalone-info-desc {
+    font-size: clamp(0.95rem, 3.2vw, 1.12rem);
+  }
+}

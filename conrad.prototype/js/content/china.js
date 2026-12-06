@@ -281,49 +281,49 @@ window.Conrad.CONTENT_CHINA = {
         letter: "P",
         word: "Protection",
         principle: "Safeguarding marine ecosystems through responsible innovation.",
-        image: "{{media.collector}}"
+        image: "{{media.aboutProtection}}"
       },
       {
         letter: "O",
         word: "Ocean",
         principle: "Placing the ocean at the heart of our research and development.",
-        image: "{{media.sanityEnv}}"
+        image: "{{media.aboutOcean}}"
       },
       {
         letter: "S",
         word: "Sustainability",
         principle: "Designing solutions with long-term environmental impact in mind.",
-        image: "{{media.flocculation}}"
+        image: "{{media.aboutSustainability}}"
       },
       {
         letter: "E",
         word: "Exploration",
         principle: "Investigating the deep sea and the challenges that remain unknown.",
-        image: "{{media.offshoreSkid}}"
+        image: "{{media.aboutExploration}}"
       },
       {
         letter: "I",
         word: "Innovation",
         principle: "Turning scientific ideas into practical, effective solutions.",
-        image: "{{media.manifold}}"
+        image: "{{media.aboutTechnology}}"
       },
       {
         letter: "D",
         word: "Discovery",
         principle: "Using experimentation and research to deepen our understanding.",
-        image: "{{media.digitalTwin}}"
+        image: "{{media.aboutDiscovery}}"
       },
       {
         letter: "O",
         word: "Observation",
         principle: "Examining environmental changes through evidence and scientific measurement.",
-        image: "{{media.adcp}}"
+        image: "{{media.aboutObservation}}"
       },
       {
         letter: "N",
         word: "Navigation",
         principle: "Finding a path towards a more sustainable relationship between technology and the ocean.",
-        image: "{{media.telemetry}}"
+        image: "{{media.aboutNavigation}}"
       }
     ],
 
