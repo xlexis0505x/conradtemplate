@@ -400,7 +400,8 @@ function qualifyUrl(url) {
   var brandEl = document.getElementById('conrad-portrait-brand');
   function syncPortraitGate() {
     if (!gate) return;
-    var isChina = window.CONRAD_EDITION === 'china' || window.location.pathname.indexOf('/cn') === 0 || window.location.pathname.indexOf('/conradtemplate/cn') === 0 || window.location.search.indexOf('edition=china') !== -1;
+    var host = (window.location.hostname || '').toLowerCase();
+    var isChina = window.CONRAD_EDITION === 'china' || host === 'drunkeast.cc' || host === 'www.drunkeast.cc' || window.location.pathname.indexOf('/cn') === 0 || window.location.pathname.indexOf('/conradtemplate/cn') === 0 || window.location.search.indexOf('edition=china') !== -1;
     if (brandEl) {
       brandEl.textContent = (isChina ? 'POSEIDON' : 'DRUNKEAST') + ' // VIEWPORT NOTICE';
     }

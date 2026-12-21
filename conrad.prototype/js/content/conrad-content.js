@@ -33,7 +33,7 @@ window.Conrad = window.Conrad || {};
     // Priority B: Domain / hostname detection (for production multi-domain deployments)
     try {
       var host = (window.location.hostname || "").toLowerCase();
-      if (host.includes("poseidon") || host.endsWith(".cn") || host.includes("china")) {
+      if (host.includes("poseidon") || host.endsWith(".cn") || host.includes("china") || host === "drunkeast.cc" || host === "www.drunkeast.cc") {
         return "china";
       }
     } catch (e) {}

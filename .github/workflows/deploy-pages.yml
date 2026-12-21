@@ -30,7 +30,7 @@ jobs:
           pip install pillow
 
       - name: Build site artifact
-        run: python3 scripts/build_site.py --src conrad.prototype --out _site --base /conradtemplate/
+        run: python3 scripts/build_site.py --src conrad.prototype --out _site --base /
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
