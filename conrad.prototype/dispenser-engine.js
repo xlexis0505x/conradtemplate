@@ -256,12 +256,19 @@ export class DispenserScene {
     });
   }
 
+  preloadModel(rawUrl) {
+    if (!rawUrl || this._sceneCache.has(rawUrl)) return;
+    this._loadModel(rawUrl);
+  }
+
   _loadModel(rawUrl, onLoaded) {
     const modelKey = rawUrl || this.modelUrl;
     if (this._sceneCache.has(modelKey)) {
-      this._activateCachedModel(this._sceneCache.get(modelKey));
+      if (this.modelUrl === modelKey) {
+        this._activateCachedModel(this._sceneCache.get(modelKey));
+        if (typeof this.onReady === "function") this.onReady(this);
+      }
       if (typeof onLoaded === "function") onLoaded(this);
-      if (typeof this.onReady === "function") this.onReady(this);
       return;
     }
     const dracoLoader = new DRACOLoader();

@@ -370,17 +370,22 @@
           onHotspotsUpdate: updateHotspots,
           onClearSelection: resetUI,
           onReady: function(s) {
-            s.setPaused(true);
-            // Preload crawler & cartridges models during idle time so active model & UI stay responsive
-            var preloadOthers = function() {
-              if (!sceneInstance) return;
-              s._loadModel(VARIANTS.crawler.modelUrl);
-              s._loadModel(VARIANTS.cartridges.modelUrl);
-            };
-            if ("requestIdleCallback" in window) {
-              window.requestIdleCallback(preloadOthers, { timeout: 2500 });
-            } else {
-              setTimeout(preloadOthers, 1200);
+            if (!transitioning && (!dialogEl || !dialogEl.open)) {
+              s.setPaused(true);
+            }
+            if (!s._othersPreloaded) {
+              s._othersPreloaded = true;
+              // Preload crawler & cartridges models during idle time without switching active model
+              var preloadOthers = function() {
+                if (!sceneInstance || sceneInstance !== s) return;
+                s.preloadModel(VARIANTS.crawler.modelUrl);
+                s.preloadModel(VARIANTS.cartridges.modelUrl);
+              };
+              if ("requestIdleCallback" in window) {
+                window.requestIdleCallback(preloadOthers, { timeout: 2500 });
+              } else {
+                setTimeout(preloadOthers, 1200);
+              }
             }
             resolve(s);
           }
@@ -615,9 +620,7 @@
         row.style.transform = "";
         var lbl = row.querySelector(".label");
         var val = row.querySelector(".value");
-        var k = (lbl && specs[lbl.textContent.trim().toUpperCase()])
-          ? lbl.textContent.trim().toUpperCase()
-          : keys[idx];
+        var k = keys[idx];
         if (lbl && lbl.textContent !== k) lbl.textContent = k;
         if (val && specs[k] && val.textContent !== specs[k]) val.textContent = specs[k];
       });

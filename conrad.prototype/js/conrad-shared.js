@@ -3,7 +3,7 @@
  */
 
 window.Conrad = window.Conrad || {};
-Conrad.ASSET_VER = "20261206";
+Conrad.ASSET_VER = "20261221";
 Conrad.DEBUG = false;
 
 // ── Shared Utilities ───────────────────────────────────────
