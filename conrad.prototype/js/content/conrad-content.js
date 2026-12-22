@@ -120,32 +120,41 @@ window.Conrad = window.Conrad || {};
     return output;
   }
 
-  // ── Centralized Post-Experiment Swap Config ─────────────────────────
-  // When lab experiments & photography are ready, update values here once.
+  // ── Centralized Verified Lab Data & Post-Experiment Metrics ─────────
+  // Updated from Dec 19–21, 2026 bench trials (200 mL, 2.0 g/L kaolin, 35‰ seawater, pH 8.0 ± 0.2, 300 rpm, 5 min settling).
   Conrad.METRICS = {
-    chitosanRange: "0–3 mg/L",
-    starchRange: "0–120 mg/L",
-    bentoniteRange: "0–20% dry mass",
-    salinitySweep: "0, 10, 20, 35 ppt",
-    sedimentLoad: "1.0 g/L",
-    chitosanOptimal: "0–3 mg/L test range",
-    starchOptimal: "0–120 mg/L test range",
-    bentoniteOptimal: "0–20% dry mass test range",
-    turbidityReduction: "Pending jar-test data",
-    solidsReduction: "Pending jar-test data",
-    settlingVelocity: "Pending Stokes measurement",
-    settlingTime: "Pending bench timing",
-    mixingSchedule: "1–2 min rapid mix (bench protocol)",
-    unitCost: "Pending lab cost model",
-    costSavings: "Pending benchmark vs. PAM"
+    chitosanStock: "0.5% (5 mg/mL)",
+    pacStock: "10 mg/mL",
+    pamStock: "25 mg/mL",
+    chitosanRange: "0.5–2.0 mL (optimal 0.5 mL / 12.5 mg/L)",
+    pacRange: "0.5–1.5 mL (optimal 1.0 mL / 50 mg/L)",
+    pamRange: "0.5–1.5 mL (optimal 1.0 mL / 125 mg/L)",
+    solidifierRange: "0–30% dry kaolin (optimal 20% / 80 mg)",
+    solidifierFormula: "85% calcined kaolin, 10% light-burned MgO, 5% CaCl₂",
+    salinitySweep: "35‰ seawater (pH 8.0 ± 0.2)",
+    sedimentLoad: "2.0 g/L kaolin (0.40 g / 200 mL)",
+    chitosanOptimal: "0.5 mL of 0.5% (12.5 mg/L)",
+    pacOptimal: "1.0 mL of 10 mg/mL (50 mg/L)",
+    pamOptimal: "1.0 mL of 25 mg/mL (125 mg/L)",
+    solidifierOptimal: "80 mg / 20% dry kaolin mass",
+    turbidityControl: "620 NTU (7.6 cm interface, 1.4 cm drop)",
+    turbidityOptimal: "42 NTU (3.4 cm interface, 5.6 cm drop)",
+    turbidityReduction: "93.2% (620 → 42 NTU in 5 min)",
+    solidsReduction: "5.6 cm interface drop (9.0 → 3.4 cm)",
+    flocSize: "Dense 100–500 μm flocs",
+    settlingVelocity: "5.6 cm / 5 min (1.12 cm/min interface)",
+    settlingTime: "5 min undisturbed settling",
+    mixingSchedule: "300 rpm rapid mix · simultaneous order (chitosan → PAC → PAM)",
+    unitCost: "US$0.24–0.73 / m³ reagent (~US$1.20 / m³ including energy and labour costs)",
+    costSavings: "Reagent US$0.24–0.73/m³ · ~US$1.20/m³ including energy and labour costs"
   };
 
   Conrad.MEDIA = {
     collector: "/assets/images/subsea/benthic-collector.jpg",
-    flocculation: "/assets/images/subsea/bento-01-flocculation.jpg?v=20261206",
-    manifold: "/assets/images/subsea/bento-02-manifold.jpg?v=20261206",
-    adcp: "/assets/images/subsea/bento-03-adcp.jpg?v=20261206",
-    digitalTwin: "/assets/images/subsea/bento-04-digital-twin.jpg?v=20261206",
+    flocculation: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m",
+    manifold: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222m",
+    adcp: "/assets/images/subsea/lab-flocs-beakers.jpg?v=20261222m",
+    digitalTwin: "/assets/images/subsea/lab-settled-topdown.jpg?v=20261222m",
     telemetry: "/assets/images/subsea/bento-05-telemetry.jpg?v=20261206",
     offshoreSkid: "/assets/images/subsea/bento-06-offshore-skid.jpg?v=20261206",
     pressureVessel: "/assets/images/subsea/bento-07-pressure-vessel.jpg?v=20261206",
@@ -153,10 +162,11 @@ window.Conrad = window.Conrad || {};
     arsenalMinerals: "/assets/images/subsea/arsenal-01-minerals.jpg",
     arsenalFauna: "/assets/images/subsea/arsenal-02-fauna.jpg",
     arsenalCrawler: "/assets/images/subsea/arsenal-03-crawler.jpg",
-    arsenalFlocculation: "/assets/images/subsea/arsenal-04-flocculation.jpg",
+    arsenalFlocculation: "/assets/images/subsea/lab-before-after-1370.jpg?v=20261222m",
     sanityNav: "/_external/cdn.sanity.io/images/61nocsj5/production/0126fc76978b2fedd63aeeacd2e3b1f55f5c617f-952x952.png",
     sanityEnv: "/_external/cdn.sanity.io/images/61nocsj5/production/b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080.png",
-    aboutHeroRov: "/assets/images/subsea/about-hero-rov.jpg",
+    aboutHeroRov: "/assets/images/subsea/about-hero-team.jpg",
+    aboutHeroTeam: "/assets/images/subsea/about-hero-team.jpg",
     aboutExploration: "/assets/images/subsea/about-d-exploration.jpg",
     aboutRestoration: "/assets/images/subsea/about-r-restoration.jpg",
     aboutUncertainty: "/assets/images/subsea/about-u-uncertainty.jpg",
@@ -546,8 +556,8 @@ window.Conrad = window.Conrad || {};
   }
 
   function replaceVideosWithPlaceholders() {
-    // 1. Immediately pause, suppress and remove any raw video element
-    var rawVideos = document.querySelectorAll("video");
+    // 1. Immediately pause, suppress and remove any legacy raw video element (keep explicitly allowed scrubbers)
+    var rawVideos = document.querySelectorAll("video:not([data-conrad-allow-video='true'])");
     rawVideos.forEach(function(v) {
       try {
         v.pause();

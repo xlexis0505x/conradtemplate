@@ -31,7 +31,7 @@
     {
       "_key": "c4a9e6e10228",
       "_type": "featuredAnnouncementSlice",
-      "description": "Crawler-Released Chitosan, Plant Starch & Bentonite Bio-Flocculation",
+      "description": "Crawler-Released Chitosan, PAC & Anionic PAM Flocculation + 20% Mineral Solidifier",
       "hideSlice": false,
       "mediaType": "none",
       "page": [
@@ -51,7 +51,7 @@
         {
           "_key": "e5a34e8b3fbf",
           "_type": "featuredProduct",
-          "description": "Bio-Derived Amino Charge Neutralisation ([X mg/L])",
+          "description": "Bio-Derived Amino Charge Neutralisation (0.5 mL, 0.5% / 12.5 mg/L)",
           "image": {
             "_type": "imageWithMeta",
             "asset": {
@@ -79,7 +79,7 @@
         {
           "_key": "360b2b2d9ea4",
           "_type": "featuredProduct",
-          "description": "Gelatinised Polymer Chain Bridging ([Y mg/L])",
+          "description": "Polyaluminum Chloride Coagulation (1.0 mL, 10 mg/mL / 50 mg/L)",
           "image": {
             "_type": "imageWithMeta",
             "alt": "test",
@@ -103,12 +103,12 @@
           "layout": "",
           "mediaType": "image",
           "page": [],
-          "title": "02 // PLANT-STARCH REINFORCEMENT"
+          "title": "02 // PAC COAGULATION"
         },
         {
           "_key": "0a5ecc59f60a",
           "_type": "featuredProduct",
-          "description": "Layered Mineral Lamellae Ballasting ([Z%] Mass)",
+          "description": "Anionic PAM Bridging (1.0 mL, 25 mg/mL) + 20% Mineral Solidifier",
           "image": {
             "_type": "imageWithMeta",
             "asset": {
@@ -131,7 +131,7 @@
           "layout": "",
           "mediaType": "image",
           "page": [],
-          "title": "03 // BENTONITE DEPOSIT COMPACTION"
+          "title": "03 // MINERAL SOLIDIFICATION & SETTLING"
         },
         {
           "_key": "35fe2e286a1b",
@@ -424,7 +424,7 @@
               "title": "3 Agents"
             }
           },
-          "subtitle": "3-Part Bio-Formula\nChitosan (0–3 mg/L), plant starch (0–120 mg/L), and bentonite (0–20% dry mass) in 35 ppt seawater."
+          "subtitle": "3-Part Optimised Formula\nChitosan (0.5 mL), PAC (1.0 mL), and anionic PAM (1.0 mL) + 20% mineral solidifier — 93.2% turbidity drop (620 → 42 NTU)."
         }
       ],
       "backgroundColor": {

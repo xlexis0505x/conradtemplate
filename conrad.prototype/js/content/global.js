@@ -15,74 +15,74 @@ window.Conrad.CONTENT_GLOBAL = {
   home: {
     heroKicker: "DEEP-SEA PLUME MITIGATION // 2026",
     heroTitle: "Because Net Zero Should Not Cost Us the Ocean",
-    heroLead: "DrunkEast mixes chitosan, plant starch, and bentonite into a bio-based crawler treatment that settles seabed mining plumes faster.",
+    heroLead: "DrunkEast combines chitosan, polyaluminum chloride (PAC), and anionic polyacrylamide (PAM) with an active mineral solidification powder to settle deep-sea mining plumes — cutting turbidity 93.2% in 5 minutes.",
     
     // Stats Bar (Directly below video)
     stats: [
       {
-        value: "+10% / yr",
-        label: "CRITICAL MINERAL DEMAND",
-        sub: "Annual clean-energy mineral growth (IEA 2026)"
+        value: "93.2%",
+        label: "TURBIDITY REDUCTION",
+        sub: "620 → 42 NTU in 5 min (2.0 g/L kaolin, 35‰)"
       },
       {
-        value: "-37%",
-        label: "SEABED FAUNA LOSS",
-        sub: "Fauna drop inside unmitigated tracks (Nature E&E, 2025)"
+        value: "5.6 cm",
+        label: "INTERFACE DROP / 5 MIN",
+        sub: "9.0 → 3.4 cm vs. 1.4 cm untreated control"
       },
       {
-        value: "254,654 km²",
-        label: "COOK ISLANDS EEZ",
-        sub: "Three exploration areas (CIC, Moana, CSR)"
+        value: "US$0.24–0.73",
+        label: "REAGENT COST / m³",
+        sub: "~US$1.20/m³ including energy and labour costs"
       },
       {
-        value: "3-Part Formula",
-        label: "BIO-BASED TREATMENT",
-        sub: "Chitosan, plant starch & bentonite in 35 ppt seawater"
+        value: "100–500 μm",
+        label: "COMPACT FLOC SIZE",
+        sub: "Chitosan + PAC + anionic PAM + 20% solidifier"
       }
     ],
 
     // 7 Core Subsystem Bento Cards
     bentoCards: [
       {
-        title: "01 // Chitosan Binding",
-        subtitle: "Charge Binding ({{metrics.chitosanRange}})",
-        desc: "Binds negatively charged abyssal clay in 35 ppt seawater without synthetic acrylamide monomers.",
+        title: "01 // Chitosan Charge Binding",
+        subtitle: "Optimal {{metrics.chitosanOptimal}}",
+        desc: "Bio-based coagulant aid initiates charge neutralisation on negative kaolin clay, cutting required PAC and PAM dosages.",
         image: "{{media.flocculation}}"
       },
       {
-        title: "02 // Plant-Starch Bridging",
-        subtitle: "Floc Support ({{metrics.starchRange}})",
-        desc: "Links chitosan-bound particles into tougher flocs that hold together in bottom currents.",
+        title: "02 // PAC Coagulation",
+        subtitle: "Optimal {{metrics.pacOptimal}}",
+        desc: "Polyaluminum chloride neutralises remaining surface charges aggressively to destabilise fine silt into dense micro-clumps.",
         image: "{{media.manifold}}"
       },
       {
-        title: "03 // Bentonite Weighting",
-        subtitle: "Mineral Ballast ({{metrics.bentoniteRange}})",
-        desc: "Natural clay weights the floc matrix to speed settling and resist resuspension.",
+        title: "03 // Anionic PAM Bridging",
+        subtitle: "Optimal {{metrics.pamOptimal}}",
+        desc: "Long polymer chains bridge micro-clumps into dense 100–500 μm macro-flocs that settle 5.6 cm in 5 minutes (93.2% clearer).",
         image: "{{media.adcp}}"
       },
       {
-        title: "04 // Crawler-Mounted Release",
-        subtitle: "Source Treatment",
-        desc: "Dosed directly from existing mining crawlers into the discharge plume — no ship rebuilds.",
+        title: "04 // Mineral Solidification",
+        subtitle: "Optimal 20% (80 mg / 200 mL)",
+        desc: "85% calcined kaolin, 10% light-burned MgO, and 5% CaCl₂ stabilises flocculated sediment and maintains deposit integrity.",
         image: "{{media.digitalTwin}}"
       },
       {
         title: "05 // Built for G09 & ISA Rules",
-        subtitle: "Permit-Ready Data",
-        desc: "Logs turbidity, suspended solids, and settling rates for SBMA G09 and ISA reviews.",
+        subtitle: "Permit-Ready Lab Data",
+        desc: "Verified 620 → 42 NTU turbidity drop and settling metrics supporting SBMA G09, ISA EIA, and UN SDG 14 reporting.",
         image: "{{media.telemetry}}"
       },
       {
-        title: "06 // Works in 35 ppt Seawater",
-        subtitle: "0–35 ppt Salinity Sweep",
-        desc: "Formulated for full-strength 35 ppt seawater where standard land flocculants lose strength.",
+        title: "06 // Works in 35‰ Seawater",
+        subtitle: "pH 8.0 ± 0.2 · 300 rpm Mix",
+        desc: "Simultaneous dosing in order (chitosan → PAC → PAM) outperforms 2-min staged dosing in full-strength 35‰ seawater.",
         image: "{{media.offshoreSkid}}"
       },
       {
-        title: "07 // Safer for Marine Life",
-        subtitle: "Bio-Based vs. Synthetic PAM",
-        desc: "Replaces synthetic polyacrylamide with chitosan, starch, and clay to protect benthic life.",
+        title: "07 // Low-Dose & Cost-Ready",
+        subtitle: "US$0.24–0.73 / m³ Reagents",
+        desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at 2.0–3.0 mL, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
         image: "{{media.pressureVessel}}"
       }
     ],
@@ -90,24 +90,24 @@ window.Conrad.CONTENT_GLOBAL = {
     // Interactive Scrubber Steps
     scrubber: {
       kicker: "02 // HOW IT WORKS",
-      title: "Crawler-Released Bio-Flocculation",
-      lead: "Four steps from seafloor disturbance to settled sediment.",
+      title: "Crawler-Released 3-Part Flocculation",
+      lead: "Four verified steps from fine clay plume to stabilised seabed deposit.",
       steps: [
         {
-          heading: "01 // Seafloor Disturbance",
-          desc: "Crawlers stir up fine clay plumes that cut seabed animal abundance by 37%."
+          heading: "01 // Chitosan Charge Binding",
+          desc: "0.5 mL of 0.5% chitosan (12.5 mg/L) binds negatively charged kaolin clay and initiates micro-flocs."
         },
         {
-          heading: "02 // Crawler Release",
-          desc: "The crawler doses chitosan, plant starch, and bentonite directly into the wake."
+          heading: "02 // PAC Coagulation",
+          desc: "1.0 mL of 10 mg/mL PAC (50 mg/L) aggressively neutralises remaining charges to form dense micro-clumps."
         },
         {
-          heading: "03 // Clumping & Weighting",
-          desc: "Chitosan binds silt, starch holds flocs together, and bentonite weights them down."
+          heading: "03 // Anionic PAM Bridging",
+          desc: "1.0 mL of 25 mg/mL anionic PAM (125 mg/L) bridges micro-clumps into dense 100–500 μm macro-flocs."
         },
         {
-          heading: "04 // Settling & Monitoring",
-          desc: "Heavier flocs drop back onto the track while sensors log G09 and ISA data."
+          heading: "04 // Solidification & Settling",
+          desc: "20% active mineral solidification powder (80 mg / 200 mL) stabilises the floc — 93.2% turbidity drop (620 → 42 NTU)."
         }
       ]
     }
@@ -127,112 +127,112 @@ window.Conrad.CONTENT_GLOBAL = {
         { label: "CARTRIDGES", value: "3 × Modular" }
       ]
     },
-    kicker: "02 // FORMULATION & PROTOCOL",
-    title: "Bio-Flocculant & Crawler Release",
-    lead: "Chitosan, plant starch, and bentonite formulated for 35 ppt seawater.",
+    kicker: "02 // FORMULATION & LAB DATA",
+    title: "Chitosan–PAC–PAM System & Validation",
+    lead: "Three-reagent flocculation plus 20% active mineral solidification powder, validated in 35‰ simulated seawater (pH 8.0 ± 0.2).",
     tabs: [
       { filter: "all", label: "ALL" },
       { filter: "chassis", label: "FORMULATION" },
       { filter: "dosing", label: "DOSAGE & MIXING" },
       { filter: "sensing", label: "SETTLING & TURBIDITY" },
-      { filter: "materials", label: "SALINITY & SAFETY" },
-      { filter: "interfaces", label: "CRAWLER RELEASE" }
+      { filter: "materials", label: "SOLIDIFICATION" },
+      { filter: "interfaces", label: "COST & COMPLIANCE" }
     ],
     schematics: [
       {
         schematic: "all",
         image: "{{media.collector}}",
-        badge: "OVERVIEW // THREE-PART MIX",
-        title: "Crawler-Released Bio-Flocculant Formulation",
-        tag: "CHITOSAN · PLANT STARCH · BENTONITE // 35 PPT SEAWATER"
+        badge: "OVERVIEW // THREE-REAGENT + SOLIDIFIER",
+        title: "Crawler-Released Chitosan–PAC–Anionic PAM System",
+        tag: "CHITOSAN · PAC · ANIONIC PAM · 20% SOLIDIFIER // 35‰ SEAWATER"
       },
       {
         schematic: "chassis",
         image: "{{media.flocculation}}",
-        badge: "CHEMISTRY // THREE MATERIALS",
-        title: "CHITOSAN, PLANT STARCH & BENTONITE MATRIX",
-        tag: "1.0 G DRY SEDIMENT/L // 3–4 REPLICATES"
+        badge: "CHEMISTRY // OPTIMAL RECIPE",
+        title: "0.5 mL CHITOSAN + 1.0 mL PAC + 1.0 mL PAM",
+        tag: "PER 200 mL OF 2.0 g/L KAOLIN (0.40 g DRY)"
       },
       {
         schematic: "dosing",
         image: "{{media.manifold}}",
-        badge: "DOSAGE SWEEP // JAR-TEST MATRIX",
-        title: "RATIO TUNING & RAPID MIXING",
-        tag: "{{metrics.chitosanRange}} CHITOSAN · {{metrics.starchRange}} STARCH · {{metrics.bentoniteRange}}"
+        badge: "DOSAGE ORDER // 300 RPM MIX",
+        title: "SIMULTANEOUS ORDERED DOSING",
+        tag: "CHITOSAN → PAC → ANIONIC PAM // 5 MIN SETTLING"
       },
       {
         schematic: "sensing",
         image: "{{media.adcp}}",
-        badge: "BENCH METRICS // SETTLING",
-        title: "TURBIDITY, SUSPENDED SOLIDS & SETTLING SPEED",
-        tag: "MEASURED VS. UNTREATED CONTROL"
+        badge: "LAB RESULTS // 93.2% REMOVAL",
+        title: "620 → 42 NTU · 5.6 cm INTERFACE DROP",
+        tag: "DENSE 100–500 μm FLOCS IN 5 MIN"
       },
       {
         schematic: "materials",
         image: "{{media.pressureVessel}}",
-        badge: "SALINITY & SAFETY // 0–35 PPT",
-        title: "BIO-BASED INGREDIENTS & SALINITY SWEEP",
-        tag: "NO SYNTHETIC ACRYLAMIDE MONOMERS"
+        badge: "SOLIDIFICATION // DEC 21 REPORT",
+        title: "20% ACTIVE MINERAL SOLIDIFICATION POWDER",
+        tag: "85% CALCINED KAOLIN · 10% MgO · 5% CaCl₂"
       },
       {
         schematic: "interfaces",
         image: "{{media.telemetry}}",
-        badge: "DEPLOYMENT // CRAWLER FIT",
-        title: "DIRECT CRAWLER RELEASE & EMMP REPORTING",
-        tag: "BUILT FOR SBMA G09 & ISA REVIEWS"
+        badge: "UNIT ECONOMICS // COMPLIANCE",
+        title: "US$0.24–0.73 / m³ REAGENT COST",
+        tag: "~US$1.20/m³ INCL. ENERGY & LABOUR · SBMA G09 & ISA"
       }
     ],
     specs: [
-      { category: "chassis", param: "THREE-PART FORMULA", val: "Chitosan + Gelatinised Plant Starch + Natural Bentonite Clay" },
-      { category: "chassis", param: "TEST BASELINE", val: "{{metrics.sedimentLoad}} dry sediment in 35 ppt artificial seawater (3–4 replicates)" },
-      { category: "dosing", param: "DOSAGE SWEEP", val: "Chitosan {{metrics.chitosanRange}} · Starch {{metrics.starchRange}} · Bentonite {{metrics.bentoniteRange}}" },
-      { category: "dosing", param: "MIXING PROTOCOL", val: "{{metrics.mixingSchedule}}" },
-      { category: "sensing", param: "TURBIDITY & SOLIDS", val: "{{metrics.turbidityReduction}} (measured vs. untreated control)" },
-      { category: "sensing", param: "SETTLING SPEED & TIME", val: "{{metrics.settlingVelocity}} · {{metrics.settlingTime}}" },
-      { category: "materials", param: "SALINITY SWEEP", val: "{{metrics.salinitySweep}} (treated vs. untreated)" },
-      { category: "materials", param: "SAFETY PROFILE", val: "Bio-derived polymers & natural clay — no synthetic acrylamide" },
-      { category: "interfaces", param: "CRAWLER RELEASE", val: "Direct dosing into mining crawler discharge wake" },
-      { category: "interfaces", param: "COST & COMPLIANCE", val: "{{metrics.unitCost}} · Aligned with SBMA G09 & ISA reviews" }
+      { category: "chassis", param: "FLOCCULATION FORMULA", val: "Chitosan (0.5%) + Polyaluminum Chloride (PAC, 10 mg/mL) + Anionic PAM (25 mg/mL)" },
+      { category: "chassis", param: "OPTIMAL DOSAGE (200 mL)", val: "0.5 mL chitosan (12.5 mg/L) + 1.0 mL PAC (50 mg/L) + 1.0 mL anionic PAM (125 mg/L)" },
+      { category: "chassis", param: "TEST BASELINE", val: "2.0 g/L kaolin (0.40 g / 200 mL) in 35‰ simulated seawater, pH 8.0 ± 0.2 (plus 7 L tank scale-up)" },
+      { category: "dosing", param: "MIXING & ADDITION ORDER", val: "{{metrics.mixingSchedule}}" },
+      { category: "dosing", param: "OVERDOSING LIMIT", val: "2.0–3.0 mL PAC/PAM causes yellowing (excess PAC) & elevated viscosity (excess PAM)" },
+      { category: "sensing", param: "TURBIDITY REDUCTION", val: "620 NTU (control) → 42 NTU (optimal) — 93.2% removal after 5 min settling" },
+      { category: "sensing", param: "INTERFACE DROP & FLOC SIZE", val: "9.0 → 3.4 cm (5.6 cm drop vs. 1.4 cm control) · dense 100–500 μm flocs" },
+      { category: "materials", param: "SOLIDIFICATION POWDER", val: "85% 200-mesh calcined kaolin (600 °C, 1 h) + 10% light-burned MgO + 5% CaCl₂" },
+      { category: "materials", param: "OPTIMAL SOLIDIFIER DOSE", val: "20% mass ratio to dry kaolin (80 mg / 200 mL; tested at 0%, 10%, 20%, 30%)" },
+      { category: "interfaces", param: "COST MODEL", val: "{{metrics.unitCost}} · Aligned with SBMA G09, ISA EIA & UN SDG 14" }
     ],
     comparison: {
       kicker: "03 // HOW WE COMPARE",
-      title: "Bio-Flocculant vs. Synthetic PAM",
-      lead: "Comparing our three-part bio mix against industrial PAM (SNF, Buckman, Fumiao, Baomo, Jianghai).",
+      title: "3-Part Optimised System vs. Single Synthetic PAM",
+      lead: "Comparing our chitosan–PAC–anionic PAM + mineral solidifier recipe against conventional single-reagent PAM and passive monitoring.",
       headers: {
         metric: "DIMENSION",
-        conrad: "DRUNKEAST BIO-FLOCCULANT",
-        legacy: "SYNTHETIC PAM / PASSIVE"
+        conrad: "DRUNKEAST 3-PART SYSTEM",
+        legacy: "SYNTHETIC-ONLY PAM / PASSIVE"
       },
       rows: [
         {
-          metric: "Toxicity Risk",
-          conrad: "<strong>Bio-Derived + Natural Clay</strong> <span class=\"tag\">NO ACRYLAMIDE</span>",
-          legacy: "Toxic acrylamide monomer risk (<=0.1% limit)"
+          metric: "Turbidity Removal",
+          conrad: "<strong>93.2% (620 → 42 NTU)</strong> <span class=\"tag\">5 MIN LAB</span>",
+          legacy: "Passive tracking leaves plumes suspended for weeks"
         },
         {
-          metric: "35 ppt Seawater",
-          conrad: "<strong>35 ppt Seawater Formula</strong> <span class=\"tag\">0–35 PPT SWEEP</span>",
-          legacy: "Sensitive to pH, salt, and charge shifts"
+          metric: "Settling Speed",
+          conrad: "<strong>5.6 cm / 5 min Drop</strong> <span class=\"tag\">100–500 μm</span>",
+          legacy: "1.4 cm control drop; loose flocs break under shear"
         },
         {
-          metric: "Dosing Setup",
-          conrad: "<strong>3-Cartridge Crawler Feed</strong> <span class=\"tag\">DROP-IN UNIT</span>",
-          legacy: "35–60 min powder mixing + dedicated skids"
+          metric: "Chemical Load",
+          conrad: "<strong>Chitosan-Assisted Low Dose</strong> <span class=\"tag\">NO YELLOWING</span>",
+          legacy: "High single-reagent dose raises viscosity & residual monomer"
         },
         {
-          metric: "Plume Control",
-          conrad: "<strong>Active In-Plume Settling</strong> <span class=\"tag\">3-PART MIX</span>",
-          legacy: "Passive buoys only track drift (-37% fauna)"
+          metric: "35‰ Seawater",
+          conrad: "<strong>Validated at 35‰, pH 8.0</strong> <span class=\"tag\">ORDER-TUNED</span>",
+          legacy: "Sensitive to salinity, pH, and charge shifts"
         },
         {
-          metric: "Cost Profile",
-          conrad: "<strong>Natural Feedstocks</strong> <span class=\"tag\">MODEL IN PROGRESS</span>",
-          legacy: "~13k–50k+ RMB/ton + corrosion-resistant skids"
+          metric: "Unit Cost",
+          conrad: "<strong>US$0.24–0.73 / m³ Reagents</strong> <span class=\"tag\">~$1.20 TOTAL</span>",
+          legacy: "Larger ship tanks, 35–60 min make-down, higher CapEx"
         },
         {
-          metric: "Compliance Fit",
-          conrad: "<strong>SBMA G09 &amp; ISA Ready</strong> <span class=\"tag\">SETTLING + TURBIDITY</span>",
-          legacy: "Residual polymer monitoring &amp; gel-buildup risk"
+          metric: "Deposit Stability",
+          conrad: "<strong>20% Mineral Solidifier</strong> <span class=\"tag\">KAOLIN / MgO / CaCl₂</span>",
+          legacy: "Resuspends easily under benthic bottom currents"
         }
       ]
     }
@@ -240,54 +240,54 @@ window.Conrad.CONTENT_GLOBAL = {
 
   // ── Business Route Content ────────────────────────────────
   biz: {
-    kicker: "01 // MARKET & VALUE",
-    title: "Built for Seabed Plume Rules",
-    lead: "Helping mining operators hit plume limits and permit targets without slowing operations.",
+    kicker: "01 // OPPORTUNITY & POSITIONING",
+    title: "Closing the Deep-Sea Plume Treatment Gap",
+    lead: "We are the deep-sea plume mitigation innovator providing fast, eco-safe clarity for marine ecosystems amid rising seabed mining threats.",
     
-    // Market Sizing TAM / SAM / SOM
+    // Market Sizing TAM / SAM / SOM (aligned with Innovation Brief)
     sizing: {
-      kicker: "02 // MARKET SIZING",
-      title: "Cook Islands to Global Scale",
-      lead: "Start with Cook Islands pilot trials, then expand across ISA nodule concessions.",
+      kicker: "02 // MARKET SIZING & COMPETITION",
+      title: "From Cook Islands Pilots to CCZ Scale",
+      lead: "Starting with Cook Islands licence holders (CIC Limited, Moana Minerals, Cobalt Seabed Resources) and expanding across 17 polymetallic-nodule exploration contracts in the Clarion–Clipperton Zone.",
       cards: [
         {
-          stage: "INITIAL SOM // 3-YEAR PILOT",
-          cost: "$100k – $300k",
-          sub: "1 PILOT RESEARCH CONTRACT",
+          stage: "SOM // INITIAL COMMERCIALISATION",
+          cost: "2–3 Pilots",
+          sub: "COOK ISLANDS BEACHHEAD",
           meta: [
-            { label: "Target", value: "CIC / Moana / CSR" },
-            { label: "Scope", value: "Plume model & pilot skid" },
-            { label: "Goal", value: "SBMA G09 baseline" }
+            { label: "Targets", value: "CIC, Moana Minerals, CSR" },
+            { label: "Secondary", value: "Marine eng. & env. consultants" },
+            { label: "Goal", value: "1 pilot within 6 months" }
           ]
         },
         {
-          stage: "INITIAL SAM // COOK ISLANDS",
-          cost: "$600k – $1.8M",
-          sub: "3 LICENSED OPERATORS",
+          stage: "SAM // POLYMETALLIC NODULES",
+          cost: "17 Contracts",
+          sub: "ISA PMN EXPLORATION",
           meta: [
-            { label: "Holders", value: "CIC, Moana Minerals, CSR" },
-            { label: "Area", value: "254,654 km² EEZ" },
-            { label: "Budget", value: "$200k–$600k / operator" }
+            { label: "Core Region", value: "Clarion–Clipperton Zone (CCZ)" },
+            { label: "Depth", value: "4,000–6,000 m seabed" },
+            { label: "Driver", value: "Permit-timeline procurement" }
           ]
         },
         {
-          stage: "PRELIMINARY TAM // 22 CONTRACTS",
-          cost: "$4.4M – $13.2M",
-          sub: "3-YEAR PROJECT SPEND",
+          stage: "TAM // ALL ISA CONTRACTS",
+          cost: "3 Mineral Types",
+          sub: "GLOBAL SEABED EXPLORATION",
           meta: [
-            { label: "Base", value: "19 ISA + 3 Cook Islands" },
-            { label: "Unit Spend", value: "$200k–$600k / 3 yrs" },
-            { label: "Status", value: "Illustrative; pending validation" }
+            { label: "Scope", value: "Nodules, sulfides, crusts" },
+            { label: "Regulators", value: "ISA & Cook Islands SBMA" },
+            { label: "CCZ Market", value: "Low single-digit billions" }
           ]
         },
         {
-          stage: "INDUSTRY TAM // 2026 – 2034",
-          cost: "$6.18B → $65.56B",
-          sub: "34.3% CAGR · CRITICAL MINERALS",
+          stage: "OPERATOR BENCHMARK // NORI CCZ",
+          cost: "US$130–390M / yr",
+          sub: "ENV. BUDGET PER OPERATOR",
           meta: [
-            { label: "Metals", value: "Ni, Co, Cu, Mn" },
-            { label: "Buyers", value: "Operators & marine contractors" },
-            { label: "Driver", value: "IEA: demand doubles by 2040" }
+            { label: "Annual Opex", value: "~US$2.6B (10.5 Mt × $243.6/wmt)" },
+            { label: "Env. Share", value: "5–15% of total opex" },
+            { label: "Demand", value: "IEA: 4× minerals by 2040" }
           ]
         }
       ]
@@ -332,11 +332,11 @@ window.Conrad.CONTENT_GLOBAL = {
         {
           letter: "T",
           name: "TECHNOLOGICAL",
-          stat: "Built for 35 ppt seawater",
+          stat: "93.2% drop in 35‰ seawater",
           points: [
-            "Standard PAM degrades in high salinity",
-            "Tested across 0, 10, 20, and 35 ppt seawater",
-            "Direct crawler dosing — no ship rebuilds"
+            "620 → 42 NTU in 5 min (5.6 cm interface drop)",
+            "Simultaneous order: chitosan → PAC → anionic PAM",
+            "20% calcined kaolin / MgO / CaCl₂ solidifier"
           ]
         },
         {
@@ -345,8 +345,8 @@ window.Conrad.CONTENT_GLOBAL = {
           stat: "40–44 yr seabed recovery",
           points: [
             "Unmitigated tracks cut fauna by 37%",
-            "Faster settling limits wider plume drift",
-            "Bio-based mix avoids acrylamide residue"
+            "Dense 100–500 μm flocs limit plume drift",
+            "Chitosan cuts PAC & PAM dosage; aligned with SDG 14"
           ]
         },
         {

@@ -47,15 +47,15 @@
       title: "Portable Settling-Solidification Dispenser",
       specs: {
         "CAD ENVELOPE": "557 × 525 × 336 mm (Portable Sled · Anodized Shell)",
-        "OPERATIONAL SCOPE": "Bench & Coastal Jar-Test Carrier",
+        "OPERATIONAL SCOPE": "Bench & Coastal Lab Test Carrier",
         "DISCHARGE VELOCITY": "< 0.3 m/s (Downward Flared Dispersion Nozzle)",
-        "TURBIDITY & SETTLING": "Bench Validation Pending (35 ppt Seawater Protocol)",
-        "DOSING CHEMISTRY": "Chitosan (0–3 mg/L) · Plant Starch (0–120 mg/L) · Bentonite (0–20%)",
+        "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 5.6 cm / 5 min (35‰ Seawater)",
+        "DOSING CHEMISTRY": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)",
         "REGULATORY TARGET": "ISA Draft Exploitation Reg. 44 & SBMA G09 Baseline"
       },
       parts: [
         { id: "housing", label: "Sealed Housing", desc: "Anodised shell with gasketed lid and rubber-footed bench sled." },
-        { id: "cartridges", label: "Reagent Cartridges", desc: "Three quick-swap canisters for chitosan, plant starch, and bentonite." },
+        { id: "cartridges", label: "Reagent Cartridges", desc: "Three quick-swap canisters for chitosan (0.5%), PAC (10 mg/mL), and anionic PAM (25 mg/mL)." },
         { id: "pump", label: "Metering Pumps", desc: "Tri-channel dosing ports holding exact feed ratios." },
         { id: "mix", label: "Rapid-Mix Chamber", desc: "Inline vortex chamber for fast charge binding and bridging." },
         { id: "nozzle", label: "Dispersion Nozzle", desc: "Flared outlet seeding disturbed sediment plumes evenly." },
@@ -74,13 +74,13 @@
         "CAD ENVELOPE": "828 × 512 × 496 mm (Rear Crawler Saddle Module)",
         "TARGET DEPTH": "Up to 6,000 m (Titanium & Anodized Alloy Frame)",
         "DISCHARGE VELOCITY": "< 0.3 m/s (5-Port Wide-Span Wake Diffuser Bar)",
-        "TURBIDITY & SETTLING": "In-Plume Seeding (Bench Validation Pending)",
+        "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 100–500 μm Flocs + 20% Solidifier",
         "ACOUSTIC MONITORING": "75 kHz / 300 kHz Dual ADCP + Optical Turbidity Pod",
-        "DOSING CHEMISTRY": "High-Capacity Cartridges (Chitosan · Starch · Bentonite)"
+        "DOSING CHEMISTRY": "High-Capacity Cartridges (Chitosan · PAC · Anionic PAM)"
       },
       parts: [
         { id: "chassis", label: "Mining Crawler", desc: "Tracked nodule crawler carrying the dosing module over its discharge wake." },
-        { id: "tanks", label: "Reagent Cartridges", desc: "Three high-capacity bayonet canisters for chitosan, starch, and bentonite." },
+        { id: "tanks", label: "Reagent Cartridges", desc: "Three high-capacity bayonet canisters for chitosan, PAC, and anionic PAM." },
         { id: "pumps", label: "Dosing Manifold", desc: "Tri-channel subsea manifold with proportional solenoids and stainless headers." },
         { id: "intake", label: "Wake Vortex Mixer", desc: "Inline exhaust shroud with static vortex ribs for fast dispersion." },
         { id: "diffuser", label: "Benthic Diffuser Bar", desc: "5-port titanium bar seeding disturbed wakes below 0.3 m/s." },
@@ -93,20 +93,20 @@
       canvasId: "conrad-var-cartridges-canvas",
       ariaLabel: "Inspect 3D Modular Ternary Reagent Cartridges",
       modelUrl: "/models/cartridges.glb?v=" + MODEL_VER,
-      kicker: "03 // CONSUMABLE PAYLOAD · TERNARY BIO-COMPOSITE",
+      kicker: "03 // CONSUMABLE PAYLOAD · CHITOSAN · PAC · PAM",
       title: "Modular Reagent Cartridges",
       specs: {
         "CAD ENVELOPE": "164 × 444 × 164 mm per Bayonet Canister",
-        "DOSAGE SWEEP": "0–3 mg/L Chitosan · 0–120 mg/L Starch · 0–20% Bentonite",
-        "TURBIDITY & SETTLING": "Bench Jar-Test Protocol (Pending Lab Data)",
-        "SALINITY CALIBRATION": "0, 10, 20, and 35 ppt Artificial Seawater",
-        "DOSING CHEMISTRY": "Chitosan Biopolymer · Gelatinised Starch · Bentonite Clay",
-        "SAFETY PROFILE": "Bio-Derived & Natural Clay · No Synthetic Acrylamide"
+        "OPTIMAL DOSE (200 mL)": "0.5 mL Chitosan · 1.0 mL PAC · 1.0 mL Anionic PAM",
+        "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 5.6 cm / 5 min Settling",
+        "SOLIDIFIER ADDITION": "20% (80 mg): 85% Calcined Kaolin · 10% MgO · 5% CaCl₂",
+        "DOSING CHEMISTRY": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)",
+        "UNIT REAGENT COST": "US$0.24–0.73 / m³ (~US$1.20 / m³ incl. energy & labour)"
       },
       parts: [
-        { id: "chitosan", label: "Chitosan Biopolymer", desc: "Marine biopolymer (0–3 mg/L) binding fine clay in 35 ppt seawater." },
-        { id: "starch", label: "Gelatinised Plant Starch", desc: "Plant starch (0–120 mg/L) holding flocs together in bottom currents." },
-        { id: "bentonite", label: "Bentonite Clay", desc: "Natural clay (0–20% dry mass) weighting flocs for faster settling." }
+        { id: "chitosan", label: "Chitosan (0.5%)", desc: "Bio-based aid (0.5 mL / 12.5 mg/L) initiating clay charge neutralisation and cutting PAC/PAM doses." },
+        { id: "pac", label: "PAC (10 mg/mL)", desc: "Polyaluminum chloride (1.0 mL / 50 mg/L) neutralising remaining charge to form dense micro-clumps." },
+        { id: "pam", label: "Anionic PAM (25 mg/mL)", desc: "Long polymer chains (1.0 mL / 125 mg/L) bridging clumps into dense 100–500 μm macro-flocs." }
       ]
     }
   };
@@ -605,7 +605,7 @@
     }
     var keys = Object.keys(specs);
     var rows = container.querySelectorAll(".characteristic-container");
-    if (isCloned && rows.length !== keys.length) {
+    if ((isCloned || rows.length > 0) && rows.length !== keys.length) {
       container.innerHTML = "";
       keys.forEach(function(k) {
         var row = el("div", "characteristic-container");
@@ -642,9 +642,36 @@
     }
   }
 
+  function ensureCardFooter(card) {
+    if (card.querySelector(".conrad-var-card-footer")) return;
+    var footer = el("div", "conrad-var-card-footer");
+    footer.setAttribute("aria-hidden", "true");
+    var label = el("span", null, "Inspect 3D Model");
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("viewBox", "0 0 14 14");
+    svg.setAttribute("fill", "none");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.4");
+    path.setAttribute("stroke-linecap", "square");
+    svg.appendChild(path);
+    footer.appendChild(label);
+    footer.appendChild(svg);
+    card.appendChild(footer);
+  }
+
   function setupCardPreview(card, variantKey) {
     var v = VARIANTS[variantKey];
     card.setAttribute("data-dispenser-variant", variantKey);
+    // Clear any InView-applied inline hide styles on original & cloned cards alike
+    card.style.opacity = "";
+    card.style.transform = "";
+    card.style.visibility = "";
+    card.style.willChange = "";
 
     var headerEl = card.querySelector(".card-header");
     if (headerEl) headerEl.remove();
@@ -653,9 +680,20 @@
 
     applyCardSpecs(card, v.specs, variantKey !== "portable");
 
+    // Make the entire card clickable (not just the top 3D preview box)
+    if (!card._conradOpenBound) {
+      card._conradOpenBound = true;
+      card.addEventListener("pointerenter", warmModal);
+      card.addEventListener("click", function(e) {
+        if (e.target && e.target.closest("a")) return;
+        openModal(card.getAttribute("data-dispenser-variant") || variantKey);
+      });
+    }
+
     var existingPreview = card.querySelector(".conrad-var-3d-preview");
     if (existingPreview) {
       ensureCardTitle(card, variantKey, existingPreview);
+      ensureCardFooter(card);
       return;
     }
 
@@ -671,8 +709,6 @@
     canvas.setAttribute("data-dispenser-variant", variantKey);
     wrap.appendChild(canvas);
 
-    wrap.addEventListener("click", function() { openModal(variantKey); });
-    wrap.addEventListener("pointerenter", warmModal);
     wrap.addEventListener("keydown", function(e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -686,6 +722,7 @@
       card.insertBefore(wrap, card.firstChild);
     }
     ensureCardTitle(card, variantKey, wrap);
+    ensureCardFooter(card);
   }
 
   function mountPreviewScene(variantKey) {
@@ -734,6 +771,12 @@
     var portableCard = rootPv.querySelector(".ProductVariationsSlice .ProductVariationsCard");
     if (!portableCard || !grid) return;
 
+    // Subtle editorial interaction hint line above the 3 cards
+    if (!grid.querySelector(".conrad-var-grid-hint")) {
+      var hint = el("p", "conrad-var-grid-hint", "Interactive 3D — select any unit to orbit & inspect components");
+      grid.insertBefore(hint, grid.firstChild);
+    }
+
     // 1. Setup left card (Portable Dispenser)
     setupCardPreview(portableCard, "portable");
 
@@ -750,6 +793,12 @@
     var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 60); };
     idle(function() {
       if (!document.getElementById(VARIANTS.portable.canvasId)) return;
+      // Re-sync portable card specs & footer after late framework hydration
+      var pCard = findCard("portable");
+      if (pCard) {
+        applyCardSpecs(pCard, VARIANTS.portable.specs, false);
+        ensureCardFooter(pCard);
+      }
       mountPreviewScene("portable");
       setTimeout(function() { mountPreviewScene("crawler"); }, 90);
       setTimeout(function() { mountPreviewScene("cartridges"); }, 180);

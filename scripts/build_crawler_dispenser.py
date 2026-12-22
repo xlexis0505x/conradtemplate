@@ -171,9 +171,9 @@ def build():
     lens = make_mat("Mat_Lens", (0.02, 0.18, 0.26), roughness=0.08, clearcoat=0.9, clearcoat_roughness=0.05,
                     emission=(0.08, 0.58, 0.76), emission_strength=0.9)
 
-    m_chitosan = make_mat("Mat_Chitosan", (0.14, 0.46, 0.64), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
-    m_starch = make_mat("Mat_Starch", (0.64, 0.46, 0.14), roughness=0.20, clearcoat=0.70, clearcoat_roughness=0.12)
-    m_bentonite = make_mat("Mat_Bentonite", (0.34, 0.22, 0.14), roughness=0.34, clearcoat=0.45, clearcoat_roughness=0.16)
+    m_chitosan = make_mat("Mat_Chitosan", (0.04, 0.56, 0.88), roughness=0.16, clearcoat=0.78, clearcoat_roughness=0.10)
+    m_pac = make_mat("Mat_PAC", (0.94, 0.42, 0.05), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
+    m_pam = make_mat("Mat_PAM", (0.84, 0.88, 0.90), roughness=0.16, clearcoat=0.88, clearcoat_roughness=0.08)
 
     # =========================================================================
     # 1. DEEP-SEA MINING CRAWLER BASE (Front = -X, Rear = +X, Ground = -0.290)
@@ -304,7 +304,7 @@ def build():
     # and make the 3 Reagent Tanks, Dosing Manifold, Wake Vortex Mixer, Benthic Diffuser Bar, Dual ADCP Array, and ROV Umbilical each crisp highlightable rear modules!
 
     # ---- 2B. Three Reagent Cartridges Mounted Across the Rear Deck (matching handheld design) ----
-    for name, ty, mat in (("Chitosan", -0.100, m_chitosan), ("Starch", 0.0, m_starch), ("Bentonite", 0.100, m_bentonite)):
+    for name, ty, mat in (("Chitosan", -0.100, m_chitosan), ("PAC", 0.0, m_pac), ("PAM", 0.100, m_pam)):
         t_parts = [
             cyl(f"{name}_Vessel", 0.038, 0.138, (0.258, ty, 0.020), mat, verts=44, bev=0.003),
             # Top & bottom machined titanium locking caps

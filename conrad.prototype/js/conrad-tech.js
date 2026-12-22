@@ -39,6 +39,63 @@
     };
     var compRows = comp.rows || [];
 
+    var validationHTML = `
+        <div class="conrad-compare-header" style="margin-top: 3.5rem;">
+          <div class="conrad-kicker">02B // BENCH VALIDATION RESULTS (DEC 19–21, 2026)</div>
+          <h3 class="conrad-section-title" style="font-size: 1.75rem;">Test Results — 35‰ Simulated Seawater</h3>
+          <p class="conrad-section-lead" style="max-width: none !important; width: 100% !important;">200 mL units of 2.0 g/L kaolin (0.40 g dry), pH 8.0 ± 0.2, 300 rpm rapid mix, 5 min undisturbed settling from a 9.0 cm initial interface. Optimal flocculants paired with 20% active mineral solidification powder (80 mg: 85% calcined kaolin, 10% light-burned MgO, 5% CaCl₂).</p>
+        </div>
+        <div class="conrad-compare-table-wrap">
+          <table class="conrad-compare-table conrad-validation-table">
+            <thead>
+              <tr>
+                <th class="col-metric">REAGENT CONDITION (PER 200 mL)</th>
+                <th class="val-num">5 MIN INTERFACE</th>
+                <th class="val-num">DROP (cm)</th>
+                <th class="val-num">TURBIDITY (NTU)</th>
+                <th class="col-conrad val-num">REMOVAL (%)</th>
+                <th>FLOC MORPHOLOGY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-metric">Blank (Control — No Reagent)</td>
+                <td class="val-num">7.6 cm</td>
+                <td class="val-num">1.4 cm</td>
+                <td class="val-num">620 NTU</td>
+                <td class="col-conrad val-num">&mdash;</td>
+                <td class="col-legacy">Misty fine clay, no visible flocs</td>
+              </tr>
+              <tr>
+                <td class="col-metric">Chitosan 0.5 mL + PAC 1.0 mL + PAM 0.5 mL</td>
+                <td class="val-num">5.2 cm</td>
+                <td class="val-num">3.8 cm</td>
+                <td class="val-num">150 NTU</td>
+                <td class="col-conrad val-num"><strong>75.8%</strong></td>
+                <td class="col-legacy">Sparse small flocs (&lt;100 &mu;m)</td>
+              </tr>
+              <tr>
+                <td class="col-metric"><strong>Chitosan 0.5 mL + PAC 1.0 mL + PAM 1.0 mL</strong> <span class="tag">OPTIMAL</span></td>
+                <td class="val-num"><strong>3.4 cm</strong></td>
+                <td class="val-num"><strong>5.6 cm</strong></td>
+                <td class="val-num"><strong>42 NTU</strong></td>
+                <td class="col-conrad val-num"><strong>93.2%</strong> <span class="tag">BEST</span></td>
+                <td><strong>Dense compact flocs (100–500 &mu;m)</strong></td>
+              </tr>
+              <tr>
+                <td class="col-metric">Chitosan 0.5 mL + PAC 1.0 mL + PAM 1.5 mL</td>
+                <td class="val-num">4.1 cm</td>
+                <td class="val-num">4.9 cm</td>
+                <td class="val-num">58 NTU</td>
+                <td class="col-conrad val-num"><strong>90.6%</strong></td>
+                <td class="col-legacy">Flattened medium flocs (excess viscosity)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="conrad-section-lead" style="margin-top: 1rem; font-size: 0.85rem; max-width: none !important; width: 100% !important;">Stock concentrations: 0.5% chitosan (5 mg/mL in 1% glacial acetic acid), 10 mg/mL PAC, 25 mg/mL anionic PAM. Simultaneous ordered dosing (chitosan &rarr; PAC &rarr; PAM) produced denser flocs than 2-min interval dosing. Overdosing at 2.0–3.0 mL caused yellowing (excess PAC) and elevated viscosity (excess PAM). Cost model: <strong>US$0.24–0.73 / m³</strong> reagent cost (~<strong>US$1.20 / m³</strong> including energy and labour costs). Scaled-up verification conducted in a 7 L tank of 2.0 g/L kaolin simulated seawater.</p>
+    `;
+
     var specMatrixHTML = `
     <section id="conrad-tech-spec-matrix" class="conrad-spec-section">
       <div class="conrad-spec-inner">
@@ -58,6 +115,7 @@
             `;
           }).join("")}
         </div>
+        ${validationHTML}
       </div>
     </section>
     `;
@@ -116,6 +174,9 @@
     var compareSec = document.getElementById("conrad-tech-comparison");
 
     if (!onTech) {
+      if (window.Conrad && typeof window.Conrad.ensureCrawlerRelaySection === "function") {
+        window.Conrad.ensureCrawlerRelaySection(false, null);
+      }
       if (window.Conrad && typeof window.Conrad.ensureDispenserSection === "function") {
         window.Conrad.ensureDispenserSection(false, null);
       }
@@ -200,6 +261,10 @@
       window.Conrad.ensureDispenserSection(true, specMatrix);
     }
 
+    if (window.Conrad && typeof window.Conrad.ensureCrawlerRelaySection === "function" && specMatrix) {
+      window.Conrad.ensureCrawlerRelaySection(true, specMatrix);
+    }
+
     applyTechPhotosAndCredits();
 
     if (newlyMounted && window.Global && Global.lenis) {
@@ -209,9 +274,9 @@
 
   var TECH_QUALITY_MEDIA = [
     {
-      src: "/assets/images/subsea/tech-01-chitosan.jpg",
-      alt: "Chitosan biopolymer material for ternary bio-flocculant charge neutralisation",
-      credit: "Image: Wikimedia Commons (CC BY-SA 2.0)"
+      src: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m",
+      alt: "Labeled stock reagent bottles for chitosan (0.5%), PAC (10 mg/mL), and anionic PAM (25 mg/mL)",
+      credit: ""
     },
     {
       src: "/assets/images/subsea/tech-02-nodules-rov.png",
@@ -224,9 +289,9 @@
       credit: "Image: Ifremer / Wikimedia Commons (CC BY 4.0)"
     },
     {
-      src: "/assets/images/subsea/tech-04-okeanos-vessel.jpg",
-      alt: "NOAA Ship Okeanos Explorer conducting deep-sea research operations",
-      credit: "Image: NOAA Ocean Explorer (Public Domain)"
+      src: "/assets/images/subsea/lab-tank-test.jpg?v=20261222m",
+      alt: "Scaled-up 7 L simulated seabed tank showing settled flocculated kaolin sediment",
+      credit: ""
     }
   ];
 
@@ -305,6 +370,10 @@
     }
 
     var creditEl = host.querySelector(".conrad-tech-credit");
+    if (!mediaItem.credit) {
+      if (creditEl) creditEl.remove();
+      return;
+    }
     if (!creditEl) {
       creditEl = document.createElement("div");
       creditEl.className = "conrad-tech-credit";
@@ -363,13 +432,17 @@
         for (var i = 0; i < mediaNodes.length; i++) {
           var nodeImgs = mediaNodes[i].querySelectorAll("img");
           var hasWrongImg = nodeImgs.length === 0;
+          var isOwnLab = false;
           for (var j = 0; j < nodeImgs.length; j++) {
-            if (!nodeImgs[j].src || !nodeImgs[j].src.includes("/assets/images/subsea/tech-")) {
+            var s = nodeImgs[j].src || "";
+            if (s.includes("/assets/images/subsea/lab-")) {
+              isOwnLab = true;
+            } else if (!s.includes("/assets/images/subsea/tech-")) {
               hasWrongImg = true;
               break;
             }
           }
-          if (!mediaNodes[i].querySelector(".conrad-tech-credit") || hasWrongImg) {
+          if ((!isOwnLab && !mediaNodes[i].querySelector(".conrad-tech-credit")) || hasWrongImg) {
             applyTechPhotosAndCredits();
             break;
           }

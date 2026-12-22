@@ -47,7 +47,7 @@
               "_key": "39a7abf7f47b",
               "_type": "span",
               "marks": [],
-              "text": "Our crawler-released ternary bio-flocculant combines chitosan ([X mg/L]), plant-based starch ([Y mg/L]), and bentonite ([Z%]) to accelerate fine sediment settling in 35 ppt seawater and support ISA and Cook Islands SBMA G09 environmental plans."
+              "text": "Our crawler-released system combines chitosan (0.5 mL of 0.5%), polyaluminum chloride (1.0 mL of 10 mg/mL), and anionic PAM (1.0 mL of 25 mg/mL) with 20% active mineral solidification powder (80 mg per 200 mL) — achieving 93.2% turbidity removal (620 to 42 NTU) in 5 minutes in 35‰ simulated seawater."
             }
           ],
           "markDefs": [],
@@ -116,7 +116,7 @@
               "_key": "c5",
               "_type": "characteristic",
               "label": "DOSING CHEMISTRY",
-              "value": "Biodegradable Modified Starch Bio-Polymer"
+              "value": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)"
             },
             {
               "_key": "c6",
@@ -214,8 +214,8 @@
         {
           "_key": "q1",
           "_type": "productQuality",
-          "title": "Ternary Bio-Flocculant Recipe",
-          "description": "Chitosan ([X mg/L]), gelatinised plant-based starch ([Y mg/L]), and fine bentonite clay ([Z%] dry sediment mass) bind fine seabed particles into dense, fast-settling flocs in 35 ppt seawater.",
+          "title": "Chitosan–PAC–Anionic PAM Recipe",
+          "description": "Chitosan (0.5 mL of 0.5% / 12.5 mg/L), PAC (1.0 mL of 10 mg/mL / 50 mg/L), and anionic PAM (1.0 mL of 25 mg/mL / 125 mg/L) bind fine kaolin clay into dense 100–500 μm flocs in 35‰ seawater, reinforced by 20% active mineral solidification powder.",
           "media": [
             {
               "_key": "484e5c176b41",
@@ -272,8 +272,8 @@
         {
           "_key": "q3",
           "_type": "productQuality",
-          "title": "Controlled Ratio & Salinity Sweep",
-          "description": "Benchmarked at 1.0 g dry sediment/L across 0–3 mg/L chitosan, 0–120 mg/L starch, 0–20% bentonite, and 0–35 ppt salinity with 3–4 replicates per condition.",
+          "title": "Verified Lab Data & Solidification",
+          "description": "Tested in 200 mL units of 2.0 g/L kaolin (35‰ seawater, pH 8.0 ± 0.2, 300 rpm, 5 min settling): turbidity dropped 93.2% (620 → 42 NTU) with a 5.6 cm interface drop (9.0 → 3.4 cm) at US$0.24–0.73/m³ reagent cost (~US$1.20/m³ including energy and labour costs).",
           "media": [
             {
               "_key": "5a12c8737b48",
@@ -302,7 +302,7 @@
           "_key": "q4",
           "_type": "productQuality",
           "title": "G09 & ISA EMMP Evidence",
-          "description": "Reduces residual turbidity by [A%] and suspended solids by [B%], raising settling speed from [D] to [E] mm/s to support Cook Islands SBMA G09 and ISA environmental plans.",
+          "description": "Reduces residual turbidity by 93.2% (620 → 42 NTU) and lowers the sediment interface by 5.6 cm (9.0 → 3.4 cm in 5 min, 1.12 cm/min) to support Cook Islands SBMA G09 and ISA environmental plans.",
           "media": [
             {
               "_key": "8fa53877e264",
@@ -329,245 +329,6 @@
         }
       ],
       "title": "Architectural Qualities"
-    },
-    {
-      "_key": "c497c5da55cc",
-      "_type": "productApplicationSlice",
-      "applications": [
-        {
-          "_key": "a7036d9eb9c4",
-          "_type": "productApplicationBlock",
-          "media": [
-            {
-              "_key": "6463bed5849d",
-              "_type": "imageWithMeta",
-              "alt": "Subsea benthic plume mitigation system rated for 6,000-meter abyssal operations",
-              "asset": {
-                "_id": "image-b95abc74192ac5ae36f6076031bb09dc0e09d318-1920x1080-png",
-                "_type": "sanity.imageAsset",
-                "mimeType": "image/jpeg",
-                "metadata": {
-                  "_type": "sanity.imageMetadata",
-                  "dimensions": {
-                    "_type": "sanity.imageDimensions",
-                    "aspectRatio": 1.3324450366422385,
-                    "height": 1501,
-                    "width": 2000
-                  },
-                  "hasAlpha": false,
-                  "isOpaque": true
-                }
-              }
-            }
-          ],
-          "text": [
-            {
-              "_key": "080dbdc58e91",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "cacfe147e9cd",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Open software, mechanical, and electrical telemetry interfaces allow for continuous compliance verification with international seabed mining standards, engineered for missions including: "
-                }
-              ],
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "f18193d67253",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "67fc14478c20",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Benthic Sediment Plume Abatement"
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "0308551be638",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "edb1f746248e",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Midwater Turbidity Threshold Enforcement"
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "c066d17c7cfc",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "bd7e11588082",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "ISA G09 Environmental Monitoring & Management Plan (EMMP) Verification"
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "6afacf6b7369",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "f096a3d1c627",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Abyssal Plain Benthic Habitat Preservation"
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            }
-          ],
-          "title": "Environmental Compliance"
-        },
-        {
-          "_key": "321ac82d8a61",
-          "_type": "productApplicationBlock",
-          "media": [
-            {
-              "_key": "010946ad6603",
-              "_type": "imageWithMeta",
-              "alt": "High-resolution acoustic backscatter imagery of abyssal sediment dispersion and seafloor redeposition, demonstrating real-time plume containment",
-              "asset": {
-                "_id": "image-0126fc76978b2fedd63aeeacd2e3b1f55f5c617f-952x952-png",
-                "_type": "sanity.imageAsset",
-                "mimeType": "image/png",
-                "metadata": {
-                  "_type": "sanity.imageMetadata",
-                  "dimensions": {
-                    "_type": "sanity.imageDimensions",
-                    "aspectRatio": 1,
-                    "height": 952,
-                    "width": 952
-                  },
-                  "hasAlpha": true,
-                  "isOpaque": false
-                }
-              }
-            }
-          ],
-          "text": [
-            {
-              "_key": "c6864829a28e",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "897e1aca40a1",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Provides a leasable or for-purchase autonomous undersea solution with reduced carbon emissions, offshore footprint, and total cost of ownership when compared to typical surface vessel survey solutions. Suited for a variety of applications to include: "
-                }
-              ],
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "662584d696cc",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "317201e40e9b",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Hydrographic Survey "
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "7aabfc6d90a0",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "fac842ce6140",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Pipeline & Cable Inspection "
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "261ce516c0f5",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "bf4593b8c5d4",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Mineral Detection "
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "2c98fdc789ae",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "a9ccbcc25bd6",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "Environmental Monitoring "
-                }
-              ],
-              "level": 1,
-              "listItem": "bullet",
-              "markDefs": [],
-              "style": "normal"
-            }
-          ],
-          "title": "Commercial"
-        }
-      ],
-      "backgroundColor": {
-        "_createdAt": "2025-03-28T19:47:50Z",
-        "_id": "0970ba10-788c-4613-b319-39009fd75a2a",
-        "_rev": "UXH5eRH3LWIQEsoDKxb1Mv",
-        "_system": {
-          "base": {
-            "id": "0970ba10-788c-4613-b319-39009fd75a2a",
-            "rev": "g3LktQjILKhofqwxYxP0ke"
-          }
-        },
-        "_type": "color",
-        "_updatedAt": "2026-06-04T16:31:45Z",
-        "contrastColor": "#FFFFFF",
-        "hex": "#010101",
-        "metadata": null,
-        "name": "Black"
-      }
     },
     {
       "_key": "d20f26c2f46d",

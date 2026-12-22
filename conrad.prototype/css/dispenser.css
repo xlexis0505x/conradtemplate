@@ -99,13 +99,17 @@
   box-sizing: border-box !important;
   padding: 1.6rem !important;
   gap: 1.1rem !important;
-}
-
-.ProductVariationsSlice .ProductVariationsCard[data-dispenser-variant="crawler"],
-.ProductVariationsSlice .ProductVariationsCard[data-dispenser-variant="cartridges"] {
+  display: flex !important;
+  flex-direction: column !important;
   opacity: 1 !important;
   transform: none !important;
-  visibility: inherit !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+  transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ProductVariationsSlice .ProductVariationsCard:hover {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
 }
 
 /* Hide immediately in CSS so neither title nor submarine flashes before JS mounts */
@@ -167,6 +171,65 @@ body.modal-3d-open .ProductVariationsSlice .ProductVariationsCard.is-modal-sourc
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ProductVariationsSlice .ProductVariationsCard:hover .conrad-var-3d-canvas {
+  transform: scale(1.03);
+}
+
+/* Minimal editorial click-to-inspect hairline footer on each 3D hardware card */
+.conrad-var-card-footer {
+  order: 99;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(1, 1, 1, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-kicker, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(1, 1, 1, 0.72);
+  opacity: 1;
+  transition: border-color 0.24s ease, color 0.24s ease, opacity 0.24s ease;
+}
+
+.conrad-var-card-footer svg {
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ProductVariationsSlice .ProductVariationsCard:hover .conrad-var-card-footer {
+  border-top-color: #010101;
+  color: #010101;
+}
+
+.ProductVariationsSlice .ProductVariationsCard:hover .conrad-var-card-footer svg {
+  transform: translate(3px, -3px);
+}
+
+body.modal-3d-open .ProductVariationsSlice .ProductVariationsCard.is-modal-source .conrad-var-card-footer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Quiet architectural hint line directly above the 3-card grid */
+.ProductVariationsSlice .conrad-var-grid-hint {
+  grid-column: 1 / -1;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-kicker, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* Remove Environmental Compliance / Commercial application slice from /technology */
+.ProductApplicationSlice {
+  display: none !important;
 }
 
 /* === TECHNOLOGY PAGE ONLINE PHOTO CITATIONS (MATCHES HOME BENTO CREDIT) === */

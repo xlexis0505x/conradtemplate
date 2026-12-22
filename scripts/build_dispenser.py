@@ -186,9 +186,9 @@ def build():
     lens = make_mat("Mat_Lens", (0.02, 0.18, 0.26), roughness=0.08, clearcoat=0.9, clearcoat_roughness=0.05,
                     emission=(0.08, 0.58, 0.76), emission_strength=0.9)
 
-    m_chitosan = make_mat("Mat_Chitosan", (0.14, 0.46, 0.64), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
-    m_starch = make_mat("Mat_Starch", (0.64, 0.46, 0.14), roughness=0.20, clearcoat=0.70, clearcoat_roughness=0.12)
-    m_bentonite = make_mat("Mat_Bentonite", (0.34, 0.22, 0.14), roughness=0.34, clearcoat=0.45, clearcoat_roughness=0.16)
+    m_chitosan = make_mat("Mat_Chitosan", (0.04, 0.56, 0.88), roughness=0.16, clearcoat=0.78, clearcoat_roughness=0.10)
+    m_pac = make_mat("Mat_PAC", (0.94, 0.42, 0.05), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
+    m_pam = make_mat("Mat_PAM", (0.84, 0.88, 0.90), roughness=0.16, clearcoat=0.88, clearcoat_roughness=0.08)
 
     # ---- 1. Main Housing with 3 sculpted cartridge bays & recessed side panels ----
     shell = box("Shell", (0.540, 0.280, 0.194), (0, 0, -0.043), graphite, bev=0.0, seg=1)
@@ -267,7 +267,7 @@ def build():
     join("Part_Handle", handle)
 
     # ---- 3. Three Modular Reagent Cartridges with Stainless Caps, Graduation Rings & Sight Bars ----
-    for name, cx, mat in (("Chitosan", -0.14, m_chitosan), ("Starch", 0.0, m_starch), ("Bentonite", 0.14, m_bentonite)):
+    for name, cx, mat in (("Chitosan", -0.14, m_chitosan), ("PAC", 0.0, m_pac), ("PAM", 0.14, m_pam)):
         parts = [
             cyl(f"{name}_Vessel", 0.041, 0.118, (cx, 0.068, -0.020), mat, verts=44, bev=0.003),
             # Top & bottom machined stainless locking caps

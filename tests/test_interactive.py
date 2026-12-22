@@ -278,10 +278,10 @@ def test_tech_page_styling_and_table_html(page, base_url):
     assert visible_badges == 0, f"Expected 0 visible schematic badges, found {visible_badges}"
 
     # Verify comparison table unescaped HTML tags
-    page.wait_for_selector(".conrad-compare-table", timeout=12000)
-    table_html = page.evaluate("() => document.querySelector('.conrad-compare-table')?.innerHTML || ''")
+    page.wait_for_selector("#conrad-tech-comparison .conrad-compare-table", timeout=12000)
+    table_html = page.evaluate("() => document.querySelector('#conrad-tech-comparison .conrad-compare-table')?.innerHTML || ''")
     assert "&lt;strong&gt;" not in table_html, "Comparison table should render HTML tags rather than escaped &lt;strong&gt;"
-    assert "<strong>Bio-Derived" in table_html, "Comparison table should contain unescaped <strong> tags"
+    assert "<strong>93.2%" in table_html, "Comparison table should contain unescaped <strong> tags"
 
 
 @pytest.mark.interactive

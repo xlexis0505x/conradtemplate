@@ -299,3 +299,255 @@
     font-size: 0.90rem !important;
   }
 }
+
+/* === CONRAD PROTOTYPE: CRAWLER DEPLOYMENT VIDEO SCRUBBER (/technology) === */
+#crawler-relay-track {
+  width: 100% !important;
+  height: 380vh !important;
+  position: relative !important;
+  background-color: #000000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+#crawler-relay-sticky {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 620px !important;
+  overflow: hidden !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  box-sizing: border-box !important;
+  z-index: 20 !important;
+}
+
+#crawler-relay-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background-color: #020407 !important;
+  z-index: 1 !important;
+}
+
+/* Subtle dark left-edge scrim so editorial white HUD stays razor legible over bright spray frames */
+#crawler-relay-sticky .crawler-relay-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 5, 10, 0.86) 0%,
+    rgba(2, 5, 10, 0.68) 32%,
+    rgba(2, 5, 10, 0.18) 60%,
+    rgba(2, 5, 10, 0.0) 100%
+  ) !important;
+}
+
+#crawler-relay-sticky .relay-hud-pillar {
+  position: absolute !important;
+  left: clamp(2.5rem, 5vw, 5.5rem) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: clamp(360px, 36vw, 540px) !important;
+  z-index: 25 !important;
+  pointer-events: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.1rem !important;
+}
+
+#crawler-relay-sticky .crawler-relay-kicker {
+  font-family: var(--font-kicker, "JetBrains Mono", ui-monospace, monospace) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+  margin: 0 !important;
+}
+
+#crawler-relay-sticky .relay-step-heading {
+  font-family: var(--font-heading, 'HelveticaNowDisplay', Helvetica, Arial, sans-serif) !important;
+  font-size: clamp(1.45rem, 1.85vw, 1.75rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+#crawler-relay-sticky .relay-step-desc {
+  font-size: 1.15rem !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+  margin: 0 !important;
+}
+
+#crawler-relay-sticky .relay-progress-container {
+  position: relative !important;
+  flex: 1 !important;
+  height: 4px !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+
+#crawler-relay-sticky .relay-arrow-indicator {
+  position: absolute !important;
+  top: -14px !important;
+  left: 0;
+  width: 12px !important;
+  height: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 26 !important;
+  margin-left: -6px !important;
+  will-change: transform !important;
+}
+
+#crawler-relay-sticky .relay-arrow-indicator svg polygon {
+  fill: #ffffff !important;
+}
+
+#crawler-relay-sticky .relay-cells {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#crawler-relay-sticky .relay-cell {
+  flex: 1 !important;
+  height: 2px !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: height 0.25s ease, background-color 0.25s ease !important;
+  overflow: visible !important;
+}
+
+#crawler-relay-sticky .relay-cell::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 0 !important;
+  background: var(--color-accent, #01B1C7) !important;
+  opacity: 0 !important;
+  transition: height 0.25s ease, opacity 0.25s ease !important;
+  pointer-events: none !important;
+}
+
+#crawler-relay-sticky .relay-cell::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -8px !important;
+  bottom: -8px !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: transparent !important;
+}
+
+#crawler-relay-sticky .relay-cell.active {
+  height: 4px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+#crawler-relay-sticky .relay-cell.active::before {
+  height: 1px !important;
+  opacity: 1 !important;
+}
+
+#crawler-relay-sticky .relay-cell-fill {
+  position: absolute !important;
+  inset: 0 !important;
+  background: #ffffff !important;
+  transform-origin: left center !important;
+  transform: scaleX(0) !important;
+}
+
+#crawler-relay-sticky .relay-nav {
+  display: flex !important;
+  gap: 0.5rem !important;
+  flex-shrink: 0 !important;
+  pointer-events: auto !important;
+}
+
+#crawler-relay-sticky .relay-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  font-size: 1.05rem !important;
+  pointer-events: auto !important;
+}
+
+#crawler-relay-sticky .relay-btn:hover:not(:disabled) {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+#crawler-relay-sticky .relay-btn:disabled {
+  opacity: 0.24 !important;
+  cursor: not-allowed !important;
+}
+
+@media (max-width: 900px) {
+  #crawler-relay-sticky .relay-hud-pillar {
+    left: 1.5rem !important;
+    width: clamp(300px, 46vw, 420px) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #crawler-relay-sticky .crawler-relay-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(2, 5, 10, 0.15) 0%,
+      rgba(2, 5, 10, 0.45) 48%,
+      rgba(2, 5, 10, 0.88) 100%
+    ) !important;
+  }
+  #crawler-relay-sticky .relay-hud-pillar {
+    left: 1.25rem !important;
+    right: 1.25rem !important;
+    top: auto !important;
+    bottom: 2rem !important;
+    transform: none !important;
+    width: auto !important;
+    gap: 0.9rem !important;
+  }
+  #crawler-relay-sticky .relay-step-heading {
+    font-size: 1.15rem !important;
+  }
+  #crawler-relay-sticky .relay-step-desc {
+    font-size: 0.92rem !important;
+  }
+}

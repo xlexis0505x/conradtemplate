@@ -1506,9 +1506,12 @@ h1, h2, h3, h4,
 .doctrine-list li strong {
   font-family: 'HelveticaNowDisplay', Helvetica, Arial, sans-serif !important;
   color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.doctrine-list li > strong:first-child {
   display: block !important;
   margin-bottom: 0.2rem !important;
-  font-weight: 600 !important;
 }
 
 
@@ -1547,9 +1550,10 @@ h1, h2, h3, h4,
 
 .step-header {
   display: flex !important;
-  align-items: baseline !important;
+  align-items: flex-start !important;
   gap: 0.75rem !important;
   margin-bottom: 1.25rem !important;
+  min-height: 2.3rem !important;
 }
 
 .step-num {
@@ -1570,19 +1574,20 @@ h1, h2, h3, h4,
 
 .step-val {
   font-family: var(--font-heading) !important;
-  font-size: 2.85rem !important;
+  font-size: clamp(1.95rem, 2.25vw, 2.45rem) !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
   color: #ffffff !important;
-  line-height: 1 !important;
+  line-height: 1.05 !important;
   margin: 0 !important;
+  min-height: 2.15em !important;
 }
 
 .step-sub {
   font-family: var(--font-body) !important;
-  font-size: 0.88rem !important;
-  line-height: 1.4 !important;
-  color: rgba(255, 255, 255, 0.55) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.42 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
   margin: 0.65rem 0 1.75rem !important;
 }
 
@@ -1596,30 +1601,30 @@ h1, h2, h3, h4,
 .step-specs {
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.85rem !important;
+  gap: 1rem !important;
   margin-top: auto !important;
 }
 
 .step-spec-row {
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.25rem !important;
+  gap: 0.3rem !important;
 }
 
 .step-spec-row .spec-label {
   font-family: var(--font-kicker) !important;
-  font-size: 0.62rem !important;
+  font-size: 0.78rem !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.45) !important;
+  color: rgba(255, 255, 255, 0.52) !important;
 }
 
 .step-spec-row .spec-data {
   font-family: var(--font-body) !important;
-  font-size: 0.88rem !important;
+  font-size: 1.04rem !important;
   font-weight: 500 !important;
   color: #ffffff !important;
-  line-height: 1.35 !important;
+  line-height: 1.38 !important;
 }
 
 
@@ -2258,6 +2263,7 @@ h1, h2, h3, h4,
   align-items: baseline !important;
   gap: 4px !important;
   margin-bottom: 0.85rem !important;
+  min-height: 4.35rem !important;
 }
 
 .pricing-currency {
@@ -2807,8 +2813,56 @@ html, body, .Footer, .Footer * {
 
 .conrad-contact-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr;
   gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.conrad-copy-email {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.conrad-copy-email .conrad-copy-icon {
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.conrad-copy-email:hover .conrad-copy-icon {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.conrad-copied-pop {
+  padding: 0.24rem 0.56rem;
+  border-radius: 4px;
+  background: #f1f5f8;
+  color: #070a0f;
+  font-family: var(--font-kicker, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.conrad-copy-email.is-copied .conrad-copied-pop {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @media (max-width: 900px) {
@@ -3825,4 +3879,231 @@ video,
 @media (max-width: 600px) {
   .conrad-globe-hint { display: none; }
   .conrad-globe-note { left: 1.25rem; right: auto; }
+}
+
+/* About Us team photo framing (keeps all 5 heads uncropped on white studio backdrop) */
+.conrad-about-team-hero figure.ResponsiveMedia,
+.conrad-about-team-hero picture {
+  background-color: #ffffff !important;
+}
+.conrad-about-team-hero img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background-color: #ffffff !important;
+  padding-top: 2.25rem !important;
+  box-sizing: border-box !important;
+}
+
+/* Business Innovation Brief supporting grids (Buyer/User, Ecosystem, Milestones, Competition) */
+.conrad-biz-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  margin-top: 1.75rem;
+}
+
+.conrad-biz-meta-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 1.55rem 1.8rem;
+}
+
+.conrad-biz-meta-card .doctrine-badge {
+  font-size: 0.85rem !important;
+  letter-spacing: 0.12em !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.conrad-biz-meta-card p {
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0.55rem 0 0;
+}
+
+.conrad-biz-meta-card strong {
+  color: #ffffff;
+}
+
+.conrad-biz-comp-block {
+  margin-top: 3rem;
+}
+
+.conrad-biz-comp-block .conrad-compare-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.conrad-biz-comp-block .conrad-compare-table th:nth-child(1),
+.conrad-biz-comp-block .conrad-compare-table td:nth-child(1) {
+  width: 18%;
+}
+
+.conrad-biz-comp-block .conrad-compare-table th:nth-child(2),
+.conrad-biz-comp-block .conrad-compare-table td:nth-child(2) {
+  width: 25%;
+}
+
+.conrad-biz-comp-block .conrad-compare-table th:nth-child(3),
+.conrad-biz-comp-block .conrad-compare-table td:nth-child(3) {
+  width: 27%;
+}
+
+.conrad-biz-comp-block .conrad-compare-table th:nth-child(4),
+.conrad-biz-comp-block .conrad-compare-table td:nth-child(4) {
+  width: 30%;
+}
+
+.conrad-biz-comp-block .tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.14rem 0.42rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  border: 1px solid rgba(1, 177, 199, 0.5);
+  background: rgba(1, 177, 199, 0.14);
+  color: #01B1C7;
+  vertical-align: middle;
+}
+
+.conrad-biz-subhead {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 0.65rem;
+}
+
+.conrad-biz-subnote {
+  font-size: 1.06rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0 0 1.55rem;
+}
+
+@media (max-width: 900px) {
+  .conrad-biz-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lab validation table numeric column hygiene & font-weight cap (avoids missing weight-900 font 404) */
+.conrad-validation-table .val-num {
+  white-space: nowrap;
+}
+.conrad-validation-table strong,
+.conrad-compare-table strong {
+  font-weight: 700 !important;
+}
+
+/* Fluid Minimal Custom Cursor (Mappa-inspired, pale sea-mist monochrome — zero green) */
+@media (hover: hover) and (pointer: fine) {
+  html.conrad-cursor-active,
+  html.conrad-cursor-active * {
+    cursor: none !important;
+  }
+  html.conrad-cursor-active input,
+  html.conrad-cursor-active textarea,
+  html.conrad-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+#conrad-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  will-change: transform;
+}
+
+#conrad-cursor.is-visible {
+  opacity: 1;
+}
+
+.conrad-cursor-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(220, 232, 240, 0.9);
+  border: 1px solid rgba(10, 14, 18, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%) scale(1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.26s ease,
+    border-color 0.26s ease,
+    box-shadow 0.26s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width, height, transform;
+}
+
+.conrad-cursor-label {
+  font-family: var(--font-kicker, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #070a0f;
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  line-height: 1;
+}
+
+/* Soft pale frosted lens over links, nav items & buttons — keeps underlying text crisp */
+#conrad-cursor[data-state="hover"] .conrad-cursor-circle {
+  width: 44px;
+  height: 44px;
+  background: rgba(222, 234, 242, 0.22);
+  border: 1px solid rgba(222, 234, 242, 0.58);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+/* Clean opaque pale sea-mist badge over 3D cards, Bento cards & Globe */
+#conrad-cursor[data-state="card"] .conrad-cursor-circle,
+#conrad-cursor[data-state="card-3d"] .conrad-cursor-circle {
+  width: 72px;
+  height: 72px;
+  background: rgba(242, 246, 249, 0.94);
+  border: 1px solid rgba(10, 14, 18, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#conrad-cursor[data-state="drag"] .conrad-cursor-circle {
+  width: 66px;
+  height: 66px;
+  background: rgba(242, 246, 249, 0.94);
+  border: 1px solid rgba(10, 14, 18, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#conrad-cursor[data-state="card"] .conrad-cursor-label,
+#conrad-cursor[data-state="card-3d"] .conrad-cursor-label,
+#conrad-cursor[data-state="drag"] .conrad-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#conrad-cursor.is-pressed .conrad-cursor-circle {
+  transform: translate(-50%, -50%) scale(0.84);
 }

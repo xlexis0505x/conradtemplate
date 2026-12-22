@@ -2,11 +2,11 @@
  * Conrad Prototype — Bio-Relay Real-Time 3D WebGL Scrubber
  * Continuous 120 FPS Three.js Engine (BioRelayScene) + Editorial White Left Pillar
  *
- * Scientifically grounded 4-stage ternary bio-composite flocculation visualization:
- *   Stage 1: Chitosan polymer bridging & surface charge neutralisation of fine sediment
- *   Stage 2: Gelatinised plant-starch adsorption & proposed polymer bridging under flow
- *   Stage 3: Fine-grained bentonite clay lamellae incorporation into the floc matrix
- *   Stage 4: Seabed settling & sediment deposit stability under controlled flow
+ * Scientifically grounded 4-stage chitosan–PAC–anionic PAM + solidification visualization:
+ *   Stage 1: Chitosan (0.5%) charge neutralisation & primary micro-floc nucleation
+ *   Stage 2: Polyaluminum chloride (PAC, 10 mg/mL) rapid coagulation into dense micro-clumps
+ *   Stage 3: Anionic PAM (25 mg/mL) long-chain bridging into 100–500 μm macro-flocs
+ *   Stage 4: 20% active mineral solidification powder (kaolin/MgO/CaCl₂) & seabed settling
  */
 
 (function () {
@@ -21,39 +21,40 @@
   /* Stage descriptions — English across both Global and China editions */
   function getActiveStageData() {
     var m = (window.Conrad && window.Conrad.METRICS) || {};
-    var chi = m.chitosanRange || '0–3 mg/L';
-    var sta = m.starchRange || '0–120 mg/L';
-    var ben = m.bentoniteRange || '0–20% dry mass';
+    var chi = m.chitosanOptimal || '0.5 mL of 0.5% (12.5 mg/L)';
+    var pac = m.pacOptimal || '1.0 mL of 10 mg/mL (50 mg/L)';
+    var pam = m.pamOptimal || '1.0 mL of 25 mg/mL (125 mg/L)';
+    var sol = m.solidifierOptimal || '80 mg / 20% dry kaolin mass';
     return [
       {
         num:     '01',
         heading: 'Chitosan Charge Binding',
-        desc:    'Chitosan (' + chi + ') binds negatively charged clay particles into primary flocs in 35 ppt seawater.',
-        tags:    ['Chitosan ' + chi, 'Fine Silt Binding']
+        desc:    'Chitosan (' + chi + ') binds negative kaolin clay in 35‰ seawater, starting micro-flocs and cutting synthetic dose.',
+        tags:    ['Chitosan 0.5%', 'Micro-Floc Aid']
       },
       {
         num:     '02',
-        heading: 'Plant-Starch Floc Bridging',
-        desc:    'Gelatinised plant starch (' + sta + ') links flocs into tougher chains that hold up in currents.',
-        tags:    ['Plant Starch ' + sta, 'Shear Resistance']
+        heading: 'PAC Coagulation',
+        desc:    'Polyaluminum chloride (' + pac + ') aggressively cancels remaining charge to form tight, dense micro-clumps.',
+        tags:    ['PAC 10 mg/mL', 'Charge Neutralisation']
       },
       {
         num:     '03',
-        heading: 'Bentonite Clay Weighting',
-        desc:    'Natural bentonite clay (' + ben + ') packs into flocs, adding weight so particles drop faster.',
-        tags:    ['Bentonite ' + ben, 'Faster Settling']
+        heading: 'Anionic PAM Bridging',
+        desc:    'Long-chain anionic PAM (' + pam + ') bridges micro-clumps into dense 100–500 μm macro-flocs while expelling pore water.',
+        tags:    ['Anionic PAM 25 mg/mL', '93.2% Clearer']
       },
       {
         num:     '04',
-        heading: 'Seabed Settling & Stability',
-        desc:    'Dense flocs settle back onto the mining track and resist resuspension by bottom currents.',
-        tags:    ['Lower Turbidity', 'Compacted Deposit']
+        heading: 'Solidification & Settling',
+        desc:    'Active mineral powder (' + sol + ') stabilises the deposit on the seabed — 620 → 42 NTU (5.6 cm drop in 5 min).',
+        tags:    ['20% Solidifier', '42 NTU · 5 min']
       }
     ];
   }
 
   function getMainTitle() {
-    return 'Three-Part Bio-Flocculation';
+    return 'Chitosan–PAC–PAM Mechanism';
   }
 
   /* ─── DOM Template Generator ─────────────────────────────────── */

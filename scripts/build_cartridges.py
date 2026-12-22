@@ -1,9 +1,9 @@
 """
-Ternary Bio-Composite Reagent Cartridges (Chitosan / Plant Starch / Bentonite) — Blender 5.x build.
+Ternary Reagent Cartridges (Chitosan / PAC / Anionic PAM) — Blender 5.x build.
 
 Large, high-detail studio showcase of the three modular quick-swap reagent cartridges
 used across both the Portable Dispenser and the Crawler-Mounted Subsea Dosing Module:
-- Exact same industrial PBR palette (Mat_Chitosan, Mat_Starch, Mat_Bentonite, Mat_Titanium, Mat_DarkSteel, Mat_Brass, Mat_Rubber)
+- Exact same industrial PBR palette matching Cinema v2 (Mat_Chitosan cyan, Mat_PAC amber, Mat_PAM pearl white, Mat_Titanium, Mat_DarkSteel, Mat_Brass, Mat_Rubber)
 - Larger scale (~0.42 m tall, radius 0.072 m) with crisp bevels, radial bayonet locking lugs,
   top pressure-equalization brass ports, thin dark-steel calibration level rings,
   vertical protective retainer bars, and bottom nitrile O-ring + brass metering check-valve
@@ -163,19 +163,20 @@ def build():
     dark_steel = make_mat("Mat_DarkSteel", (0.11, 0.12, 0.135), roughness=0.36, metallic=0.86)
     brass = make_mat("Mat_Brass", (0.58, 0.45, 0.22), roughness=0.30, metallic=0.88)
 
-    m_chitosan = make_mat("Mat_Chitosan", (0.14, 0.46, 0.64), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
-    m_starch = make_mat("Mat_Starch", (0.64, 0.46, 0.14), roughness=0.20, clearcoat=0.70, clearcoat_roughness=0.12)
-    m_bentonite = make_mat("Mat_Bentonite", (0.34, 0.22, 0.14), roughness=0.34, clearcoat=0.45, clearcoat_roughness=0.16)
+    # Reagent colors calibrated to Cinema v2 (mechanism/palette.py)
+    m_chitosan = make_mat("Mat_Chitosan", (0.04, 0.56, 0.88), roughness=0.16, clearcoat=0.78, clearcoat_roughness=0.10)
+    m_pac = make_mat("Mat_PAC", (0.94, 0.42, 0.05), roughness=0.18, clearcoat=0.75, clearcoat_roughness=0.10)
+    m_pam = make_mat("Mat_PAM", (0.84, 0.88, 0.90), roughness=0.16, clearcoat=0.88, clearcoat_roughness=0.08)
 
     # Build the 3 large reagent cartridges in a crisp gallery lineup
     build_cartridge("Chitosan", -0.225, m_chitosan, titanium, dark_steel, brass, rubber)
-    build_cartridge("Starch", 0.0, m_starch, titanium, dark_steel, brass, rubber)
-    build_cartridge("Bentonite", 0.225, m_bentonite, titanium, dark_steel, brass, rubber)
+    build_cartridge("PAC", 0.0, m_pac, titanium, dark_steel, brass, rubber)
+    build_cartridge("PAM", 0.225, m_pam, titanium, dark_steel, brass, rubber)
 
     # Hotspot Anchors (front-facing at y = +0.085)
     anchor("Anchor_Chitosan", (-0.225, 0.085, -0.045))
-    anchor("Anchor_Starch", (0.0, 0.085, -0.045))
-    anchor("Anchor_Bentonite", (0.225, 0.085, -0.045))
+    anchor("Anchor_PAC", (0.0, 0.085, -0.045))
+    anchor("Anchor_PAM", (0.225, 0.085, -0.045))
 
     # Studio Preview Lighting & Camera
     bpy.ops.object.light_add(type="AREA", location=(1.0, 1.3, 1.2))

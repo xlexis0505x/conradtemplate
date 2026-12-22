@@ -36,9 +36,9 @@ export const CRAWLER_PART_PRESETS = {
 };
 
 export const CARTRIDGES_PART_PRESETS = {
-  chitosan:  { yaw: FRONT + 0.26, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_Chitosan",  anchor: "Anchor_Chitosan" },
-  starch:    { yaw: FRONT - 0.10, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_Starch",    anchor: "Anchor_Starch" },
-  bentonite: { yaw: FRONT - 0.42, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_Bentonite", anchor: "Anchor_Bentonite" },
+  chitosan: { yaw: FRONT + 0.26, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_Chitosan", anchor: "Anchor_Chitosan" },
+  pac:      { yaw: FRONT - 0.10, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_PAC",      anchor: "Anchor_PAC" },
+  pam:      { yaw: FRONT - 0.42, pitch: 0.14, dist: 0.88, mesh: "Part_Cartridge_PAM",      anchor: "Anchor_PAM" },
 };
 
 export const DEFAULT_VIEW = { yaw: FRONT - 0.58, pitch: 0.22, dist: 1.04 };

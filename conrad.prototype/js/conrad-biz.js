@@ -37,7 +37,7 @@
 
     var qUrl = Conrad.util.qualifyUrl;
     var dilemmaImg = qUrl("/assets/images/subsea/biz-01-plume-dilemma.jpg");
-    var approachImg = qUrl("/assets/images/subsea/biz-02-our-approach.jpg");
+    var approachImg = qUrl("/assets/images/subsea/lab-flocs-beakers.jpg?v=20261222m");
 
     var doctrineHTML = `
     <section id="conrad-biz-doctrine" class="conrad-biz-section">
@@ -50,12 +50,12 @@
 
         <div class="conrad-doctrine-grid">
           <div class="conrad-doctrine-card broken-card">
-            <div class="doctrine-badge">THE UNMITIGATED PLUME DILEMMA</div>
-            <h3 class="doctrine-title">Uncontrolled Sediment Dispersion</h3>
+            <div class="doctrine-badge">OPPORTUNITY // THE TREATMENT GAP</div>
+            <h3 class="doctrine-title">Monitoring Without Removal</h3>
             <ul class="doctrine-list">
-              <li><strong>Benthic Impact:</strong> Crawlers kick up plumes that cut track fauna by 37% (Nature E&amp;E, 2025).</li>
-              <li><strong>Broken Options:</strong> Models only watch plumes drift; synthetic PAM is toxic and fails in 35 ppt seawater.</li>
-              <li><strong>Permit Gate:</strong> ISA and Cook Islands SBMA G09 require structured EIA and EMMP proof.</li>
+              <li><strong>Deep-Sea Impact:</strong> Plumes at 4,000–6,000 m threaten filter feeders, benthic habitats, and fragile marine ecosystems beyond extraction sites.</li>
+              <li><strong>Treatment Gap:</strong> Numerical modelling, sensors, surveys, and ROVs monitor dispersion — they do not remove suspended particles before discharge.</li>
+              <li><strong>Market Driver:</strong> ISA mandates EIAs &amp; monitoring; environmental management can reach <strong>15% of extraction opex</strong> while IEA projects clean-energy mineral demand could <strong>quadruple by 2040</strong>.</li>
             </ul>
             <div class="doctrine-img-wrap">
               <img src="${dilemmaImg}" alt="Uncontrolled Deep-Sea Particulate Plume" />
@@ -64,17 +64,29 @@
           </div>
 
           <div class="conrad-doctrine-card solution-card">
-            <div class="doctrine-badge">Our Approach</div>
-            <h3 class="doctrine-title">Crawler-Released Bio-Flocculation</h3>
+            <div class="doctrine-badge">${esc(brand)} // ONBOARD SOLUTION</div>
+            <h3 class="doctrine-title">Bio-Based Flocculation &amp; Separation</h3>
             <ul class="doctrine-list">
-              <li><strong>3-Part Mix:</strong> Chitosan (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.chitosanRange) || "0–3 mg/L")}), starch (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.starchRange) || "0–120 mg/L")}), and bentonite (${esc((window.Conrad && Conrad.METRICS && Conrad.METRICS.bentoniteRange) || "0–20% dry mass")}).</li>
-              <li><strong>Lower Overhead:</strong> Natural feedstocks avoid 13k–50k+ RMB/ton synthetic PAM and dosing skids.</li>
-              <li><strong>Clear Roles:</strong> Env teams use it, operators pay for it, and regulators set the bar.</li>
+              <li><strong>Source Capture:</strong> Integrates bio-based flocculation with solid-liquid separation to capture fine sediment onboard before wastewater discharge.</li>
+              <li><strong>Verified Clarity:</strong> 0.5 mL chitosan (0.5%) + 1.0 mL PAC (10 mg/mL) + 1.0 mL anionic PAM (25 mg/mL) cuts turbidity <strong>93.2% (620 → 42 NTU)</strong> in 5 min; visibly clear within 10 min in simulated kaolin plumes.</li>
+              <li><strong>Cost Basis:</strong> US$0.24–0.73 / m³ reagents (~US$1.20 / m³ including energy and labour costs) — addressing a layer monitoring tools alone cannot resolve.</li>
             </ul>
             <div class="doctrine-img-wrap">
-              <img src="${approachImg}" alt="NOAA ROV Deep Discoverer Over Undisturbed Seabed" />
-              <span class="conrad-tech-credit">Photo: NOAA Ocean Exploration (Public Domain)</span>
+              <img src="${approachImg}" alt="Flocculation test beakers showing rapid sediment settling and clear supernatant" />
             </div>
+          </div>
+        </div>
+
+        <div class="conrad-biz-meta-grid">
+          <div class="conrad-biz-meta-card">
+            <div class="doctrine-badge">BUYER VS. USER</div>
+            <p><strong>User:</strong> Onboard process or environmental engineer running treatment and watching discharge quality.</p>
+            <p><strong>Buyer:</strong> Operations or environmental director owning the environmental budget and answering to regulators for permits — shaped by Sponsoring States, the ISA, and consultants before exploitation licences convert.</p>
+          </div>
+          <div class="conrad-biz-meta-card">
+            <div class="doctrine-badge">INDUSTRY ECOSYSTEM</div>
+            <p><strong>Regulators &amp; States:</strong> ISA (international waters), Cook Islands SBMA (EEZ), and sponsoring States overseeing contractor compliance.</p>
+            <p><strong>Value Chain:</strong> Mining contractors (customers), marine engineering firms (integration partners), and scientific institutions (validation). ${esc(brand)} occupies the sediment treatment layer, complementing extraction and monitoring.</p>
           </div>
         </div>
       </div>
@@ -116,6 +128,43 @@
                 </div>
               `;
             }).join("")}
+          </div>
+        </div>
+
+        <div class="conrad-biz-comp-block">
+          <h3 class="conrad-biz-subhead">Competitive Landscape — SNF &amp; Buckman vs. ${esc(brand)}</h3>
+          <p class="conrad-biz-subnote">Global PAM leaders SNF and Buckman serve onshore and industrial markets, leaving deep-sea plume mitigation unserved. We are pre-revenue and have not yet proven large-scale ocean performance; next steps are simulated-seawater beaker tests (turbidity, floc size, settling rate, overdose risk) and contractor pilot partnerships.</p>
+          <div class="conrad-compare-table-wrap">
+            <table class="conrad-compare-table">
+              <thead>
+                <tr>
+                  <th class="col-metric">PLAYER</th>
+                  <th>CORE FOCUS</th>
+                  <th>SETTLING &amp; CLARITY</th>
+                  <th class="col-conrad">DEEP-SEA PLUME GAP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-metric">SNF</td>
+                  <td class="col-legacy">Global onshore wastewater treatment</td>
+                  <td class="col-legacy">Doubles baseline 0.1–1 mm/s settling speed</td>
+                  <td class="col-legacy">Engineered onshore — marine &amp; seabed plume gap</td>
+                </tr>
+                <tr>
+                  <td class="col-metric">Buckman</td>
+                  <td class="col-legacy">Industrial liquid chemical dosing</td>
+                  <td class="col-legacy">Flocs in minutes; settling finishes in 30–60 min</td>
+                  <td class="col-legacy">No solution for deep-sea mining plumes or benthic impact</td>
+                </tr>
+                <tr>
+                  <td class="col-metric"><strong>${esc(brand)}</strong> <span class="tag">OURS</span></td>
+                  <td><strong>Modular onboard deep-sea treatment</strong></td>
+                  <td><strong>Visibly clear within 10 min (93.2% drop in 5 min)</strong></td>
+                  <td class="col-conrad"><strong>Built for seafloor sediment dispersal &amp; marine ecosystems</strong></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -174,81 +223,85 @@
         </div>
 
         <div class="conrad-contractors-section" style="margin-top: 2.5rem;">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">
-            Phased Go-To-Market &amp; Engagement Tiers
+          <h3 class="conrad-biz-subhead">
+            Go-To-Market &amp; Three-Tier Business Model
           </h3>
-          <p style="font-size: 0.85rem; color: #8E9291; margin-bottom: 2rem;">
-            Illustrative engagement structure aligned with our Cook Islands beachhead SOM ($100k–$300k) and 3-year contract expenditure assumptions ($200k–$600k/operator), scaling from monitoring pilots to commercial bio-flocculant supply.
+          <p class="conrad-biz-subnote">
+            <strong>Beachhead &amp; Channels:</strong> Launching via pilot projects in the Cook Islands (CIC Limited, Moana Minerals, Cobalt Seabed Resources) where exploitation licences hinge on environmental evidence. Promotion runs through direct B2B sales, industry exhibitions, technical presentations, and research collaborations, with port-side replenishment via scheduled container services (Maersk, MSC, Evergreen).
           </p>
+
+          <div class="conrad-biz-meta-grid" style="margin-top: 0; margin-bottom: 2rem;">
+            <div class="conrad-biz-meta-card">
+              <div class="doctrine-badge">6-MONTH MILESTONE</div>
+              <p>Secure <strong>1 mining contractor pilot project</strong> and establish collaborations with environmental organisations.</p>
+            </div>
+            <div class="conrad-biz-meta-card">
+              <div class="doctrine-badge">2–3 YEAR MILESTONE</div>
+              <p>Secure our <strong>first modular equipment and recurring reagent supply contract</strong> following onboard pilot validation.</p>
+            </div>
+          </div>
 
           <div class="conrad-pricing-grid">
 
-            <!-- TIER 1: PILOT -->
+            <!-- TIER 1: 1-TIME -->
             <div class="conrad-pricing-card">
-              <div class="pricing-tier-badge">PHASE 1 // PILOT TRIAL</div>
+              <div class="pricing-tier-badge">TIER 1 // 1-TIME</div>
               <div class="pricing-price">
-                <span class="pricing-currency">USD</span>
-                <span class="pricing-amount">100K–300K</span>
-                <span class="pricing-period">/ pilot contract</span>
+                <span class="pricing-amount" style="font-size: 2.35rem;">1-Time</span>
               </div>
-              <p class="pricing-tagline">Cook Islands baseline trials and G09 data.</p>
+              <p class="pricing-tagline">One-time feasibility study, lab validation &amp; onboard readiness assessment.</p>
               <div class="pricing-divider"></div>
               <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Site sediment &amp; 35 ppt calibration</li>
-                <li><span class="pricing-check">✓</span> 3-material ratio tuning</li>
-                <li><span class="pricing-check">✓</span> Turbidity &amp; settling report</li>
-                <li><span class="pricing-check">✓</span> SBMA G09 &amp; ISA EMMP support</li>
-                <li><span class="pricing-check">✓</span> Plume baseline modeling</li>
+                <li><span class="pricing-check">✓</span> Site-specific simulated-seawater test results</li>
+                <li><span class="pricing-check">✓</span> Turbidity, floc size &amp; settling rate report</li>
+                <li><span class="pricing-check">✓</span> Overdose &amp; viscosity risk screening</li>
+                <li><span class="pricing-check">✓</span> Onboard integration &amp; compliance review</li>
+                <li><span class="pricing-check">✓</span> SBMA G09 &amp; ISA EIA supporting documentation</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=Pilot%20Trial%20Inquiry" class="pricing-cta pricing-cta--outline">Request Pilot Scope →</a>
+              <a href="mailto:${esc(email)}?subject=1-Time%20Feasibility%20Study%20Inquiry" class="pricing-cta pricing-cta--outline">Request Feasibility Study →</a>
             </div>
 
-            <!-- TIER 2: OPERATOR — FEATURED -->
+            <!-- TIER 2: RECURRING REAGENT — FEATURED -->
             <div class="conrad-pricing-card conrad-pricing-card--featured">
-              <div class="pricing-featured-label">CORE CONCESSION TIER</div>
-              <div class="pricing-tier-badge pricing-tier-badge--featured">PHASE 2 // OPERATOR PROGRAM</div>
+              <div class="pricing-featured-label">CORE RECURRING REVENUE</div>
+              <div class="pricing-tier-badge pricing-tier-badge--featured">TIER 2 // REAGENT SUPPLY</div>
               <div class="pricing-price">
                 <span class="pricing-currency">USD</span>
-                <span class="pricing-amount">200K–600K</span>
-                <span class="pricing-period">/ 3-yr project</span>
+                <span class="pricing-amount">3.00</span>
+                <span class="pricing-period">/ m³ treated</span>
               </div>
-              <p class="pricing-tagline">Sea-trial integration for collector permits.</p>
+              <p class="pricing-tagline">Priced at US$0.24 / L of formulation on recurring supply.</p>
               <div class="pricing-divider"></div>
-              <div class="pricing-includes-label">EVERYTHING IN PILOT, PLUS</div>
+              <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Sea-trial bio-flocculant supply</li>
-                <li><span class="pricing-check">✓</span> Cost benchmark vs. synthetic PAM</li>
-                <li><span class="pricing-check">✓</span> Crawler discharge mixing calibration</li>
-                <li><span class="pricing-check">✓</span> Collector OEM integration support</li>
+                <li><span class="pricing-check">✓</span> Fixed-dose continuous formulation supply</li>
+                <li><span class="pricing-check">✓</span> Pre-calibrated chitosan, PAC &amp; anionic PAM</li>
+                <li><span class="pricing-check">✓</span> Batch QC &amp; settling verification</li>
+                <li><span class="pricing-check">✓</span> Port-side replenishment (Maersk, MSC, Evergreen)</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=Operator%20Program%20Inquiry" class="pricing-cta pricing-cta--primary">Request Operator Program →</a>
+              <a href="mailto:${esc(email)}?subject=Reagent%20Supply%20Inquiry" class="pricing-cta pricing-cta--primary">Request Supply Terms →</a>
             </div>
 
-            <!-- TIER 3: FLEET ENTERPRISE -->
+            <!-- TIER 3: LARGE-SCALE / LONG TERM -->
             <div class="conrad-pricing-card">
-              <div class="pricing-tier-badge">PHASE 3 // FLEET SCALE</div>
+              <div class="pricing-tier-badge">TIER 3 // LARGE-SCALE / LONG TERM</div>
               <div class="pricing-price">
-                <span class="pricing-currency"></span>
-                <span class="pricing-amount" style="font-size: 2.2rem;">Custom</span>
-                <span class="pricing-period">/ multi-concession</span>
+                <span class="pricing-amount" style="font-size: 1.85rem; line-height: 1.15;">Large-Scale / Long Term</span>
               </div>
-              <p class="pricing-tagline">${isChina ? "Commercial supply for ISA fleets and China dredging." : "Commercial supply across multi-vessel concessions."}</p>
+              <p class="pricing-tagline">${isChina ? "Multi-year contracts &amp; systems for ISA fleets and China dredging." : "Multi-year equipment, fleet rollout &amp; continuous supply partnerships."}</p>
               <div class="pricing-divider"></div>
-              <div class="pricing-includes-label">EVERYTHING IN OPERATOR, PLUS</div>
+              <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
-                <li><span class="pricing-check">✓</span> Volume-tiered reagent supply</li>
-                <li><span class="pricing-check">✓</span> Multi-concession dosing standards</li>
-                <li><span class="pricing-check">✓</span> ${isChina ? "China dredging &amp; coastal option ($7–$10/ton)" : "Batch QA &amp; supply certification"}</li>
-                <li><span class="pricing-check">✓</span> Annual dosage &amp; cost review</li>
+                <li><span class="pricing-check">✓</span> Dedicated modular flocculation &amp; separation skids</li>
+                <li><span class="pricing-check">✓</span> Full marine engineering &amp; loop integration</li>
+                <li><span class="pricing-check">✓</span> Multi-year reagent supply &amp; priority port logistics</li>
+                <li><span class="pricing-check">✓</span> Ongoing maintenance, calibration &amp; audits</li>
+                <li><span class="pricing-check">✓</span> ${isChina ? "China dredging &amp; coastal deployment ($7–$10/ton)" : "Fleet-wide deployment &amp; engineering support"}</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=Fleet%20Scale%20Proposal" class="pricing-cta pricing-cta--outline">Contact for Fleet Proposal →</a>
+              <a href="mailto:${esc(email)}?subject=Large-Scale%20Partnership%20Inquiry" class="pricing-cta pricing-cta--outline">Discuss Long-Term Partnership →</a>
             </div>
 
-          </div>
-
-          <div class="pricing-footnote">
-            Illustrative 3-year planning estimates pending customer validation. Inquiries: <a href="mailto:${esc(email)}" class="contact-email" style="color: #01B1C7; text-decoration: none;">${esc(email)}</a>.
           </div>
         </div>
       </div>

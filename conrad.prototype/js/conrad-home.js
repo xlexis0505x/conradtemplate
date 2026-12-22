@@ -7,45 +7,45 @@
 
   var DEFAULT_SUB_DATA = [
     {
-      title: "01 // Chitosan Binding",
-      subtitle: "Charge Neutralisation (0–3 mg/L)",
-      desc: "Chitosan binds negatively charged abyssal clay particles in 35 ppt seawater, clumping fine suspended silt together without synthetic acrylamide monomers.",
-      image: "/assets/images/subsea/bento-01-flocculation.jpg"
+      title: "01 // Chitosan Charge Binding",
+      subtitle: "Optimal 0.5 mL of 0.5% (12.5 mg/L)",
+      desc: "Bio-based coagulant aid initiates charge neutralisation on negatively charged kaolin clay in 35‰ seawater, starting micro-floc formation while lowering required PAC and PAM doses.",
+      image: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m"
     },
     {
-      title: "02 // Plant-Starch Bridging",
-      subtitle: "Floc Chain Support (0–120 mg/L)",
-      desc: "Gelatinised plant starch links chitosan-bound particles into larger, tougher flocs so they do not break apart in bottom currents.",
-      image: "/assets/images/subsea/bento-02-manifold.jpg"
+      title: "02 // PAC Coagulation",
+      subtitle: "Optimal 1.0 mL of 10 mg/mL (50 mg/L)",
+      desc: "Polyaluminum chloride aggressively neutralises remaining clay surface charges to destabilise the suspension and accelerate dense micro-clump formation.",
+      image: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222m"
     },
     {
-      title: "03 // Bentonite Weighting",
-      subtitle: "Mineral Ballasting (0–20% Mass)",
-      desc: "Fine natural bentonite clay packs into the floc structure, adding weight to speed up settling and help the settled layer resist resuspension.",
-      image: "/assets/images/subsea/bento-03-adcp.jpg"
+      title: "03 // Anionic PAM Bridging",
+      subtitle: "Optimal 1.0 mL of 25 mg/mL (125 mg/L)",
+      desc: "Long-chain anionic polyacrylamide bridges micro-clumps into dense 100–500 μm macro-flocs — achieving 93.2% turbidity removal (620 → 42 NTU) in 5 minutes.",
+      image: "/assets/images/subsea/lab-flocs-beakers.jpg?v=20261222m"
     },
     {
-      title: "04 // Crawler-Mounted Release",
-      subtitle: "Treated Right at the Source",
-      desc: "Released directly from existing mining crawlers into the discharge plume, so operators can treat disturbed sediment on site without rebuilding ships.",
-      image: "/assets/images/subsea/bento-04-digital-twin.jpg"
+      title: "04 // Mineral Solidification",
+      subtitle: "Optimal 20% (80 mg / 200 mL)",
+      desc: "Active mineral solidification powder (85% calcined kaolin, 10% light-burned MgO, 5% CaCl₂) stabilises flocculated sediment and maintains deposit integrity.",
+      image: "/assets/images/subsea/lab-settled-topdown.jpg?v=20261222m"
     },
     {
       title: "05 // Built for G09 & ISA Rules",
-      subtitle: "Practical Data for Environmental Permits",
-      desc: "Tracks turbidity, suspended solids, and settling rates to support Cook Islands SBMA G09 management plans and International Seabed Authority (ISA) reviews.",
+      subtitle: "Verified Bench Metrics",
+      desc: "Logged 9.0 → 3.4 cm interface drop (5.6 cm in 5 min) and 42 NTU supernatant clarity to support Cook Islands SBMA G09, ISA EIA, and UN SDG 14 reviews.",
       image: "/assets/images/subsea/bento-05-telemetry.jpg"
     },
     {
-      title: "06 // Works in 35 ppt Seawater",
-      subtitle: "Tested Across 0–35 ppt Salinity",
-      desc: "Many land-based synthetic flocculants lose performance in salty water. Our three-part mix is formulated for full-strength 35 ppt seawater across a 0, 10, 20, and 35 ppt sweep.",
+      title: "06 // Works in 35‰ Seawater",
+      subtitle: "pH 8.0 ± 0.2 · Simultaneous Order",
+      desc: "Simultaneous ordered dosing (chitosan → PAC → PAM at 300 rpm) creates denser, more shear-resistant flocs than 2-minute interval dosing in full-strength 35‰ seawater.",
       image: "/assets/images/subsea/bento-06-offshore-skid.jpg"
     },
     {
-      title: "07 // Safer for Marine Life",
-      subtitle: "Bio-Based Alternative to Synthetic PAM",
-      desc: "Replaces petroleum-derived polyacrylamide (which carries toxic acrylamide monomer risks) with chitosan, plant starch, and natural clay to protect filter feeders and benthic habitats.",
+      title: "07 // Low-Dose & Cost-Ready",
+      subtitle: "US$0.24–0.73 / m³ Reagents",
+      desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at 2.0–3.0 mL, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
       image: "/assets/images/subsea/bento-07-pressure-vessel.jpg"
     }
   ];
@@ -119,17 +119,19 @@
     }
 
     var BENTO_CREDITS = [
-      "Image: Wikimedia Commons (CC BY-SA 2.0)",
-      "Image: Wikimedia Commons (CC BY 4.0)",
-      "Image: Wikimedia Commons (CC BY-SA 3.0)",
-      "Image: NOAA Photo Library (Public Domain)",
+      "",
+      "",
+      "",
+      "",
       "Image: NOAA Photo Library (Public Domain)",
       "Image: NOAA Ocean Explorer (Public Domain)",
       "Image: NOAA Ocean Explorer (Public Domain)"
     ];
     var creditEl = document.getElementById("bento-modal-credit");
     if (creditEl) {
-      creditEl.textContent = data.credit || BENTO_CREDITS[index] || "";
+      var creditText = data.credit || BENTO_CREDITS[index] || "";
+      creditEl.textContent = creditText;
+      creditEl.style.display = creditText ? "" : "none";
     }
 
     imgEl.src = imgSrc;
@@ -296,7 +298,7 @@
             <div class="conrad-stats-header" style="margin-bottom: 0;">
               <div class="conrad-kicker">01 // THE PROBLEM &amp; VALIDATION BASELINE</div>
               <h2 class="conrad-section-title">Net Zero Without Costing Our Oceans</h2>
-              <p class="conrad-section-lead">Mineral demand grows 10%/yr while plumes cut seafloor fauna 37% — driving our chitosan, starch, and bentonite treatment.</p>
+              <p class="conrad-section-lead">Validated chitosan, PAC, and anionic PAM dosing achieves 93.2% turbidity removal (620 → 42 NTU) in 5 minutes at US$0.24–0.73/m³ reagent cost.</p>
             </div>
           </div>
         `;
@@ -325,7 +327,7 @@
       var desc = videoSlice.querySelector(".description, p");
       if (desc && !desc.dataset.customized) {
         desc.dataset.customized = "true";
-        desc.innerText = "Crawler-Released Chitosan, Plant Starch & Bentonite Bio-Flocculation";
+        desc.innerText = "Crawler-Released Chitosan, PAC & Anionic PAM + 20% Mineral Solidifier";
       }
     }
 
@@ -380,7 +382,7 @@
       M.arsenalMinerals || "/assets/images/subsea/arsenal-01-minerals.jpg",
       M.arsenalFauna || "/assets/images/subsea/arsenal-02-fauna.jpg",
       M.arsenalCrawler || "/assets/images/subsea/arsenal-03-crawler.jpg",
-      M.arsenalFlocculation || "/assets/images/subsea/arsenal-04-flocculation.jpg"
+      M.arsenalFlocculation || "/assets/images/subsea/lab-before-after-1370.jpg?v=20261222m"
     ];
     var arsenalSources = [
       "https://www.iea.org/reports/global-critical-minerals-outlook-2026/market-overview#abstract",
@@ -392,13 +394,13 @@
       "Critical Mineral Demand",
       "Seabed Fauna Loss",
       "Global Seabed Contracts",
-      "Chitosan · Starch · Clay"
+      "Chitosan · PAC · Anionic PAM"
     ];
     var arsenalCredits = [
       "Image: Tetra Tech",
       "Image: Twinkl",
       "Image: Stimson Center",
-      "Image: Smalted"
+      ""
     ];
     arsenalItems.forEach(function(item, idx) {
       if (idx < arsenalImages.length) {

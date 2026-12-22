@@ -67,56 +67,67 @@ window.generateContactHTML = function(kicker, leadText) {
           </p>
         </div>
 
-        <div class="conrad-contact-grid">
-          <div class="conrad-contact-card primary-card">
+        <div class="conrad-contact-grid" style="grid-template-columns: 1fr;">
+          <div class="conrad-contact-card primary-card" style="max-width: 720px;">
             <div class="conrad-card-badge">PRIMARY DIRECT CHANNEL</div>
             <div class="conrad-card-label">General Operations &amp; Ocean Partnerships</div>
-            <a href="mailto:${email}" class="conrad-contact-email">
+            <button type="button" class="conrad-contact-email conrad-copy-email" data-copy-email="${email}" aria-label="Copy ${email}">
               <span>${email}</span>
-              <svg class="conrad-arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </a>
+              <svg class="conrad-copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="conrad-copied-pop" role="status" aria-live="polite">Copied!</span>
+            </button>
             <p class="conrad-card-note">Monitored directly by the ${company} engineering and research team.</p>
-          </div>
-
-          <div class="conrad-contact-card channels-card">
-            <div class="conrad-card-badge">SPECIALIZED INQUIRIES</div>
-            <div class="conrad-channel-list">
-              <a href="mailto:${email}?subject=Concession%20EMMP%20Integration" class="conrad-channel-row">
-                <div>
-                  <span class="conrad-channel-name">Concession &amp; Allied EMMP Programs</span>
-                  <span class="conrad-channel-sub">Cook Islands SBMA, ISA Contractors &amp; Survey Vessels</span>
-                </div>
-                <span class="conrad-channel-link">${email} &rarr;</span>
-              </a>
-              <a href="mailto:${email}?subject=Scientific%20Research%20Collaboration" class="conrad-channel-row">
-                <div>
-                  <span class="conrad-channel-name">Oceanographic &amp; Benthic Research</span>
-                  <span class="conrad-channel-sub">Turbidity dynamics, flocculation chemistry &amp; sensors</span>
-                </div>
-                <span class="conrad-channel-link">${email} &rarr;</span>
-              </a>
-              <a href="mailto:${email}?subject=Engineering%20Careers" class="conrad-channel-row">
-                <div>
-                  <span class="conrad-channel-name">Engineering &amp; Deep-Sea Careers</span>
-                  <span class="conrad-channel-sub">Subsea mechanical, fluid dynamics, marine robotics</span>
-                </div>
-                <span class="conrad-channel-link">${email} &rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="conrad-contact-bottom">
-          <div class="conrad-socials-group">
-            <span class="conrad-socials-label">NETWORK</span>
-            <div class="conrad-socials-links">
-              <a href="mailto:${email}" class="conrad-social-link">EMAIL DIRECT &nearr;</a>
-            </div>
           </div>
         </div>
       </div>
   `;
 };
+
+// Delegated copy-to-clipboard handler for the direct inquiry email button
+if (!window._conradCopyEmailBound) {
+  window._conradCopyEmailBound = true;
+  document.addEventListener("click", function(e) {
+    var btn = e.target && e.target.closest("[data-copy-email]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var text = btn.getAttribute("data-copy-email") || "";
+    if (!text) return;
+
+    function showCopied() {
+      btn.classList.remove("is-copied");
+      void btn.offsetWidth;
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copiedTimer);
+      btn._copiedTimer = setTimeout(function() {
+        btn.classList.remove("is-copied");
+      }, 1500);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+        fallbackCopy(text, showCopied);
+      });
+    } else {
+      fallbackCopy(text, showCopied);
+    }
+  });
+
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    } catch (err) {}
+    if (cb) cb();
+  }
+}
 
 (function() {
   var DEFAULT_WALK_DATA = [
@@ -858,7 +869,8 @@ window.generateContactHTML = function(kicker, leadText) {
     }
     function syncAboutHeroImage(heroEl) {
       if (!heroEl) return;
-      var aboutHeroPath = Conrad.util.qualifyUrl("/assets/images/subsea/about-hero-rov.jpg");
+      heroEl.classList.add("conrad-about-team-hero");
+      var aboutHeroPath = Conrad.util.qualifyUrl("/assets/images/subsea/about-hero-team.jpg?v=" + ((window.Conrad && Conrad.ASSET_VER) || "20261221b"));
       var sources = heroEl.querySelectorAll("picture source");
       sources.forEach(function(s) {
         if (s.getAttribute("srcset") !== aboutHeroPath) {
@@ -866,10 +878,10 @@ window.generateContactHTML = function(kicker, leadText) {
         }
       });
       var heroImg = heroEl.querySelector("img.ResponsiveImage, img");
-      if (heroImg && (!heroImg.src.includes("about-hero-rov") || heroImg.hasAttribute("srcset"))) {
+      if (heroImg && (!heroImg.src.includes("about-hero-team") || heroImg.hasAttribute("srcset"))) {
         heroImg.src = aboutHeroPath;
         heroImg.removeAttribute("srcset");
-        heroImg.alt = "NOAA ROV Deep Discoverer conducting abyssal ocean exploration";
+        heroImg.alt = "DRUNKEAST / POSEIDON five-member student team in lab coats";
       }
     }
     syncAboutHeroImage(hero);
@@ -948,7 +960,7 @@ window.generateContactHTML = function(kicker, leadText) {
     var track = document.getElementById("conrad-walkalone-track");
     var activeEdition = (window.Conrad && Conrad.edition) || "global";
     var heroImg = hero ? hero.querySelector("img.ResponsiveImage, img") : null;
-    var heroNeedsSwap = isAboutRoute() && heroImg && !heroImg.src.includes("about-hero-rov");
+    var heroNeedsSwap = isAboutRoute() && heroImg && !heroImg.src.includes("about-hero-team");
     if (p !== lastAboutRoute || (hero && !track) || (track && currentMountedEdition !== activeEdition) || heroNeedsSwap) {
       lastAboutRoute = p;
       ensureAboutTrack();
