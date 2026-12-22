@@ -52,6 +52,18 @@ const GROUND_Y = -0.2905;
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+// Module-level shared Draco decoder (prevents competing WASM workers & ERR_ABORTED)
+let _sharedDracoLoader = null;
+function getSharedDracoLoader() {
+  if (!_sharedDracoLoader) {
+    _sharedDracoLoader = new DRACOLoader();
+    _sharedDracoLoader.setDecoderPath(
+      window.qualifyAssetUrl ? window.qualifyAssetUrl("/draco/") : "./draco/"
+    );
+  }
+  return _sharedDracoLoader;
+}
+
 export class DispenserScene {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
@@ -126,6 +138,7 @@ export class DispenserScene {
     this._scratchCamDir = new THREE.Vector3();
     this._scratchObjDir = new THREE.Vector3();
     this._sceneCache = new Map();
+    this._inFlight = new Map();
     this._anchors = {};
     this._partMeshes = [];
     this._raycaster = new THREE.Raycaster();
@@ -271,9 +284,23 @@ export class DispenserScene {
       if (typeof onLoaded === "function") onLoaded(this);
       return;
     }
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath(window.qualifyAssetUrl ? window.qualifyAssetUrl("/draco/") : "./draco/");
-    this._dracoLoader = dracoLoader;
+    if (this._inFlight.has(modelKey)) {
+      if (typeof onLoaded === "function") {
+        this._inFlight.get(modelKey).push(onLoaded);
+      }
+      return;
+    }
+    const callbacks = [];
+    if (typeof onLoaded === "function") callbacks.push(onLoaded);
+    this._inFlight.set(modelKey, callbacks);
+
+    const flushCallbacks = () => {
+      const pending = this._inFlight.get(modelKey) || [];
+      this._inFlight.delete(modelKey);
+      pending.forEach((cb) => cb(this));
+    };
+
+    const dracoLoader = getSharedDracoLoader();
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
@@ -284,10 +311,9 @@ export class DispenserScene {
     gltfLoader.load(
       url,
       (gltf) => {
-        dracoLoader.dispose();
-        if (this._dracoLoader === dracoLoader) this._dracoLoader = null;
         if (this.disposed) {
           this._disposeObject3D(gltf.scene);
+          flushCallbacks();
           return;
         }
         const anchors = {};
@@ -318,15 +344,13 @@ export class DispenserScene {
         } else {
           gltf.scene.visible = false;
         }
-        if (typeof onLoaded === "function") onLoaded(this);
+        flushCallbacks();
         if (typeof this.onReady === "function" && this.modelUrl === modelKey) this.onReady(this);
       },
       undefined,
       (err) => {
         console.warn("[dispenser] Failed to load model:", modelKey, err);
-        dracoLoader.dispose();
-        if (this._dracoLoader === dracoLoader) this._dracoLoader = null;
-        if (typeof onLoaded === "function") onLoaded(this);
+        flushCallbacks();
       }
     );
   }
@@ -675,12 +699,12 @@ export class DispenserScene {
       window.removeEventListener("pointercancel", this._onPointerUp);
       this.canvas.removeEventListener("wheel", this._onWheel);
     }
-    if (this._dracoLoader) { this._dracoLoader.dispose(); this._dracoLoader = null; }
     this._disposeObject3D(this.scene);
     if (this._shadowTex) this._shadowTex.dispose();
     if (this._envRT) this._envRT.dispose();
     this.renderer.dispose();
     this._sceneCache.clear();
+    this._inFlight.clear();
     this._anchors = {};
     this._partMeshes = [];
   }

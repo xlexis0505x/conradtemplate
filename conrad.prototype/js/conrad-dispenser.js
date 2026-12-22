@@ -373,10 +373,9 @@
             }
             if (!s._othersPreloaded) {
               s._othersPreloaded = true;
-              // Preload crawler & cartridges models during idle time without switching active model
+              // Preload cartridges model during idle time (crawler is already the active modal model)
               var preloadOthers = function() {
                 if (!sceneInstance || sceneInstance !== s) return;
-                s.preloadModel(VARIANTS.crawler.modelUrl);
                 s.preloadModel(VARIANTS.cartridges.modelUrl);
               };
               if ("requestIdleCallback" in window) {

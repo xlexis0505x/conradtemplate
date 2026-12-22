@@ -59,7 +59,7 @@
     return [
       '<div id="' + TRACK_ID + '">',
       '  <section id="' + STICKY_ID + '">',
-      '    <video id="' + VIDEO_ID + '" data-conrad-allow-video="true" muted playsinline preload="auto" poster="' + posterSrc + '">',
+      '    <video id="' + VIDEO_ID + '" data-conrad-allow-video="true" muted playsinline preload="metadata" poster="' + posterSrc + '">',
       '      <source src="' + videoSrc + '" type="video/mp4" />',
       '    </video>',
       '    <div class="crawler-relay-scrim" aria-hidden="true"></div>',
@@ -255,6 +255,19 @@
           scheduleTick();
         }
       });
+      if ("IntersectionObserver" in window && track) {
+        var videoObs = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            var v = domCache.video;
+            if (v && v.preload !== "auto" && v.readyState < 3) {
+              v.preload = "auto";
+              try { v.load(); } catch (e) {}
+            }
+            videoObs.disconnect();
+          }
+        }, { rootMargin: "600px 0px" });
+        videoObs.observe(track);
+      }
     }
 
     if (!scrollBound) {

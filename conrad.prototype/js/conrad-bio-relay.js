@@ -229,32 +229,18 @@
       });
     };
 
-    if (canvas && !visibilityObserver) {
-      if ('IntersectionObserver' in window) {
-        var armObserver = function () {
-          if (visibilityObserver || !isHomeRoute() || !document.contains(track)) return;
-          visibilityObserver = Conrad.ui.observeVisibility(track, function (visible) {
-            trackVisible = visible;
-            if (trackVisible) {
-              if (!bioRelayScene && !sceneLoading) {
-                initBioRelayScene();
-              } else if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
-                bioRelayScene.setPaused(false);
-              }
-            } else if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
-              bioRelayScene.setPaused(true);
-            }
-          }, { rootMargin: '250px 0px' });
-        };
-        // Defer 3D engine import until browser is idle so initial hero/CSS/app hydration isn't starved
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(armObserver, { timeout: 1500 });
-        } else {
-          setTimeout(armObserver, 350);
-        }
-      } else {
-        trackVisible = true;
+    if (canvas) {
+      // Load bio-relay 3D engine eagerly on homepage paint so scrolling down is instant
+      if (!bioRelayScene && !sceneLoading) {
         initBioRelayScene();
+      }
+      if (!visibilityObserver && 'IntersectionObserver' in window) {
+        visibilityObserver = Conrad.ui.observeVisibility(track, function (visible) {
+          trackVisible = visible;
+          if (bioRelayScene && typeof bioRelayScene.setPaused === 'function') {
+            bioRelayScene.setPaused(!trackVisible);
+          }
+        }, { rootMargin: '450px 0px' });
       }
     }
 

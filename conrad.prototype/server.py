@@ -108,7 +108,7 @@ class DevHandler(SimpleHTTPRequestHandler):
         normalized = clean
         if normalized.startswith("/conradtemplate"):
             normalized = normalized[15:] or "/"
-        if normalized.startswith("/cn/assets") or normalized.startswith("/cn/_external") or normalized.startswith("/cn/css") or normalized.startswith("/cn/js"):
+        if normalized.startswith(("/cn/assets", "/cn/_external", "/cn/css", "/cn/js", "/cn/models", "/cn/draco")):
             normalized = normalized[3:] or "/"
             
         candidate = str(DOC_ROOT / normalized.lstrip("/"))
