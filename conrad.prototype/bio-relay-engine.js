@@ -6,11 +6,11 @@ import { DRACOLoader } from "./assets/js/lib/DRACOLoader.js";
  * BioRelayScene — Real-Time 120 FPS WebGL Flocculation Engine (Cinema v2 Physics Edition)
  *
  * Scientifically accurate 4-stage hierarchical choreography (36 platelets -> 12 micro-flocs -> 4 clumps -> 1 macro-floc):
- *   Stage 01 (0.00–0.25): Chitosan (0.5%) cationic beaded chains dock on negatively charged hexagonal kaolin
+ *   Stage 01 (0.00–0.25): Chitosan cationic beaded chains dock on negatively charged hexagonal kaolin
  *                         platelets (−2 -> −1), partially neutralising charge & forming 12 loose micro-flocs.
- *   Stage 02 (0.25–0.50): PAC (10 mg/mL) golden-amber ions (+++) aggressively neutralise remaining charge
+ *   Stage 02 (0.25–0.50): PAC golden-amber ions (+++) aggressively neutralise remaining charge
  *                         (−1 -> 0, coral halos extinguish with amber pulse rings) -> 4 tight dense micro-clumps.
- *   Stage 03 (0.50–0.75): Anionic PAM (25 mg/mL) long wavy non-spiral pearl-white polymer chains stretch
+ *   Stage 03 (0.50–0.75): Anionic PAM long wavy non-spiral pearl-white polymer chains stretch
  *                         between neighboring micro-clumps, pulling all 4 into 1 heavy macro-floc & expelling pore water.
  *   Stage 04 (0.75–1.00): 20% active mineral solidification powder (calcined kaolin / MgO / CaCl₂) reinforces
  *                         the compacted macro-floc as it plunges onto the abyssal seabed and resists bottom currents.

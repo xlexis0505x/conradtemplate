@@ -15,7 +15,7 @@ window.Conrad.CONTENT_GLOBAL = {
   home: {
     heroKicker: "DEEP-SEA PLUME MITIGATION // 2026",
     heroTitle: "Because Net Zero Should Not Cost Us the Ocean",
-    heroLead: "DrunkEast combines chitosan, polyaluminum chloride (PAC), and anionic polyacrylamide (PAM) with an active mineral solidification powder to settle deep-sea mining plumes — cutting turbidity 93.2% in 5 minutes.",
+    heroLead: "DrunkEast combines chitosan, polyaluminum chloride (PAC), and anionic polyacrylamide (PAM) with an active mineral solidification blend to settle deep-sea mining plumes — cutting turbidity 93.2% in 5 minutes.",
     
     // Stats Bar (Directly below video)
     stats: [
@@ -37,7 +37,7 @@ window.Conrad.CONTENT_GLOBAL = {
       {
         value: "100–500 μm",
         label: "COMPACT FLOC SIZE",
-        sub: "Chitosan + PAC + anionic PAM + 20% solidifier"
+        sub: "Chitosan + PAC + anionic PAM + mineral solidifier"
       }
     ],
 
@@ -63,8 +63,8 @@ window.Conrad.CONTENT_GLOBAL = {
       },
       {
         title: "04 // Mineral Solidification",
-        subtitle: "Optimal 20% (80 mg / 200 mL)",
-        desc: "85% calcined kaolin, 10% light-burned MgO, and 5% CaCl₂ stabilises flocculated sediment and maintains deposit integrity.",
+        subtitle: "Proprietary Mineral Blend",
+        desc: "A thermally activated calcined-kaolin mineral blend with alkaline activators stabilises compacted flocs and maintains seabed deposit integrity.",
         image: "{{media.digitalTwin}}"
       },
       {
@@ -82,7 +82,7 @@ window.Conrad.CONTENT_GLOBAL = {
       {
         title: "07 // Low-Dose & Cost-Ready",
         subtitle: "US$0.24–0.73 / m³ Reagents",
-        desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at 2.0–3.0 mL, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
+        desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at elevated doses, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
         image: "{{media.pressureVessel}}"
       }
     ],
@@ -90,24 +90,24 @@ window.Conrad.CONTENT_GLOBAL = {
     // Interactive Scrubber Steps
     scrubber: {
       kicker: "02 // HOW IT WORKS",
-      title: "Crawler-Released 3-Part Flocculation",
+      title: "Onboard Crawler 3-Part Flocculation",
       lead: "Four verified steps from fine clay plume to stabilised seabed deposit.",
       steps: [
         {
           heading: "01 // Chitosan Charge Binding",
-          desc: "0.5 mL of 0.5% chitosan (12.5 mg/L) binds negatively charged kaolin clay and initiates micro-flocs."
+          desc: "Bio-based chitosan binds negatively charged kaolin clay, neutralises initial surface charges, and starts micro-floc formation."
         },
         {
           heading: "02 // PAC Coagulation",
-          desc: "1.0 mL of 10 mg/mL PAC (50 mg/L) aggressively neutralises remaining charges to form dense micro-clumps."
+          desc: "Polyaluminum chloride aggressively neutralises remaining charges to destabilise fine clay and form dense micro-clumps."
         },
         {
           heading: "03 // Anionic PAM Bridging",
-          desc: "1.0 mL of 25 mg/mL anionic PAM (125 mg/L) bridges micro-clumps into dense 100–500 μm macro-flocs."
+          desc: "Long-chain anionic PAM acts as a molecular bridge, linking micro-clumps into dense 100–500 μm macro-flocs that sink rapidly."
         },
         {
           heading: "04 // Solidification & Settling",
-          desc: "20% active mineral solidification powder (80 mg / 200 mL) stabilises the floc — 93.2% turbidity drop (620 → 42 NTU)."
+          desc: "A thermally activated mineral solidification blend stabilises the compacted floc — achieving 93.2% turbidity removal (620 → 42 NTU)."
         }
       ]
     }
@@ -129,7 +129,7 @@ window.Conrad.CONTENT_GLOBAL = {
     },
     kicker: "02 // FORMULATION & LAB DATA",
     title: "Chitosan–PAC–PAM System & Validation",
-    lead: "Three-reagent flocculation plus 20% active mineral solidification powder, validated in 35‰ simulated seawater (pH 8.0 ± 0.2).",
+    lead: "Three-reagent flocculation plus a thermally activated mineral solidification blend, validated in 35‰ simulated seawater (pH 8.0 ± 0.2). Exact ratios are held as trade secrets.",
     tabs: [
       { filter: "all", label: "ALL" },
       { filter: "chassis", label: "FORMULATION" },
@@ -143,21 +143,21 @@ window.Conrad.CONTENT_GLOBAL = {
         schematic: "all",
         image: "{{media.collector}}",
         badge: "OVERVIEW // THREE-REAGENT + SOLIDIFIER",
-        title: "Crawler-Released Chitosan–PAC–Anionic PAM System",
-        tag: "CHITOSAN · PAC · ANIONIC PAM · 20% SOLIDIFIER // 35‰ SEAWATER"
+        title: "Onboard Crawler Chitosan–PAC–Anionic PAM System",
+        tag: "CHITOSAN · PAC · ANIONIC PAM · MINERAL SOLIDIFIER // 35‰ SEAWATER"
       },
       {
         schematic: "chassis",
         image: "{{media.flocculation}}",
-        badge: "CHEMISTRY // OPTIMAL RECIPE",
-        title: "0.5 mL CHITOSAN + 1.0 mL PAC + 1.0 mL PAM",
-        tag: "PER 200 mL OF 2.0 g/L KAOLIN (0.40 g DRY)"
+        badge: "CHEMISTRY // PROPRIETARY RECIPE",
+        title: "SEQUENTIAL 3-REAGENT SYSTEM (TRADE SECRET)",
+        tag: "OPTIMAL RATIOS DISCLOSED UNDER NDA ONLY"
       },
       {
         schematic: "dosing",
         image: "{{media.manifold}}",
         badge: "DOSAGE ORDER // 300 RPM MIX",
-        title: "SIMULTANEOUS ORDERED DOSING",
+        title: "SEQUENTIAL ORDERED DOSING",
         tag: "CHITOSAN → PAC → ANIONIC PAM // 5 MIN SETTLING"
       },
       {
@@ -170,9 +170,9 @@ window.Conrad.CONTENT_GLOBAL = {
       {
         schematic: "materials",
         image: "{{media.pressureVessel}}",
-        badge: "SOLIDIFICATION // DEC 21 REPORT",
-        title: "20% ACTIVE MINERAL SOLIDIFICATION POWDER",
-        tag: "85% CALCINED KAOLIN · 10% MgO · 5% CaCl₂"
+        badge: "SOLIDIFICATION // PROPRIETARY BLEND",
+        title: "ACTIVE MINERAL SOLIDIFICATION POWDER",
+        tag: "THERMALLY ACTIVATED KAOLIN-BASED BLEND"
       },
       {
         schematic: "interfaces",
@@ -183,15 +183,15 @@ window.Conrad.CONTENT_GLOBAL = {
       }
     ],
     specs: [
-      { category: "chassis", param: "FLOCCULATION FORMULA", val: "Chitosan (0.5%) + Polyaluminum Chloride (PAC, 10 mg/mL) + Anionic PAM (25 mg/mL)" },
-      { category: "chassis", param: "OPTIMAL DOSAGE (200 mL)", val: "0.5 mL chitosan (12.5 mg/L) + 1.0 mL PAC (50 mg/L) + 1.0 mL anionic PAM (125 mg/L)" },
-      { category: "chassis", param: "TEST BASELINE", val: "2.0 g/L kaolin (0.40 g / 200 mL) in 35‰ simulated seawater, pH 8.0 ± 0.2 (plus 7 L tank scale-up)" },
+      { category: "chassis", param: "FLOCCULATION FORMULA", val: "Chitosan (bio-based aid) + Polyaluminum Chloride (PAC) + Anionic PAM (long-chain polymer)" },
+      { category: "chassis", param: "OPTIMAL DOSING RATIO", val: "Held as a trade secret (disclosed under NDA during pilot partnerships); hardware designs filed separately" },
+      { category: "chassis", param: "TEST BASELINE", val: "2.0 g/L kaolin in 35‰ simulated seawater (6-salt blend), pH 8.0 ± 0.2 (plus 7 L tank scale-up)" },
       { category: "dosing", param: "MIXING & ADDITION ORDER", val: "{{metrics.mixingSchedule}}" },
-      { category: "dosing", param: "OVERDOSING LIMIT", val: "2.0–3.0 mL PAC/PAM causes yellowing (excess PAC) & elevated viscosity (excess PAM)" },
+      { category: "dosing", param: "OVERDOSING LIMIT", val: "Excessive PAC/PAM dosing causes yellowing (PAC) and elevated water viscosity (PAM); controlled low ratio prevents both" },
       { category: "sensing", param: "TURBIDITY REDUCTION", val: "620 NTU (control) → 42 NTU (optimal) — 93.2% removal after 5 min settling" },
       { category: "sensing", param: "INTERFACE DROP & FLOC SIZE", val: "9.0 → 3.4 cm (5.6 cm drop vs. 1.4 cm control) · dense 100–500 μm flocs" },
-      { category: "materials", param: "SOLIDIFICATION POWDER", val: "85% 200-mesh calcined kaolin (600 °C, 1 h) + 10% light-burned MgO + 5% CaCl₂" },
-      { category: "materials", param: "OPTIMAL SOLIDIFIER DOSE", val: "20% mass ratio to dry kaolin (80 mg / 200 mL; tested at 0%, 10%, 20%, 30%)" },
+      { category: "materials", param: "SOLIDIFICATION POWDER", val: "Thermally activated calcined-kaolin mineral blend with alkaline & ionic activators (ratio held under NDA)" },
+      { category: "materials", param: "SOLIDIFIER FUNCTION", val: "Binds pore water and reinforces compacted macro-flocs to resist resuspension under bottom currents" },
       { category: "interfaces", param: "COST MODEL", val: "{{metrics.unitCost}} · Aligned with SBMA G09, ISA EIA & UN SDG 14" }
     ],
     comparison: {
@@ -231,7 +231,7 @@ window.Conrad.CONTENT_GLOBAL = {
         },
         {
           metric: "Deposit Stability",
-          conrad: "<strong>20% Mineral Solidifier</strong> <span class=\"tag\">KAOLIN / MgO / CaCl₂</span>",
+          conrad: "<strong>Mineral Solidifier Blend</strong> <span class=\"tag\">TRADE SECRET</span>",
           legacy: "Resuspends easily under benthic bottom currents"
         }
       ]
@@ -257,13 +257,13 @@ window.Conrad.CONTENT_GLOBAL = {
           meta: [
             { label: "Targets", value: "CIC, Moana Minerals, CSR" },
             { label: "Secondary", value: "Marine eng. & env. consultants" },
-            { label: "Goal", value: "1 pilot within 6 months" }
+            { label: "Target", value: "First pilot by June 2028" }
           ]
         },
         {
           stage: "SAM // POLYMETALLIC NODULES",
           cost: "17 Contracts",
-          sub: "ISA PMN EXPLORATION",
+          sub: "ISA CCZ PMN (17 OF 19)",
           meta: [
             { label: "Core Region", value: "Clarion–Clipperton Zone (CCZ)" },
             { label: "Depth", value: "4,000–6,000 m seabed" },
@@ -293,80 +293,11 @@ window.Conrad.CONTENT_GLOBAL = {
       ]
     },
 
-    // PESTLE Matrix
-    pestle: {
-      kicker: "04 // PESTLE ANALYSIS",
-      title: "Policy, Market & Ocean Context",
-      lead: "Key forces shaping deep-sea plume control today.",
-      factors: [
-        {
-          letter: "P",
-          name: "POLITICAL",
-          stat: "46 ISA states back a pause",
-          points: [
-            "Only exploration rules are binding today",
-            "US unilateral licensing faces ISA pushback",
-            "Cook Islands SBMA regulates its own EEZ"
-          ]
-        },
-        {
-          letter: "E",
-          name: "ECONOMIC",
-          stat: "+10%/yr demand · 2033 cost parity",
-          points: [
-            "IEA sees critical mineral demand doubling by 2040",
-            "UBS projects land-mining cost parity by 2033",
-            "Operators pay; env teams use; regulators set rules"
-          ]
-        },
-        {
-          letter: "S",
-          name: "SOCIAL",
-          stat: "High ocean concern, active NGOs",
-          points: [
-            "Low daily awareness of seabed mining itself",
-            "WWF & NGOs push for a global moratorium",
-            "Communities expect verifiable plume data"
-          ]
-        },
-        {
-          letter: "T",
-          name: "TECHNOLOGICAL",
-          stat: "93.2% drop in 35‰ seawater",
-          points: [
-            "620 → 42 NTU in 5 min (5.6 cm interface drop)",
-            "Simultaneous order: chitosan → PAC → anionic PAM",
-            "20% calcined kaolin / MgO / CaCl₂ solidifier"
-          ]
-        },
-        {
-          letter: "E",
-          name: "ENVIRONMENTAL",
-          stat: "40–44 yr seabed recovery",
-          points: [
-            "Unmitigated tracks cut fauna by 37%",
-            "Dense 100–500 μm flocs limit plume drift",
-            "Chitosan cuts PAC & PAM dosage; aligned with SDG 14"
-          ]
-        },
-        {
-          letter: "L",
-          name: "LEGAL",
-          stat: "SBMA G09 & EIA mandates",
-          points: [
-            "Cook Islands Seabed Minerals Act 2019",
-            "2023 Regulations mandate formal EIAs",
-            "G09 guidelines require structured EMMPs"
-          ]
-        }
-      ]
-    },
-
-    // 22 Contract Concession Pipeline
+    // Global Seabed Exploration Pipeline (31 ISA contracts + 3 Cook Islands licences)
     pipeline: {
       kicker: "03 // ADDRESSABLE CONCESSION PIPELINE",
-      title: "22 Global Seabed Contract Opportunities",
-      lead: "22 identifiable contract-level opportunities across the International Seabed Authority and sovereign Pacific exclusive economic zones.",
+      title: "Global Seabed Contract Opportunities",
+      lead: "31 active ISA exploration contracts across 3 mineral categories (19 polymetallic nodules incl. 17 in the CCZ, 8 sulfides, 4 crusts) plus 3 Cook Islands SBMA licences — 22 nodule opportunities total.",
       regions: [
         { id: "ccz", lat: 13, lng: -135, jurisdiction: "ISA exploration contracts", resource: "Polymetallic nodules", name: "Clarion-Clipperton Zone (CCZ)", count: "17 Contracts", match: "★★★★★", actors: "TMC/NORI (Nauru), TOML (Tonga), GSR (Belgium), UKSR (UK), China Minmetals, DORD (Japan), BGR (Germany)" },
         { id: "cook", lat: -21, lng: -160, jurisdiction: "Cook Islands SBMA licences", resource: "Polymetallic nodules", name: "Cook Islands Sovereign EEZ", count: "3 Licences", match: "★★★★★", actors: "CIC Limited (211,545 km²), Moana Minerals (23,630 km²), Cobalt Seabed Resources (19,479 km²)" },
@@ -376,37 +307,7 @@ window.Conrad.CONTENT_GLOBAL = {
         { id: "mar", lat: 26, lng: -45, jurisdiction: "ISA exploration contracts", resource: "Polymetallic sulfides", name: "Mid-Atlantic Ridge", count: "3 Contracts", match: "★★★", actors: "Russia (Yuzhmorgeologiya), France (Ifremer), Poland (Polymetallic Sulfides)" },
         { id: "wps", lat: 20, lng: 150, jurisdiction: "ISA exploration contracts", resource: "Cobalt-rich crusts", name: "Western Pacific Seamounts", count: "4 Contracts", match: "★★★", actors: "Japan (JOGMEC), China (COMRA), Russia, South Korea (Cobalt-Rich Crusts)" }
       ]
-    },
-
-    // 16 ISA Contractors
-    contractors: [
-      { id: "01", country: "Nauru", entity: "Nauru Ocean Resources Inc. (NORI)", type: "Commercial (TMC)", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "02", country: "Tonga", entity: "Tonga Offshore Mining Ltd. (TOML)", type: "Commercial (TMC)", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "03", country: "Belgium", entity: "Global Sea Mineral Resources (GSR)", type: "Commercial (DEME)", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "04", country: "United Kingdom", entity: "UK Seabed Resources (UKSR)", type: "Commercial", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "05", country: "China", entity: "China Minmetals Corporation", type: "State-Owned Enterprise", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "06", country: "Japan", entity: "Deep Ocean Resources Development (DORD)", type: "Commercial Consortium", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "07", country: "Singapore", entity: "Ocean Mineral Singapore (OMS)", type: "Commercial", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "08", country: "Kiribati", entity: "Marawa Research and Exploration", type: "State-Sponsored Entity", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "09", country: "Jamaica", entity: "Blue Minerals Jamaica", type: "Commercial", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "10", country: "Cook Islands", entity: "Cook Islands Investment Corp. (CIIC)", type: "State Investment Agency", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "11", country: "China", entity: "China Ocean Mineral Resources R&D (COMRA)", type: "National Association", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "12", country: "Germany", entity: "Federal Institute for Geosciences (BGR)", type: "Government Research", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "13", country: "France", entity: "Ifremer", type: "National Ocean Institute", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "14", country: "South Korea", entity: "Government of the Republic of Korea", type: "Sovereign State", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "15", country: "Russia", entity: "JSC Yuzhmorgeologiya", type: "State Enterprise", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" },
-      { id: "16", country: "Multi-State", entity: "Interoceanmetal Joint Org. (IOM)", type: "Intergovernmental Consortium", area: "Clarion-Clipperton Zone", mineral: "Polymetallic Nodules", match: "★★★★★" }
-    ],
-
-    // References (APA 7th Edition)
-    references: [
-      "[1] Cook Islands Seabed Minerals Authority. (n.d.). Exploration licence holders. SBMA Registry.",
-      "[2] Cook Islands Seabed Minerals Authority, & National Environment Service. (2024). G09: Environmental management and monitoring plans. SBMA Guidelines.",
-      "[3] International Seabed Authority. (n.d.). Exploration contracts. ISA Official Registry.",
-      "[4] Gazis, I.-Z., de Stigter, H., Mohrmann, J., et al. (2025). Monitoring benthic plumes, sediment redeposition and seafloor imprints caused by deep-sea polymetallic nodule mining. Nature Communications, 16, Article 1229. DOI: 10.1038/s41467-025-56311-0.",
-      "[5] Adams, E. E., et al. (2021). Extent of impact of deep-sea nodule mining midwater plumes is influenced by sediment loading, turbulence and thresholds. Communications Earth & Environment, 2, Article 148. DOI: 10.1038/s43247-021-00213-8.",
-      "[6] Nature. (2025). Long-term impact and biological recovery in a deep-sea mining track. Nature Publishing Group."
-    ]
+    }
   },
 
   // ── About Route Content ───────────────────────────────────

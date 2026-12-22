@@ -50,12 +50,12 @@
         "OPERATIONAL SCOPE": "Bench & Coastal Lab Test Carrier",
         "DISCHARGE VELOCITY": "< 0.3 m/s (Downward Flared Dispersion Nozzle)",
         "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 5.6 cm / 5 min (35‰ Seawater)",
-        "DOSING CHEMISTRY": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)",
+        "DOSING CHEMISTRY": "Chitosan · PAC · Anionic PAM (Proprietary Ratio)",
         "REGULATORY TARGET": "ISA Draft Exploitation Reg. 44 & SBMA G09 Baseline"
       },
       parts: [
         { id: "housing", label: "Sealed Housing", desc: "Anodised shell with gasketed lid and rubber-footed bench sled." },
-        { id: "cartridges", label: "Reagent Cartridges", desc: "Three quick-swap canisters for chitosan (0.5%), PAC (10 mg/mL), and anionic PAM (25 mg/mL)." },
+        { id: "cartridges", label: "Reagent Cartridges", desc: "Three quick-swap canisters for chitosan, PAC, and anionic PAM (ratios held under NDA)." },
         { id: "pump", label: "Metering Pumps", desc: "Tri-channel dosing ports holding exact feed ratios." },
         { id: "mix", label: "Rapid-Mix Chamber", desc: "Inline vortex chamber for fast charge binding and bridging." },
         { id: "nozzle", label: "Dispersion Nozzle", desc: "Flared outlet seeding disturbed sediment plumes evenly." },
@@ -74,7 +74,7 @@
         "CAD ENVELOPE": "828 × 512 × 496 mm (Rear Crawler Saddle Module)",
         "TARGET DEPTH": "Up to 6,000 m (Titanium & Anodized Alloy Frame)",
         "DISCHARGE VELOCITY": "< 0.3 m/s (5-Port Wide-Span Wake Diffuser Bar)",
-        "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 100–500 μm Flocs + 20% Solidifier",
+        "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 100–500 μm Flocs + Solidifier",
         "ACOUSTIC MONITORING": "75 kHz / 300 kHz Dual ADCP + Optical Turbidity Pod",
         "DOSING CHEMISTRY": "High-Capacity Cartridges (Chitosan · PAC · Anionic PAM)"
       },
@@ -97,16 +97,16 @@
       title: "Modular Reagent Cartridges",
       specs: {
         "CAD ENVELOPE": "164 × 444 × 164 mm per Bayonet Canister",
-        "OPTIMAL DOSE (200 mL)": "0.5 mL Chitosan · 1.0 mL PAC · 1.0 mL Anionic PAM",
+        "DOSING ORDER": "Sequential: Chitosan → PAC → Anionic PAM",
         "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 5.6 cm / 5 min Settling",
-        "SOLIDIFIER ADDITION": "20% (80 mg): 85% Calcined Kaolin · 10% MgO · 5% CaCl₂",
-        "DOSING CHEMISTRY": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)",
+        "SOLIDIFIER ADDITION": "Thermally activated calcined-kaolin blend (NDA)",
+        "DOSING CHEMISTRY": "Proprietary Low-Dose Ratio (Trade Secret)",
         "UNIT REAGENT COST": "US$0.24–0.73 / m³ (~US$1.20 / m³ incl. energy & labour)"
       },
       parts: [
-        { id: "chitosan", label: "Chitosan (0.5%)", desc: "Bio-based aid (0.5 mL / 12.5 mg/L) initiating clay charge neutralisation and cutting PAC/PAM doses." },
-        { id: "pac", label: "PAC (10 mg/mL)", desc: "Polyaluminum chloride (1.0 mL / 50 mg/L) neutralising remaining charge to form dense micro-clumps." },
-        { id: "pam", label: "Anionic PAM (25 mg/mL)", desc: "Long polymer chains (1.0 mL / 125 mg/L) bridging clumps into dense 100–500 μm macro-flocs." }
+        { id: "chitosan", label: "Chitosan (Bio-Based)", desc: "Bio-based coagulant aid initiating clay charge neutralisation and cutting PAC/PAM doses." },
+        { id: "pac", label: "PAC (Coagulant)", desc: "Polyaluminum chloride aggressively neutralising remaining charge to form dense micro-clumps." },
+        { id: "pam", label: "Anionic PAM (Bridging)", desc: "Long polymer chains bridging micro-clumps into dense 100–500 μm macro-flocs." }
       ]
     }
   };

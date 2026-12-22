@@ -3,10 +3,10 @@
  * Continuous 120 FPS Three.js Engine (BioRelayScene) + Editorial White Left Pillar
  *
  * Scientifically grounded 4-stage chitosan–PAC–anionic PAM + solidification visualization:
- *   Stage 1: Chitosan (0.5%) charge neutralisation & primary micro-floc nucleation
- *   Stage 2: Polyaluminum chloride (PAC, 10 mg/mL) rapid coagulation into dense micro-clumps
- *   Stage 3: Anionic PAM (25 mg/mL) long-chain bridging into 100–500 μm macro-flocs
- *   Stage 4: 20% active mineral solidification powder (kaolin/MgO/CaCl₂) & seabed settling
+ *   Stage 1: Chitosan bio-based charge neutralisation & primary micro-floc nucleation
+ *   Stage 2: Polyaluminum chloride (PAC) rapid coagulation into dense micro-clumps
+ *   Stage 3: Anionic PAM long-chain bridging into 100–500 μm macro-flocs
+ *   Stage 4: Thermally activated mineral solidification blend & seabed settling
  */
 
 (function () {
@@ -18,37 +18,32 @@
   var STICKY_ID    = 'bio-relay-sticky';
   var CANVAS_ID    = 'bio-relay-canvas';
 
-  /* Stage descriptions — English across both Global and China editions */
+  /* Stage descriptions — English across both Global and China editions (ratios held as trade secrets) */
   function getActiveStageData() {
-    var m = (window.Conrad && window.Conrad.METRICS) || {};
-    var chi = m.chitosanOptimal || '0.5 mL of 0.5% (12.5 mg/L)';
-    var pac = m.pacOptimal || '1.0 mL of 10 mg/mL (50 mg/L)';
-    var pam = m.pamOptimal || '1.0 mL of 25 mg/mL (125 mg/L)';
-    var sol = m.solidifierOptimal || '80 mg / 20% dry kaolin mass';
     return [
       {
         num:     '01',
         heading: 'Chitosan Charge Binding',
-        desc:    'Chitosan (' + chi + ') binds negative kaolin clay in 35‰ seawater, starting micro-flocs and cutting synthetic dose.',
-        tags:    ['Chitosan 0.5%', 'Micro-Floc Aid']
+        desc:    'Bio-based chitosan attracts negatively charged kaolin clay in 35‰ seawater, starting initial micro-flocs and cutting synthetic reagent demand.',
+        tags:    ['Chitosan Aid', 'Micro-Floc Start']
       },
       {
         num:     '02',
         heading: 'PAC Coagulation',
-        desc:    'Polyaluminum chloride (' + pac + ') aggressively cancels remaining charge to form tight, dense micro-clumps.',
-        tags:    ['PAC 10 mg/mL', 'Charge Neutralisation']
+        desc:    'Polyaluminum chloride aggressively neutralises remaining particle charges to destabilise fine clay and accelerate dense micro-clump formation.',
+        tags:    ['PAC Coagulant', 'Charge Neutralisation']
       },
       {
         num:     '03',
         heading: 'Anionic PAM Bridging',
-        desc:    'Long-chain anionic PAM (' + pam + ') bridges micro-clumps into dense 100–500 μm macro-flocs while expelling pore water.',
-        tags:    ['Anionic PAM 25 mg/mL', '93.2% Clearer']
+        desc:    'Long-chain anionic PAM acts as a molecular bridge, linking micro-clumps into dense 100–500 μm macro-flocs while expelling pore water.',
+        tags:    ['Anionic PAM', '93.2% Clearer']
       },
       {
         num:     '04',
         heading: 'Solidification & Settling',
-        desc:    'Active mineral powder (' + sol + ') stabilises the deposit on the seabed — 620 → 42 NTU (5.6 cm drop in 5 min).',
-        tags:    ['20% Solidifier', '42 NTU · 5 min']
+        desc:    'A thermally activated mineral solidification blend stabilises the seabed deposit — achieving 620 → 42 NTU (5.6 cm drop in 5 min).',
+        tags:    ['Mineral Blend', '42 NTU · 5 min']
       }
     ];
   }

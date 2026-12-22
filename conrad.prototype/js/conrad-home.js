@@ -8,26 +8,26 @@
   var DEFAULT_SUB_DATA = [
     {
       title: "01 // Chitosan Charge Binding",
-      subtitle: "Optimal 0.5 mL of 0.5% (12.5 mg/L)",
+      subtitle: "Bio-Based Coagulant Aid",
       desc: "Bio-based coagulant aid initiates charge neutralisation on negatively charged kaolin clay in 35‰ seawater, starting micro-floc formation while lowering required PAC and PAM doses.",
       image: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m"
     },
     {
       title: "02 // PAC Coagulation",
-      subtitle: "Optimal 1.0 mL of 10 mg/mL (50 mg/L)",
+      subtitle: "Inorganic Coagulant",
       desc: "Polyaluminum chloride aggressively neutralises remaining clay surface charges to destabilise the suspension and accelerate dense micro-clump formation.",
       image: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222m"
     },
     {
       title: "03 // Anionic PAM Bridging",
-      subtitle: "Optimal 1.0 mL of 25 mg/mL (125 mg/L)",
+      subtitle: "Long-Chain Polymeric Flocculant",
       desc: "Long-chain anionic polyacrylamide bridges micro-clumps into dense 100–500 μm macro-flocs — achieving 93.2% turbidity removal (620 → 42 NTU) in 5 minutes.",
       image: "/assets/images/subsea/lab-flocs-beakers.jpg?v=20261222m"
     },
     {
       title: "04 // Mineral Solidification",
-      subtitle: "Optimal 20% (80 mg / 200 mL)",
-      desc: "Active mineral solidification powder (85% calcined kaolin, 10% light-burned MgO, 5% CaCl₂) stabilises flocculated sediment and maintains deposit integrity.",
+      subtitle: "Proprietary Mineral Blend",
+      desc: "A thermally activated calcined-kaolin mineral blend with alkaline activators stabilises flocculated sediment and maintains seabed deposit integrity.",
       image: "/assets/images/subsea/lab-settled-topdown.jpg?v=20261222m"
     },
     {
@@ -38,14 +38,14 @@
     },
     {
       title: "06 // Works in 35‰ Seawater",
-      subtitle: "pH 8.0 ± 0.2 · Simultaneous Order",
-      desc: "Simultaneous ordered dosing (chitosan → PAC → PAM at 300 rpm) creates denser, more shear-resistant flocs than 2-minute interval dosing in full-strength 35‰ seawater.",
+      subtitle: "pH 8.0 ± 0.2 · Sequential Order",
+      desc: "Sequential ordered dosing (chitosan → PAC → PAM at 300 rpm) creates denser, more shear-resistant flocs than 2-minute interval dosing in full-strength 35‰ seawater.",
       image: "/assets/images/subsea/bento-06-offshore-skid.jpg"
     },
     {
       title: "07 // Low-Dose & Cost-Ready",
       subtitle: "US$0.24–0.73 / m³ Reagents",
-      desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at 2.0–3.0 mL, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
+      desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at elevated doses, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
       image: "/assets/images/subsea/bento-07-pressure-vessel.jpg"
     }
   ];

@@ -1,7 +1,7 @@
 /**
  * Conrad Prototype — China Edition Content Dictionary (POSEIDON)
- * Contains the POSEIDON edition branding, 6-factor PESTLE, Cook Islands TAM/SAM/SOM,
- * 16 ISA contractors pipeline, APA 7th references, and 8-letter P-O-S-E-I-D-O-N principles.
+ * Contains the POSEIDON edition branding, Cook Islands TAM/SAM/SOM,
+ * global exploration pipeline, China marine dredging, and 8-letter P-O-S-E-I-D-O-N principles.
  * Rendered in 100% English per client requirements.
  */
 
@@ -17,7 +17,7 @@ window.Conrad.CONTENT_CHINA = {
   home: {
     heroKicker: "MARINE ENVIRONMENTAL ENGINEERING // 2026",
     heroTitle: "Inspired by the Sea. Driven by Innovation.",
-    heroLead: "POSEIDON combines chitosan, polyaluminum chloride (PAC), and anionic polyacrylamide (PAM) with an active mineral solidification powder to settle deep-sea mining plumes — cutting turbidity 93.2% in 5 minutes.",
+    heroLead: "POSEIDON combines chitosan, polyaluminum chloride (PAC), and anionic polyacrylamide (PAM) with an active mineral solidification blend to settle deep-sea mining plumes — cutting turbidity 93.2% in 5 minutes.",
     
     // Stats Bar
     stats: [
@@ -39,7 +39,7 @@ window.Conrad.CONTENT_CHINA = {
       {
         value: "100–500 μm",
         label: "COMPACT FLOC SIZE",
-        sub: "Chitosan + PAC + anionic PAM + 20% solidifier"
+        sub: "Chitosan + PAC + anionic PAM + mineral solidifier"
       }
     ],
 
@@ -65,8 +65,8 @@ window.Conrad.CONTENT_CHINA = {
       },
       {
         title: "04 // Mineral Solidification",
-        subtitle: "Optimal 20% (80 mg / 200 mL)",
-        desc: "85% calcined kaolin, 10% light-burned MgO, and 5% CaCl₂ stabilises flocculated sediment and maintains deposit integrity.",
+        subtitle: "Proprietary Mineral Blend",
+        desc: "A thermally activated calcined-kaolin mineral blend with alkaline activators stabilises compacted flocs and maintains seabed deposit integrity.",
         image: "{{media.digitalTwin}}"
       },
       {
@@ -84,31 +84,31 @@ window.Conrad.CONTENT_CHINA = {
       {
         title: "07 // Low-Dose & Cost-Ready",
         subtitle: "US$0.24–0.73 / m³ Reagents",
-        desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at 2.0–3.0 mL, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
+        desc: "Balanced low dosages avoid PAC yellowing and excess PAM viscosity seen at elevated doses, keeping reagent cost between US$0.24–0.73 / m³, and total cost of approximately US$1.20/m³ when accounting for energy and labour costs.",
         image: "{{media.pressureVessel}}"
       }
     ],
 
     scrubber: {
       kicker: "02 // HOW IT WORKS",
-      title: "Crawler-Released 3-Part Flocculation",
+      title: "Onboard Crawler 3-Part Flocculation",
       lead: "Four verified steps from fine clay plume to stabilised seabed deposit.",
       steps: [
         {
           heading: "01 // Chitosan Charge Binding",
-          desc: "0.5 mL of 0.5% chitosan (12.5 mg/L) binds negatively charged kaolin clay and initiates micro-flocs."
+          desc: "Bio-based chitosan binds negatively charged kaolin clay, neutralises initial surface charges, and starts micro-floc formation."
         },
         {
           heading: "02 // PAC Coagulation",
-          desc: "1.0 mL of 10 mg/mL PAC (50 mg/L) aggressively neutralises remaining charges to form dense micro-clumps."
+          desc: "Polyaluminum chloride aggressively neutralises remaining charges to destabilise fine clay and form dense micro-clumps."
         },
         {
           heading: "03 // Anionic PAM Bridging",
-          desc: "1.0 mL of 25 mg/mL anionic PAM (125 mg/L) bridges micro-clumps into dense 100–500 μm macro-flocs."
+          desc: "Long-chain anionic PAM acts as a molecular bridge, linking micro-clumps into dense 100–500 μm macro-flocs that sink rapidly."
         },
         {
           heading: "04 // Solidification & Settling",
-          desc: "20% active mineral solidification powder (80 mg / 200 mL) stabilises the floc — 93.2% turbidity drop (620 → 42 NTU)."
+          desc: "A thermally activated mineral solidification blend stabilises the compacted floc — achieving 93.2% turbidity removal (620 → 42 NTU)."
         }
       ]
     }
@@ -133,13 +133,13 @@ window.Conrad.CONTENT_CHINA = {
           meta: [
             { label: "Targets", value: "CIC, Moana Minerals, CSR" },
             { label: "Secondary", value: "Marine eng. & env. consultants" },
-            { label: "Goal", value: "1 pilot within 6 months" }
+            { label: "Target", value: "First pilot by June 2028" }
           ]
         },
         {
           stage: "SAM // POLYMETALLIC NODULES",
           cost: "17 Contracts",
-          sub: "ISA PMN EXPLORATION",
+          sub: "ISA CCZ PMN (17 OF 19)",
           meta: [
             { label: "Core Region", value: "Clarion–Clipperton Zone (CCZ)" },
             { label: "Depth", value: "4,000–6,000 m seabed" },
@@ -169,80 +169,11 @@ window.Conrad.CONTENT_CHINA = {
       ]
     },
 
-    // PESTLE Matrix
-    pestle: {
-      kicker: "03 // PESTLE ANALYSIS",
-      title: "Policy, Market & Ocean Context",
-      lead: "Key forces shaping deep-sea plume control and marine remediation.",
-      factors: [
-        {
-          letter: "P",
-          name: "POLITICAL",
-          stat: "46 ISA states back a pause",
-          points: [
-            "Only exploration rules are binding today",
-            "US unilateral licensing faces ISA pushback",
-            "Cook Islands SBMA regulates its own EEZ"
-          ]
-        },
-        {
-          letter: "E",
-          name: "ECONOMIC",
-          stat: "+10%/yr demand · 2033 cost parity",
-          points: [
-            "IEA sees critical mineral demand doubling by 2040",
-            "UBS projects land-mining cost parity by 2033",
-            "Avoids 13k–50k+ RMB/ton imported synthetic PAM"
-          ]
-        },
-        {
-          letter: "S",
-          name: "SOCIAL",
-          stat: "High ocean concern, active NGOs",
-          points: [
-            "Low daily awareness of seabed mining itself",
-            "WWF & NGOs push for a global moratorium",
-            "Communities expect verifiable plume data"
-          ]
-        },
-        {
-          letter: "T",
-          name: "TECHNOLOGICAL",
-          stat: "93.2% drop in 35‰ seawater",
-          points: [
-            "620 → 42 NTU in 5 min (5.6 cm interface drop)",
-            "Simultaneous order: chitosan → PAC → anionic PAM",
-            "20% calcined kaolin / MgO / CaCl₂ solidifier"
-          ]
-        },
-        {
-          letter: "E",
-          name: "ENVIRONMENTAL",
-          stat: "40–44 yr seabed recovery",
-          points: [
-            "Unmitigated tracks cut fauna by 37%",
-            "Dense 100–500 μm flocs limit plume drift",
-            "Chitosan cuts PAC & PAM dosage; aligned with SDG 14"
-          ]
-        },
-        {
-          letter: "L",
-          name: "LEGAL",
-          stat: "SBMA G09 & EIA mandates",
-          points: [
-            "Cook Islands Seabed Minerals Act 2019",
-            "2023 Regulations mandate formal EIAs",
-            "G09 guidelines require structured EMMPs"
-          ]
-        }
-      ]
-    },
-
-    // Global Pipeline
+    // Global Pipeline (31 ISA contracts + 3 Cook Islands licences + China dredging)
     pipeline: {
-      kicker: "04 // ADDRESSABLE CONCESSION PIPELINE",
+      kicker: "03 // ADDRESSABLE CONCESSION PIPELINE",
       title: "Global Seabed Contract Opportunities",
-      lead: "22 identifiable contract-level opportunities across the International Seabed Authority and sovereign Pacific exclusive economic zones.",
+      lead: "31 active ISA exploration contracts across 3 mineral categories (19 polymetallic nodules incl. 17 in the CCZ, 8 sulfides, 4 crusts) plus 3 Cook Islands SBMA licences — 22 nodule opportunities total.",
       regions: [
         { id: "ccz", lat: 13, lng: -135, jurisdiction: "ISA exploration contracts", resource: "Polymetallic nodules", name: "Clarion-Clipperton Zone (CCZ)", count: "17 Contracts", match: "★★★★★", actors: "NORI (Nauru/TMC), TOML (Tonga/TMC), GSR (Belgium), UKSR (UK), China Minmetals, DORD (Japan), OMS (Singapore), BGR (Germany)" },
         { id: "cook", lat: -21, lng: -160, jurisdiction: "Cook Islands SBMA licences", resource: "Polymetallic nodules", name: "Cook Islands EEZ", count: "3 Licences", match: "★★★★★", actors: "CIC Limited (211,545 km²), Moana Minerals (23,630 km²), Cobalt Seabed Resources (19,479 km²)" },
@@ -253,9 +184,7 @@ window.Conrad.CONTENT_CHINA = {
         { id: "wps", lat: 20, lng: 150, jurisdiction: "ISA exploration contracts", resource: "Cobalt-rich crusts", name: "Western Pacific Seamounts", count: "4 Contracts", match: "★★★", actors: "JOGMEC (Japan), COMRA (China), Russia, South Korea (Cobalt-Rich Crusts)" },
         { id: "cndr", lat: 30, lng: 122, jurisdiction: "Domestic dredging & remediation market", resource: "Dredged sediment", name: "China Marine Dredging & Coastal Remediation", count: "~$3.5B Accessible", match: "★★★★★", actors: "CCCC / CHEC (800M–1B m³/yr dredged material), CNOOC, Coastal Shoreline Restoration ($14B–$16B global market; $7–$10/ton)" }
       ]
-    },
-
-    contractors: []
+    }
   },
 
   // ── About Route Content Overrides ─────────────────────────

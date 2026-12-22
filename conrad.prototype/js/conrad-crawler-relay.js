@@ -24,7 +24,7 @@
     {
       num: "02",
       heading: "Sequential Three-Reagent Dosing",
-      desc: "The rear 5-port diffuser doses 01 Chitosan (0.5%), 02 PAC (10 mg/mL), and 03 Anionic PAM (25 mg/mL) straight into the wake."
+      desc: "The onboard 5-port diffuser sequentially doses chitosan, PAC, and anionic PAM straight into the crawler's discharge wake."
     },
     {
       num: "03",
@@ -34,7 +34,7 @@
     {
       num: "04",
       heading: "Contained Settling Wake",
-      desc: "Weighted flocs settle back onto the track, reinforced by 20% mineral solidification powder to resist bottom currents."
+      desc: "Weighted flocs settle back onto the track, reinforced by a thermally activated mineral blend to resist bottom currents."
     }
   ];
 

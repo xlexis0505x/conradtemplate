@@ -31,7 +31,7 @@
     {
       "_key": "c4a9e6e10228",
       "_type": "featuredAnnouncementSlice",
-      "description": "Crawler-Released Chitosan, PAC & Anionic PAM Flocculation + 20% Mineral Solidifier",
+      "description": "Onboard Crawler Chitosan, PAC & Anionic PAM Flocculation + Mineral Solidifier",
       "hideSlice": false,
       "mediaType": "none",
       "page": [
@@ -51,7 +51,7 @@
         {
           "_key": "e5a34e8b3fbf",
           "_type": "featuredProduct",
-          "description": "Bio-Derived Amino Charge Neutralisation (0.5 mL, 0.5% / 12.5 mg/L)",
+          "description": "Bio-Derived Amino Charge Neutralisation (Proprietary Low Dose)",
           "image": {
             "_type": "imageWithMeta",
             "asset": {
@@ -79,7 +79,7 @@
         {
           "_key": "360b2b2d9ea4",
           "_type": "featuredProduct",
-          "description": "Polyaluminum Chloride Coagulation (1.0 mL, 10 mg/mL / 50 mg/L)",
+          "description": "Polyaluminum Chloride Coagulation (Proprietary Dose)",
           "image": {
             "_type": "imageWithMeta",
             "alt": "test",
@@ -108,7 +108,7 @@
         {
           "_key": "0a5ecc59f60a",
           "_type": "featuredProduct",
-          "description": "Anionic PAM Bridging (1.0 mL, 25 mg/mL) + 20% Mineral Solidifier",
+          "description": "Anionic PAM Bridging + Mineral Solidifier (Proprietary Ratio)",
           "image": {
             "_type": "imageWithMeta",
             "asset": {
@@ -393,7 +393,7 @@
               "title": "22 Contracts"
             }
           },
-          "subtitle": "Addressable Pipeline\n19 ISA polymetallic nodule contracts plus 3 Cook Islands exploration licences."
+          "subtitle": "Addressable Pipeline\n19 ISA polymetallic nodule contracts (17 in CCZ) plus 3 Cook Islands exploration licences."
         },
         {
           "_key": "item-100pct",
@@ -424,7 +424,7 @@
               "title": "3 Agents"
             }
           },
-          "subtitle": "3-Part Optimised Formula\nChitosan (0.5 mL), PAC (1.0 mL), and anionic PAM (1.0 mL) + 20% mineral solidifier — 93.2% turbidity drop (620 → 42 NTU)."
+          "subtitle": "3-Part Optimised Formula\nSequential chitosan, PAC, and anionic PAM + mineral solidifier (trade secret) — 93.2% turbidity drop (620 → 42 NTU)."
         }
       ],
       "backgroundColor": {

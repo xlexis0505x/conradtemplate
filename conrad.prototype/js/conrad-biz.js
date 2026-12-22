@@ -17,10 +17,7 @@
       lead: biz.lead || globalBiz.lead,
       sizing: (biz.sizing && biz.sizing.cards && biz.sizing.cards.length) ? biz.sizing : (globalBiz.sizing || {}),
       pipeline: (biz.pipeline && biz.pipeline.regions && biz.pipeline.regions.length) ? biz.pipeline : (globalBiz.pipeline || {}),
-      contractors: (biz.contractors && biz.contractors.length) ? biz.contractors : (globalBiz.contractors || []),
-      pestle: (biz.pestle && biz.pestle.factors && biz.pestle.factors.length) ? biz.pestle : (globalBiz.pestle || {}),
-      entryStrategy: biz.entryStrategy || globalBiz.entryStrategy,
-      references: (biz.references && biz.references.length) ? biz.references : (globalBiz.references || [])
+      entryStrategy: biz.entryStrategy || globalBiz.entryStrategy
     };
   }
 
@@ -29,9 +26,7 @@
     var brand = (window.Conrad && Conrad.content && Conrad.content.get("brandName")) || "DRUNKEAST";
     var isChina = (window.Conrad && Conrad.isChina);
     var sizingCards = (biz.sizing && biz.sizing.cards) || [];
-    var pestleFactors = (biz.pestle && biz.pestle.factors) || [];
     var pipelineRegions = (biz.pipeline && biz.pipeline.regions) || [];
-    var contractors = biz.contractors || [];
 
     var email = (window.Conrad && Conrad.content && Conrad.content.get("about.contact.email")) || (isChina ? "teamposeidon@gmail.com" : "teamdrunkeast@gmail.com");
 
@@ -64,12 +59,12 @@
           </div>
 
           <div class="conrad-doctrine-card solution-card">
-            <div class="doctrine-badge">${esc(brand)} // ONBOARD SOLUTION</div>
+            <div class="doctrine-badge">${esc(brand)} // ONBOARD CRAWLER SOLUTION</div>
             <h3 class="doctrine-title">Bio-Based Flocculation &amp; Separation</h3>
             <ul class="doctrine-list">
-              <li><strong>Source Capture:</strong> Integrates bio-based flocculation with solid-liquid separation to capture fine sediment onboard before wastewater discharge.</li>
-              <li><strong>Verified Clarity:</strong> 0.5 mL chitosan (0.5%) + 1.0 mL PAC (10 mg/mL) + 1.0 mL anionic PAM (25 mg/mL) cuts turbidity <strong>93.2% (620 → 42 NTU)</strong> in 5 min; visibly clear within 10 min in simulated kaolin plumes.</li>
-              <li><strong>Cost Basis:</strong> US$0.24–0.73 / m³ reagents (~US$1.20 / m³ including energy and labour costs) — addressing a layer monitoring tools alone cannot resolve.</li>
+              <li><strong>Source Capture:</strong> Modular dosing mounted onboard the seabed mining crawler (and adaptable to vessel discharge loops) captures fine sediment before plumes disperse.</li>
+              <li><strong>Verified Clarity:</strong> Sequential chitosan, PAC, and anionic PAM dosing (ratio held as trade secret under NDA) cuts turbidity <strong>93.2% (620 → 42 NTU)</strong> in 5 min; visibly clear within 10 min in simulated kaolin plumes.</li>
+              <li><strong>IP &amp; Cost Basis:</strong> Hardware filings paired with trade-secret formulation protection; US$0.24–0.73 / m³ reagents (~US$1.20 / m³ including energy and labour costs).</li>
             </ul>
             <div class="doctrine-img-wrap">
               <img src="${approachImg}" alt="Flocculation test beakers showing rapid sediment settling and clear supernatant" />
@@ -176,7 +171,7 @@
       <div class="conrad-biz-inner">
         <div class="conrad-biz-header">
           <div class="conrad-kicker">${biz.pipeline.kicker ? esc(biz.pipeline.kicker) : "03 // ADDRESSABLE CONCESSION PIPELINE"}</div>
-          <h2 class="conrad-section-title">${biz.pipeline.title ? esc(biz.pipeline.title) : "22 Global Seabed Concession Opportunities"}</h2>
+          <h2 class="conrad-section-title">${biz.pipeline.title ? esc(biz.pipeline.title) : "Global Seabed Contract Opportunities"}</h2>
           <p class="conrad-section-lead">${biz.pipeline.lead ? esc(biz.pipeline.lead) : "Identifiable contract opportunities spanning sovereign Pacific exclusive economic zones and International Seabed Authority (ISA) deep-ocean sectors."}</p>
         </div>
 
@@ -232,12 +227,12 @@
 
           <div class="conrad-biz-meta-grid" style="margin-top: 0; margin-bottom: 2rem;">
             <div class="conrad-biz-meta-card">
-              <div class="doctrine-badge">6-MONTH MILESTONE</div>
-              <p>Secure <strong>1 mining contractor pilot project</strong> and establish collaborations with environmental organisations.</p>
+              <div class="doctrine-badge">JUNE 2028 MILESTONE</div>
+              <p>Sign our <strong>first Cook Islands pilot partnership</strong> (following quantitative formulation readouts targeted for March 2027).</p>
             </div>
             <div class="conrad-biz-meta-card">
-              <div class="doctrine-badge">2–3 YEAR MILESTONE</div>
-              <p>Secure our <strong>first modular equipment and recurring reagent supply contract</strong> following onboard pilot validation.</p>
+              <div class="doctrine-badge">DECEMBER 2028 MILESTONE</div>
+              <p>Operate a <strong>continuous rig on real seabed sediment</strong>, followed by initial hardware filings and NDA-backed formulation rollouts.</p>
             </div>
           </div>
 

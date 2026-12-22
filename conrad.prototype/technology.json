@@ -47,7 +47,7 @@
               "_key": "39a7abf7f47b",
               "_type": "span",
               "marks": [],
-              "text": "Our crawler-released system combines chitosan (0.5 mL of 0.5%), polyaluminum chloride (1.0 mL of 10 mg/mL), and anionic PAM (1.0 mL of 25 mg/mL) with 20% active mineral solidification powder (80 mg per 200 mL) — achieving 93.2% turbidity removal (620 to 42 NTU) in 5 minutes in 35‰ simulated seawater."
+              "text": "Our onboard crawler-mounted system combines chitosan, polyaluminum chloride (PAC), and anionic PAM with a thermally activated mineral solidification blend (ratios held as trade secrets) — achieving 93.2% turbidity removal (620 to 42 NTU) in 5 minutes in 35‰ simulated seawater."
             }
           ],
           "markDefs": [],
@@ -116,7 +116,7 @@
               "_key": "c5",
               "_type": "characteristic",
               "label": "DOSING CHEMISTRY",
-              "value": "Chitosan (0.5%) · PAC (10 mg/mL) · Anionic PAM (25 mg/mL)"
+              "value": "Chitosan · PAC · Anionic PAM (Proprietary Ratio)"
             },
             {
               "_key": "c6",
@@ -215,7 +215,7 @@
           "_key": "q1",
           "_type": "productQuality",
           "title": "Chitosan–PAC–Anionic PAM Recipe",
-          "description": "Chitosan (0.5 mL of 0.5% / 12.5 mg/L), PAC (1.0 mL of 10 mg/mL / 50 mg/L), and anionic PAM (1.0 mL of 25 mg/mL / 125 mg/L) bind fine kaolin clay into dense 100–500 μm flocs in 35‰ seawater, reinforced by 20% active mineral solidification powder.",
+          "description": "Bio-based chitosan, PAC, and long-chain anionic PAM bind fine kaolin clay into dense 100–500 μm flocs in 35‰ seawater, reinforced by a thermally activated mineral solidification blend. Exact optimal ratios are kept as trade secrets under NDA.",
           "media": [
             {
               "_key": "484e5c176b41",
@@ -244,7 +244,7 @@
           "_key": "q2",
           "_type": "productQuality",
           "title": "Direct Crawler Release",
-          "description": "Formulated as a drop-in bio-based chemical treatment released directly by seabed mining crawlers into disturbed sediment discharge without bespoke vessel reconstruction.",
+          "description": "Formulated as a drop-in bio-based chemical treatment mounted onboard seabed mining crawlers (and adaptable to vessel discharge loops) without bespoke hull reconstruction.",
           "media": [
             {
               "_key": "46c3d6d07270",

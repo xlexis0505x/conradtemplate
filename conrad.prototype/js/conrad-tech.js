@@ -43,7 +43,7 @@
         <div class="conrad-compare-header" style="margin-top: 3.5rem;">
           <div class="conrad-kicker">02B // BENCH VALIDATION RESULTS (DEC 19–21, 2026)</div>
           <h3 class="conrad-section-title" style="font-size: 1.75rem;">Test Results — 35‰ Simulated Seawater</h3>
-          <p class="conrad-section-lead" style="max-width: none !important; width: 100% !important;">200 mL units of 2.0 g/L kaolin (0.40 g dry), pH 8.0 ± 0.2, 300 rpm rapid mix, 5 min undisturbed settling from a 9.0 cm initial interface. Optimal flocculants paired with 20% active mineral solidification powder (80 mg: 85% calcined kaolin, 10% light-burned MgO, 5% CaCl₂).</p>
+          <p class="conrad-section-lead" style="max-width: none !important; width: 100% !important;">200 mL units of 2.0 g/L kaolin, pH 8.0 ± 0.2, 300 rpm rapid mix, 5 min undisturbed settling from a 9.0 cm initial interface. Paired with a thermally activated calcined-kaolin mineral solidification blend. Exact dosing ratios and solidifier mass percentages are held as trade secrets.</p>
         </div>
         <div class="conrad-compare-table-wrap">
           <table class="conrad-compare-table conrad-validation-table">
@@ -67,7 +67,7 @@
                 <td class="col-legacy">Misty fine clay, no visible flocs</td>
               </tr>
               <tr>
-                <td class="col-metric">Chitosan 0.5 mL + PAC 1.0 mL + PAM 0.5 mL</td>
+                <td class="col-metric">Under-Dosed Trial (Low Polymer)</td>
                 <td class="val-num">5.2 cm</td>
                 <td class="val-num">3.8 cm</td>
                 <td class="val-num">150 NTU</td>
@@ -75,7 +75,7 @@
                 <td class="col-legacy">Sparse small flocs (&lt;100 &mu;m)</td>
               </tr>
               <tr>
-                <td class="col-metric"><strong>Chitosan 0.5 mL + PAC 1.0 mL + PAM 1.0 mL</strong> <span class="tag">OPTIMAL</span></td>
+                <td class="col-metric"><strong>Optimised Formula (Trade Secret)</strong> <span class="tag">OPTIMAL</span></td>
                 <td class="val-num"><strong>3.4 cm</strong></td>
                 <td class="val-num"><strong>5.6 cm</strong></td>
                 <td class="val-num"><strong>42 NTU</strong></td>
@@ -83,7 +83,7 @@
                 <td><strong>Dense compact flocs (100–500 &mu;m)</strong></td>
               </tr>
               <tr>
-                <td class="col-metric">Chitosan 0.5 mL + PAC 1.0 mL + PAM 1.5 mL</td>
+                <td class="col-metric">Over-Dosed Trial (Excess Polymer)</td>
                 <td class="val-num">4.1 cm</td>
                 <td class="val-num">4.9 cm</td>
                 <td class="val-num">58 NTU</td>
@@ -93,7 +93,7 @@
             </tbody>
           </table>
         </div>
-        <p class="conrad-section-lead" style="margin-top: 1rem; font-size: 0.85rem; max-width: none !important; width: 100% !important;">Stock concentrations: 0.5% chitosan (5 mg/mL in 1% glacial acetic acid), 10 mg/mL PAC, 25 mg/mL anionic PAM. Simultaneous ordered dosing (chitosan &rarr; PAC &rarr; PAM) produced denser flocs than 2-min interval dosing. Overdosing at 2.0–3.0 mL caused yellowing (excess PAC) and elevated viscosity (excess PAM). Cost model: <strong>US$0.24–0.73 / m³</strong> reagent cost (~<strong>US$1.20 / m³</strong> including energy and labour costs). Scaled-up verification conducted in a 7 L tank of 2.0 g/L kaolin simulated seawater.</p>
+        <p class="conrad-section-lead" style="margin-top: 1rem; font-size: 0.85rem; max-width: none !important; width: 100% !important;">Sequential ordered dosing (chitosan &rarr; PAC &rarr; anionic PAM) produced denser flocs than 2-min interval dosing. Overdosing caused yellowing (excess PAC) and elevated viscosity (excess PAM). Exact stock concentrations, optimal dosing ratios, and solidifier mass percentages are withheld as trade secrets (disclosed under NDA during pilot work). Cost model: <strong>US$0.24–0.73 / m³</strong> reagent cost (~<strong>US$1.20 / m³</strong> including energy and labour costs). Scaled-up verification conducted in a 7 L tank of 2.0 g/L kaolin simulated seawater.</p>
     `;
 
     var specMatrixHTML = `
@@ -275,7 +275,7 @@
   var TECH_QUALITY_MEDIA = [
     {
       src: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m",
-      alt: "Labeled stock reagent bottles for chitosan (0.5%), PAC (10 mg/mL), and anionic PAM (25 mg/mL)",
+      alt: "Labeled stock reagent bottles for chitosan, PAC, and anionic PAM",
       credit: ""
     },
     {
