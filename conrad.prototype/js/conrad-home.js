@@ -10,13 +10,13 @@
       title: "01 // Chitosan Charge Binding",
       subtitle: "Bio-Based Coagulant Aid",
       desc: "Bio-based coagulant aid initiates charge neutralisation on negatively charged kaolin clay in 35‰ seawater, starting micro-floc formation while lowering required PAC and PAM doses.",
-      image: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m"
+      image: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222s"
     },
     {
       title: "02 // PAC Coagulation",
       subtitle: "Inorganic Coagulant",
       desc: "Polyaluminum chloride aggressively neutralises remaining clay surface charges to destabilise the suspension and accelerate dense micro-clump formation.",
-      image: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222m"
+      image: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222s"
     },
     {
       title: "03 // Anionic PAM Bridging",

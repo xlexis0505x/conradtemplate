@@ -23,7 +23,7 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
     # Verify 3 System Specifications cards are rendered, submarine img & Learn More are removed, and bottom card is absent
     cards = page.locator(".ProductVariationsSlice .ProductVariationsCard")
     cards.first.wait_for(state="visible", timeout=12000)
-    assert cards.count() == 3, f"Expected 3 variant cards, found {cards.count()}"
+    assert cards.count() == 2, f"Expected 2 variant cards, found {cards.count()}"
 
     var_preview = page.locator(".conrad-var-3d-preview").first
     var_preview.wait_for(state="visible", timeout=12000)
@@ -73,7 +73,7 @@ def test_dispenser_showcase_modal_and_hotspots(page, base_url):
     page.wait_for_timeout(300)
 
     # Click a part button in the inspector drawer
-    cartridge_btn = page.locator(".conrad-dispenser-part-btn[data-part='cartridges']")
+    cartridge_btn = page.locator(".conrad-dispenser-part-btn[data-part='tanks']")
     cartridge_btn.click()
     assert "active" in (cartridge_btn.get_attribute("class") or "")
     detail_title = page.locator(".conrad-dispenser-part-detail-title").inner_text()
@@ -100,4 +100,4 @@ def test_dispenser_china_edition_english_labels(page, base_url):
     var_preview.click(force=True)
     dialog = page.locator("#conrad-dispenser-dialog")
     dialog.wait_for(state="visible", timeout=15000)
-    assert "Portable Settling-Solidification Dispenser" in dialog.inner_text()
+    assert "Crawler-Mounted Subsea Dosing Module" in dialog.inner_text()

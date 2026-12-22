@@ -59,7 +59,7 @@ window.generateContactHTML = function(kicker, leadText) {
   return `
       <div class="conrad-contact-inner">
         ${storyHTML}
-        <div class="conrad-contact-header">
+        <div class="conrad-contact-header" id="conrad-direct-inquiries" style="scroll-margin-top: 90px;">
           <div class="conrad-contact-kicker">${k}</div>
           <h2 class="conrad-contact-title">Direct Inquiries</h2>
           <p class="conrad-contact-lead">
@@ -944,6 +944,21 @@ if (!window._conradCopyEmailBound) {
         }
       } else if (currentTrack.nextSibling !== contact) {
         currentTrack.parentNode.insertBefore(contact, currentTrack.nextSibling);
+      }
+
+      if (window.location.hash === "#conrad-direct-inquiries" && !window._conradScrolledToContact) {
+        window._conradScrolledToContact = true;
+        setTimeout(function() {
+          var target = document.getElementById("conrad-direct-inquiries");
+          if (target) {
+            if (window.Global && Global.lenis && typeof Global.lenis.scrollTo === "function") {
+              Global.lenis.scrollTo(target, { offset: -90 });
+            } else {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+          setTimeout(function() { window._conradScrolledToContact = false; }, 1000);
+        }, 250);
       }
     }
   }

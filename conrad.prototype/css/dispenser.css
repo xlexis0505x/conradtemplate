@@ -85,10 +85,10 @@
   }
 }
 
-/* === SYSTEM SPECIFICATIONS 3-CARD EVENLY SPLIT LAYOUT & 3D PREVIEWS === */
+/* === SYSTEM SPECIFICATIONS 2-CARD EVENLY SPLIT LAYOUT & 3D PREVIEWS === */
 .ProductVariationsSlice .grid-container {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 1.1rem !important;
 }
 

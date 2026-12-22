@@ -15,8 +15,8 @@
   var MODEL_VER = (window.Conrad && Conrad.ASSET_VER) || "20261206";
 
   var sceneInstance = null;          // shared fullscreen viewer scene
-  var previewScenes = {};            // { portable: DispenserScene, crawler: DispenserScene }
-  var activeVariant = "portable";    // currently open modal variant
+  var previewScenes = {};            // { crawler: DispenserScene, cartridges: DispenserScene }
+  var activeVariant = "crawler";     // currently open modal variant
   var modalPromise = null;
   var previewObserver = null;
   var variationsObserver = null;
@@ -75,8 +75,7 @@
         "TARGET DEPTH": "Up to 6,000 m (Titanium & Anodized Alloy Frame)",
         "DISCHARGE VELOCITY": "< 0.3 m/s (5-Port Wide-Span Wake Diffuser Bar)",
         "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 100–500 μm Flocs + Solidifier",
-        "ACOUSTIC MONITORING": "75 kHz / 300 kHz Dual ADCP + Optical Turbidity Pod",
-        "DOSING CHEMISTRY": "High-Capacity Cartridges (Chitosan · PAC · Anionic PAM)"
+        "DOSING CHEMISTRY": "Proprietary Low-Dose Ratio (Trade Secret)"
       },
       parts: [
         { id: "chassis", label: "Mining Crawler", desc: "Tracked nodule crawler carrying the dosing module over its discharge wake." },
@@ -100,8 +99,7 @@
         "DOSING ORDER": "Sequential: Chitosan → PAC → Anionic PAM",
         "TURBIDITY & SETTLING": "93.2% Drop (620 → 42 NTU) · 5.6 cm / 5 min Settling",
         "SOLIDIFIER ADDITION": "Thermally activated calcined-kaolin blend (NDA)",
-        "DOSING CHEMISTRY": "Proprietary Low-Dose Ratio (Trade Secret)",
-        "UNIT REAGENT COST": "US$0.24–0.73 / m³ (~US$1.20 / m³ incl. energy & labour)"
+        "DOSING CHEMISTRY": "Proprietary Low-Dose Ratio (Trade Secret)"
       },
       parts: [
         { id: "chitosan", label: "Chitosan (Bio-Based)", desc: "Bio-based coagulant aid initiating clay charge neutralisation and cutting PAC/PAM doses." },
@@ -341,7 +339,7 @@
     stage.appendChild(el("div", "conrad-dispenser-controls-hint", "DRAG TO ORBIT · SCROLL TO ZOOM"));
     dialogEl.appendChild(stage);
 
-    populateModalVariant("portable");
+    populateModalVariant("crawler");
 
     dialogEl.addEventListener("cancel", function(e) {
       e.preventDefault();
@@ -359,7 +357,7 @@
       return new Promise(function(resolve) {
         var dlg = ensureModal();
         var canvas = dlg.querySelector("#conrad-dispenser-canvas");
-        var cfg = getEngineConfig("portable", mod);
+        var cfg = getEngineConfig("crawler", mod);
         sceneInstance = new mod.DispenserScene(canvas, {
           width: window.innerWidth,
           height: window.innerHeight,
@@ -498,7 +496,7 @@
   }
 
   function openModal(variantKey) {
-    var key = VARIANTS[variantKey] ? variantKey : "portable";
+    var key = VARIANTS[variantKey] ? variantKey : "crawler";
     if (transitioning || (dialogEl && dialogEl.open)) return;
     var cardEl = findCard(key) || document.querySelector(".ProductVariationsSlice .ProductVariationsCard");
     var previewWrap = cardEl ? cardEl.querySelector(".conrad-var-3d-preview") : null;
@@ -771,19 +769,16 @@
     var portableCard = rootPv.querySelector(".ProductVariationsSlice .ProductVariationsCard");
     if (!portableCard || !grid) return;
 
-    // Subtle editorial interaction hint line above the 3 cards
+    // Subtle editorial interaction hint line above the 2 cards
     if (!grid.querySelector(".conrad-var-grid-hint")) {
       var hint = el("p", "conrad-var-grid-hint", "Interactive 3D — select any unit to orbit & inspect components");
       grid.insertBefore(hint, grid.firstChild);
     }
 
-    // 1. Setup left card (Portable Dispenser)
-    setupCardPreview(portableCard, "portable");
+    // 1. Repurpose primary card in-place as left card (Mining Crawler + Rear Dosing Module)
+    setupCardPreview(portableCard, "crawler");
 
-    // 2. Clone & mount middle card (Mining Crawler + Rear Dosing Module)
-    ensureClonedCard(grid, portableCard, "crawler");
-
-    // 3. Clone & mount right card (Modular Ternary Reagent Cartridges)
+    // 2. Clone & mount right card (Modular Ternary Reagent Cartridges)
     ensureClonedCard(grid, portableCard, "cartridges");
 
     syncCardChamfers();
@@ -792,16 +787,15 @@
     // Stagger 3D preview initialization so route fade-in stays smooth
     var idle = window.requestIdleCallback || function(fn) { return setTimeout(fn, 60); };
     idle(function() {
-      if (!document.getElementById(VARIANTS.portable.canvasId)) return;
-      // Re-sync portable card specs & footer after late framework hydration
-      var pCard = findCard("portable");
-      if (pCard) {
-        applyCardSpecs(pCard, VARIANTS.portable.specs, false);
-        ensureCardFooter(pCard);
+      if (!document.getElementById(VARIANTS.crawler.canvasId)) return;
+      // Re-sync crawler card specs & footer after late framework hydration
+      var cCard = findCard("crawler");
+      if (cCard) {
+        applyCardSpecs(cCard, VARIANTS.crawler.specs, true);
+        ensureCardFooter(cCard);
       }
-      mountPreviewScene("portable");
-      setTimeout(function() { mountPreviewScene("crawler"); }, 90);
-      setTimeout(function() { mountPreviewScene("cartridges"); }, 180);
+      mountPreviewScene("crawler");
+      setTimeout(function() { mountPreviewScene("cartridges"); }, 90);
     }, { timeout: 250 });
 
     idle(function() { warmModal(); }, { timeout: 2500 });
@@ -825,7 +819,7 @@
       if (dialogEl.isConnected) dialogEl.remove();
       dialogEl = null;
     }
-    ["crawler", "cartridges"].forEach(function(k) {
+    ["cartridges"].forEach(function(k) {
       var c = findCard(k);
       if (c && c.isConnected) c.remove();
     });

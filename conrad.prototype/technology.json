@@ -133,7 +133,7 @@
               "text": "Learn More"
             }
           ],
-          "productDescription": "Modular subsea manifold equipped with titanium Grade 5 pressure housings, active dosage control, and real-time acoustic telemetry, enabling zero-buoyancy sediment retention and accelerated seabed redeposition.",
+          "productDescription": "Modular onboard crawler dosing system combining bio-based chitosan, PAC, and anionic PAM with a thermally activated mineral solidification blend to accelerate deep-sea sediment settling.",
           "productImage": {
             "_type": "imageWithMeta",
             "alt": "Subsea benthic plume mitigation system engineered for deep-sea nodule harvesting and environmental compliance",
@@ -273,7 +273,7 @@
           "_key": "q3",
           "_type": "productQuality",
           "title": "Verified Lab Data & Solidification",
-          "description": "Tested in 200 mL units of 2.0 g/L kaolin (35‰ seawater, pH 8.0 ± 0.2, 300 rpm, 5 min settling): turbidity dropped 93.2% (620 → 42 NTU) with a 5.6 cm interface drop (9.0 → 3.4 cm) at US$0.24–0.73/m³ reagent cost (~US$1.20/m³ including energy and labour costs).",
+          "description": "Tested in 200 mL units of 2.0 g/L kaolin (35‰ seawater, pH 8.0 ± 0.2, 300 rpm, 5 min settling): turbidity dropped 93.2% (620 → 42 NTU) with a 5.6 cm interface drop (9.0 → 3.4 cm).",
           "media": [
             {
               "_key": "5a12c8737b48",

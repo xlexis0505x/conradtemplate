@@ -13,7 +13,7 @@
     return {
       kicker: tech.kicker || globalTech.kicker || "02 // INDUSTRIAL SPECIFICATIONS",
       title: tech.title || globalTech.title || "Subsea Technical Envelope & Tolerances",
-      lead: tech.lead || globalTech.lead || "High-density physical metrics, 600-bar hydrostatic pressure ratings, and acoustic telemetry built to marine engineering standards with commercial agile deployment.",
+      lead: tech.lead || globalTech.lead || "Three-reagent flocculation plus a thermally activated mineral solidification blend, validated in 35‰ simulated seawater (pH 8.0 ± 0.2).",
       tabs: (tech.tabs && tech.tabs.length) ? tech.tabs : (globalTech.tabs || [
         { filter: "all", label: "ALL" },
         { filter: "chassis", label: "CHASSIS & SLED" },
@@ -41,7 +41,7 @@
 
     var validationHTML = `
         <div class="conrad-compare-header" style="margin-top: 3.5rem;">
-          <div class="conrad-kicker">02B // BENCH VALIDATION RESULTS (DEC 19–21, 2026)</div>
+          <div class="conrad-kicker">02B // BENCH VALIDATION RESULTS</div>
           <h3 class="conrad-section-title" style="font-size: 1.75rem;">Test Results — 35‰ Simulated Seawater</h3>
           <p class="conrad-section-lead" style="max-width: none !important; width: 100% !important;">200 mL units of 2.0 g/L kaolin, pH 8.0 ± 0.2, 300 rpm rapid mix, 5 min undisturbed settling from a 9.0 cm initial interface. Paired with a thermally activated calcined-kaolin mineral solidification blend. Exact dosing ratios and solidifier mass percentages are held as trade secrets.</p>
         </div>
@@ -93,7 +93,7 @@
             </tbody>
           </table>
         </div>
-        <p class="conrad-section-lead" style="margin-top: 1rem; font-size: 0.85rem; max-width: none !important; width: 100% !important;">Sequential ordered dosing (chitosan &rarr; PAC &rarr; anionic PAM) produced denser flocs than 2-min interval dosing. Overdosing caused yellowing (excess PAC) and elevated viscosity (excess PAM). Exact stock concentrations, optimal dosing ratios, and solidifier mass percentages are withheld as trade secrets (disclosed under NDA during pilot work). Cost model: <strong>US$0.24–0.73 / m³</strong> reagent cost (~<strong>US$1.20 / m³</strong> including energy and labour costs). Scaled-up verification conducted in a 7 L tank of 2.0 g/L kaolin simulated seawater.</p>
+        <p class="conrad-section-lead" style="margin-top: 1rem; font-size: 0.85rem; max-width: none !important; width: 100% !important;">Sequential ordered dosing (chitosan &rarr; PAC &rarr; anionic PAM) produced denser flocs than 2-min interval dosing. Overdosing caused yellowing (excess PAC) and elevated viscosity (excess PAM). The defensible parts are process knowledge rather than one patent. The ratio and dosing sequence for abyssal clay in 35‰ seawater are trade secrets, disclosed only under NDA during pilot work; a competitor would need months of trials on the right sediment to rebuild them. We deliberately keep the recipe as a trade secret from the public and competitors rather than patenting it: patent filings cover the reagent dispenser, while weak enforcement in international waters makes publishing the formula impractical, so the formula stays private. Scaled-up verification conducted in a 7 L tank of 2.0 g/L kaolin simulated seawater.</p>
     `;
 
     var specMatrixHTML = `
@@ -274,7 +274,7 @@
 
   var TECH_QUALITY_MEDIA = [
     {
-      src: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m",
+      src: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222s",
       alt: "Labeled stock reagent bottles for chitosan, PAC, and anionic PAM",
       credit: ""
     },

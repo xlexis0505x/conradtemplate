@@ -152,8 +152,8 @@ window.Conrad = window.Conrad || {};
 
   Conrad.MEDIA = {
     collector: "/assets/images/subsea/benthic-collector.jpg",
-    flocculation: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222m",
-    manifold: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222m",
+    flocculation: "/assets/images/subsea/lab-reagent-bottles.jpg?v=20261222s",
+    manifold: "/assets/images/subsea/lab-pac-stirrer.jpg?v=20261222s",
     adcp: "/assets/images/subsea/lab-flocs-beakers.jpg?v=20261222m",
     digitalTwin: "/assets/images/subsea/lab-settled-topdown.jpg?v=20261222m",
     telemetry: "/assets/images/subsea/bento-05-telemetry.jpg?v=20261206",
@@ -464,7 +464,7 @@ window.Conrad = window.Conrad || {};
           </p>
         ` : `
           <p style="margin: 0; font-size: 0.95rem; line-height: 1.5; color: rgba(255,255,255,0.85);">
-            Developing closed-loop acoustic telemetry and bio-flocculant dispersion systems to mitigate benthic sediment plumes and protect abyssal marine ecosystems.
+            Developing bio-assisted chitosan, PAC, and anionic PAM flocculation systems to mitigate deep-sea sediment plumes and protect abyssal marine ecosystems.
           </p>
         `;
       }
@@ -474,14 +474,8 @@ window.Conrad = window.Conrad || {};
         var secondBottom = bottomWrapper.children[1];
         if (secondBottom && secondBottom.dataset.edition !== editionKey) {
           secondBottom.dataset.edition = editionKey;
-          secondBottom.innerHTML = `
-            <h3 class="label" role="heading" aria-level="3" style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px;">
-              INITIATIVE
-            </h3>
-            <div style="font-size: 0.88rem; color: #ffffff; font-weight: 500;">
-              Conrad Challenge 2026 // Energy & Environment
-            </div>
-          `;
+          secondBottom.innerHTML = "";
+          secondBottom.style.display = "none";
         }
       }
 

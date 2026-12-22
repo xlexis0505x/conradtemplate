@@ -64,24 +64,11 @@
             <ul class="doctrine-list">
               <li><strong>Source Capture:</strong> Modular dosing mounted onboard the seabed mining crawler (and adaptable to vessel discharge loops) captures fine sediment before plumes disperse.</li>
               <li><strong>Verified Clarity:</strong> Sequential chitosan, PAC, and anionic PAM dosing (ratio held as trade secret under NDA) cuts turbidity <strong>93.2% (620 → 42 NTU)</strong> in 5 min; visibly clear within 10 min in simulated kaolin plumes.</li>
-              <li><strong>IP &amp; Cost Basis:</strong> Hardware filings paired with trade-secret formulation protection; US$0.24–0.73 / m³ reagents (~US$1.20 / m³ including energy and labour costs).</li>
+              <li><strong>IP Strategy:</strong> The defensible parts are process knowledge rather than one patent. The ratio and dosing sequence for abyssal clay in 35‰ seawater are trade secrets disclosed only under NDA during pilot work. Patent filings cover the reagent dispenser, while weak enforcement in international waters means the formula stays private.</li>
             </ul>
             <div class="doctrine-img-wrap">
               <img src="${approachImg}" alt="Flocculation test beakers showing rapid sediment settling and clear supernatant" />
             </div>
-          </div>
-        </div>
-
-        <div class="conrad-biz-meta-grid">
-          <div class="conrad-biz-meta-card">
-            <div class="doctrine-badge">BUYER VS. USER</div>
-            <p><strong>User:</strong> Onboard process or environmental engineer running treatment and watching discharge quality.</p>
-            <p><strong>Buyer:</strong> Operations or environmental director owning the environmental budget and answering to regulators for permits — shaped by Sponsoring States, the ISA, and consultants before exploitation licences convert.</p>
-          </div>
-          <div class="conrad-biz-meta-card">
-            <div class="doctrine-badge">INDUSTRY ECOSYSTEM</div>
-            <p><strong>Regulators &amp; States:</strong> ISA (international waters), Cook Islands SBMA (EEZ), and sponsoring States overseeing contractor compliance.</p>
-            <p><strong>Value Chain:</strong> Mining contractors (customers), marine engineering firms (integration partners), and scientific institutions (validation). ${esc(brand)} occupies the sediment treatment layer, complementing extraction and monitoring.</p>
           </div>
         </div>
       </div>
@@ -254,7 +241,7 @@
                 <li><span class="pricing-check">✓</span> Onboard integration &amp; compliance review</li>
                 <li><span class="pricing-check">✓</span> SBMA G09 &amp; ISA EIA supporting documentation</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=1-Time%20Feasibility%20Study%20Inquiry" class="pricing-cta pricing-cta--outline">Request Feasibility Study →</a>
+              <a href="${esc((window.location.pathname.startsWith("/cn/") || window.location.pathname === "/cn" ? "/cn" : "") + "/about#conrad-direct-inquiries")}" class="pricing-cta pricing-cta--outline" data-goto-contact="true">Request Feasibility Study →</a>
             </div>
 
             <!-- TIER 2: RECURRING REAGENT — FEATURED -->
@@ -270,12 +257,13 @@
               <div class="pricing-divider"></div>
               <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
+                <li><span class="pricing-check">✓</span> <strong>Everything in 1-Time</strong></li>
                 <li><span class="pricing-check">✓</span> Fixed-dose continuous formulation supply</li>
                 <li><span class="pricing-check">✓</span> Pre-calibrated chitosan, PAC &amp; anionic PAM</li>
                 <li><span class="pricing-check">✓</span> Batch QC &amp; settling verification</li>
                 <li><span class="pricing-check">✓</span> Port-side replenishment (Maersk, MSC, Evergreen)</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=Reagent%20Supply%20Inquiry" class="pricing-cta pricing-cta--primary">Request Supply Terms →</a>
+              <a href="${esc((window.location.pathname.startsWith("/cn/") || window.location.pathname === "/cn" ? "/cn" : "") + "/about#conrad-direct-inquiries")}" class="pricing-cta pricing-cta--primary" data-goto-contact="true">Request Supply Terms →</a>
             </div>
 
             <!-- TIER 3: LARGE-SCALE / LONG TERM -->
@@ -288,13 +276,14 @@
               <div class="pricing-divider"></div>
               <div class="pricing-includes-label">INCLUDES</div>
               <ul class="pricing-features">
+                <li><span class="pricing-check">✓</span> <strong>Everything in Reagent Supply</strong></li>
                 <li><span class="pricing-check">✓</span> Dedicated modular flocculation &amp; separation skids</li>
                 <li><span class="pricing-check">✓</span> Full marine engineering &amp; loop integration</li>
                 <li><span class="pricing-check">✓</span> Multi-year reagent supply &amp; priority port logistics</li>
                 <li><span class="pricing-check">✓</span> Ongoing maintenance, calibration &amp; audits</li>
                 <li><span class="pricing-check">✓</span> ${isChina ? "China dredging &amp; coastal deployment ($7–$10/ton)" : "Fleet-wide deployment &amp; engineering support"}</li>
               </ul>
-              <a href="mailto:${esc(email)}?subject=Large-Scale%20Partnership%20Inquiry" class="pricing-cta pricing-cta--outline">Discuss Long-Term Partnership →</a>
+              <a href="${esc((window.location.pathname.startsWith("/cn/") || window.location.pathname === "/cn" ? "/cn" : "") + "/about#conrad-direct-inquiries")}" class="pricing-cta pricing-cta--outline" data-goto-contact="true">Discuss Long-Term Partnership →</a>
             </div>
 
           </div>

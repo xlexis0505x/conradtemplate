@@ -191,8 +191,7 @@ window.Conrad.CONTENT_GLOBAL = {
       { category: "sensing", param: "TURBIDITY REDUCTION", val: "620 NTU (control) → 42 NTU (optimal) — 93.2% removal after 5 min settling" },
       { category: "sensing", param: "INTERFACE DROP & FLOC SIZE", val: "9.0 → 3.4 cm (5.6 cm drop vs. 1.4 cm control) · dense 100–500 μm flocs" },
       { category: "materials", param: "SOLIDIFICATION POWDER", val: "Thermally activated calcined-kaolin mineral blend with alkaline & ionic activators (ratio held under NDA)" },
-      { category: "materials", param: "SOLIDIFIER FUNCTION", val: "Binds pore water and reinforces compacted macro-flocs to resist resuspension under bottom currents" },
-      { category: "interfaces", param: "COST MODEL", val: "{{metrics.unitCost}} · Aligned with SBMA G09, ISA EIA & UN SDG 14" }
+      { category: "materials", param: "SOLIDIFIER FUNCTION", val: "Binds pore water and reinforces compacted macro-flocs to resist resuspension under bottom currents" }
     ],
     comparison: {
       kicker: "03 // HOW WE COMPARE",
