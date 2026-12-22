@@ -317,30 +317,30 @@ window.Conrad.CONTENT_GLOBAL = {
     
     // Interactive Acronym Board (D-R-U-N-K-E-A-S-T)
     acronymTitle: "The Principles That Guide Our Mission",
-    acronymSubtitle: "Each letter in DRUNKEAST defines our technological and environmental ethos.",
+    acronymSubtitle: "Deep-sea Responsibility, Understanding Nature & Knowledge, Engineering Advancement, Sustainability & Transformation.",
     acronym: [
       {
         letter: "D",
-        word: "Deep-Sea Exploration",
-        principle: "Investigating the mysteries and challenges of the deep ocean.",
+        word: "Deep-sea",
+        principle: "Investigating the mysteries, extreme pressures, and environmental challenges of the deep ocean.",
         image: "{{media.aboutExploration}}"
       },
       {
         letter: "R",
-        word: "Restoration",
-        principle: "Developing solutions that support the recovery of marine environments.",
+        word: "Responsibility",
+        principle: "Acting as stewards of fragile abyssal ecosystems through accountable innovation.",
         image: "{{media.aboutRestoration}}"
       },
       {
         letter: "U",
-        word: "Uncertainty",
-        principle: "Embracing the unknown through research, experimentation, and critical thinking.",
+        word: "Understanding",
+        principle: "Deepening scientific insight through research, experimentation, and critical thinking.",
         image: "{{media.aboutUncertainty}}"
       },
       {
         letter: "N",
-        word: "Navigation",
-        principle: "Finding pathways through complex scientific and environmental challenges.",
+        word: "Nature",
+        principle: "Designing bio-based solutions inspired by and aligned with natural marine systems.",
         image: "{{media.aboutNavigation}}"
       },
       {
@@ -351,14 +351,14 @@ window.Conrad.CONTENT_GLOBAL = {
       },
       {
         letter: "E",
-        word: "Environmental Protection",
-        principle: "Prioritising the health and resilience of marine ecosystems.",
+        word: "Engineering",
+        principle: "Building practical, closed-loop hardware and dosing systems for real-world subsea deployment.",
         image: "{{media.aboutProtection}}"
       },
       {
         letter: "A",
-        word: "Adaptation",
-        principle: "Responding to changing conditions with flexible, innovative solutions.",
+        word: "Advancement",
+        principle: "Pushing forward marine science and mitigation performance with rigorous iteration.",
         image: "{{media.aboutAdaptation}}"
       },
       {
@@ -369,8 +369,8 @@ window.Conrad.CONTENT_GLOBAL = {
       },
       {
         letter: "T",
-        word: "Technology",
-        principle: "Applying science and engineering to tackle real-world problems.",
+        word: "Transformation",
+        principle: "Transforming how deep-sea operations manage sediment plumes to protect ocean futures.",
         image: "{{media.aboutTechnology}}"
       }
     ],

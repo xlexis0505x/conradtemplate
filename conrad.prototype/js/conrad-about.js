@@ -133,34 +133,34 @@ if (!window._conradCopyEmailBound) {
   var DEFAULT_WALK_DATA = [
     {
       letter: "D",
-      stage: "01 // DEEP-SEA EXPLORATION",
-      title: "Deep-Sea Exploration",
-      subtitle: "D — Deep-Sea Exploration",
-      desc: "Investigating the mysteries, extreme pressures, and environmental dynamics of the abyssal plain.",
+      stage: "01 // DEEP-SEA",
+      title: "Deep-sea",
+      subtitle: "D — Deep-sea",
+      desc: "Investigating the mysteries, extreme pressures, and environmental challenges of the deep ocean.",
       image: "/assets/images/subsea/about-d-exploration.jpg"
     },
     {
       letter: "R",
-      stage: "02 // RESTORATION",
-      title: "Restoration",
-      subtitle: "R — Restoration",
-      desc: "Developing solutions that support the recovery of marine environments.",
+      stage: "02 // RESPONSIBILITY",
+      title: "Responsibility",
+      subtitle: "R — Responsibility",
+      desc: "Acting as stewards of fragile abyssal ecosystems through accountable innovation.",
       image: "/assets/images/subsea/about-r-restoration.jpg"
     },
     {
       letter: "U",
-      stage: "03 // UNCERTAINTY",
-      title: "Uncertainty",
-      subtitle: "U — Uncertainty",
-      desc: "Embracing the unknown through research, experimentation, and critical thinking.",
+      stage: "03 // UNDERSTANDING",
+      title: "Understanding",
+      subtitle: "U — Understanding",
+      desc: "Deepening scientific insight through research, experimentation, and critical thinking.",
       image: "/assets/images/subsea/about-u-uncertainty.jpg"
     },
     {
       letter: "N",
-      stage: "04 // NAVIGATION",
-      title: "Navigation",
-      subtitle: "N — Navigation",
-      desc: "Finding pathways through complex scientific and environmental challenges.",
+      stage: "04 // NATURE",
+      title: "Nature",
+      subtitle: "N — Nature",
+      desc: "Designing bio-based solutions inspired by and aligned with natural marine systems.",
       image: "/assets/images/subsea/about-n-navigation.jpg"
     },
     {
@@ -173,18 +173,18 @@ if (!window._conradCopyEmailBound) {
     },
     {
       letter: "E",
-      stage: "06 // ENVIRONMENTAL PROTECTION",
-      title: "Environmental Protection",
-      subtitle: "E — Environmental Protection",
-      desc: "Prioritising the health and resilience of marine ecosystems.",
+      stage: "06 // ENGINEERING",
+      title: "Engineering",
+      subtitle: "E — Engineering",
+      desc: "Building practical, closed-loop hardware and dosing systems for real-world subsea deployment.",
       image: "/assets/images/subsea/biz-02-our-approach.jpg"
     },
     {
       letter: "A",
-      stage: "07 // ADAPTATION",
-      title: "Adaptation",
-      subtitle: "A — Adaptation",
-      desc: "Responding to changing conditions with flexible, innovative solutions.",
+      stage: "07 // ADVANCEMENT",
+      title: "Advancement",
+      subtitle: "A — Advancement",
+      desc: "Pushing forward marine science and mitigation performance with rigorous iteration.",
       image: "/assets/images/subsea/about-a-adaptation.jpg"
     },
     {
@@ -197,10 +197,10 @@ if (!window._conradCopyEmailBound) {
     },
     {
       letter: "T",
-      stage: "09 // TECHNOLOGY",
-      title: "Technology",
-      subtitle: "T — Technology",
-      desc: "Applying science and engineering to tackle real-world problems.",
+      stage: "09 // TRANSFORMATION",
+      title: "Transformation",
+      subtitle: "T — Transformation",
+      desc: "Transforming how deep-sea operations manage sediment plumes to protect ocean futures.",
       image: "/assets/images/subsea/tech-06-deep-discoverer.jpg"
     }
   ];

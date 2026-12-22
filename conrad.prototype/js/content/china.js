@@ -204,54 +204,54 @@ window.Conrad.CONTENT_CHINA = {
 
     // Interactive Acronym Board (P-O-S-E-I-D-O-N)
     acronymTitle: "What POSEIDON Stands For",
-    acronymSubtitle: "Each letter reflects a principle that guides our mission.",
+    acronymSubtitle: "Plume Optimization & Sediment Environmental Innovation for Deep-Ocean Networks.",
     acronym: [
       {
         letter: "P",
-        word: "Protection",
-        principle: "Safeguarding marine ecosystems through responsible innovation.",
+        word: "Plume",
+        principle: "Directly targeting suspended benthic sediment plumes before they disperse across abyssal habitats.",
         image: "{{media.aboutProtection}}"
       },
       {
         letter: "O",
-        word: "Ocean",
-        principle: "Placing the ocean at the heart of our research and development.",
+        word: "Optimization",
+        principle: "Tuning bio-flocculant dosing ratios and subsea delivery for maximum settling efficiency.",
         image: "{{media.aboutOcean}}"
       },
       {
         letter: "S",
-        word: "Sustainability",
-        principle: "Designing solutions with long-term environmental impact in mind.",
+        word: "Sediment",
+        principle: "Rapidly aggregating and stabilizing fine mineral sediments onto the seafloor.",
         image: "{{media.aboutSustainability}}"
       },
       {
         letter: "E",
-        word: "Exploration",
-        principle: "Investigating the deep sea and the challenges that remain unknown.",
+        word: "Environmental",
+        principle: "Protecting marine ecosystems with eco-safe, low-impact mitigation chemistry.",
         image: "{{media.aboutExploration}}"
       },
       {
         letter: "I",
         word: "Innovation",
-        principle: "Turning scientific ideas into practical, effective solutions.",
+        principle: "Turning scientific ideas into practical, effective subsea engineering solutions.",
         image: "{{media.aboutTechnology}}"
       },
       {
         letter: "D",
-        word: "Discovery",
-        principle: "Using experimentation and research to deepen our understanding.",
+        word: "Deep",
+        principle: "Engineering reliably for extreme abyssal pressures, low temperatures, and darkness.",
         image: "{{media.aboutDiscovery}}"
       },
       {
         letter: "O",
-        word: "Observation",
-        principle: "Examining environmental changes through evidence and scientific measurement.",
+        word: "Ocean",
+        principle: "Placing the health and resilience of the ocean at the heart of our research.",
         image: "{{media.aboutObservation}}"
       },
       {
         letter: "N",
-        word: "Navigation",
-        principle: "Finding a path towards a more sustainable relationship between technology and the ocean.",
+        word: "Networks",
+        principle: "Connecting sensing, dosing, and monitoring across scalable deep-ocean networks.",
         image: "{{media.aboutNavigation}}"
       }
     ],
