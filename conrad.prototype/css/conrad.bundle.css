@@ -755,6 +755,46 @@ h1, h2, h3, h4,
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6) !important;
 }
 
+/* China Edition: Inline BiliBili Video View Box */
+.MediaLinkSlice .MediaLinkCard .bottomWrapper.has-bilibili-player {
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+}
+
+.MediaLinkSlice .MediaLinkCard .bottomWrapper.has-bilibili-player::after {
+  display: none !important;
+}
+
+.MediaLinkSlice .MediaLinkCard .bottomWrapper.has-bilibili-player .label {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: 5 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  opacity: 1 !important;
+}
+
+.MediaLinkSlice .MediaLinkCard .bottomWrapper.has-bilibili-player .conrad-bilibili-box {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  background-color: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  overflow: hidden !important;
+}
+
+.MediaLinkSlice .MediaLinkCard .bottomWrapper.has-bilibili-player .conrad-bilibili-iframe {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
 /* === REMOVE NEWS & INSIGHTS BLOCK COMPLETELY === */
 .NewsFeaturedSlice,
 .newsFeaturedSlice,

@@ -71,6 +71,9 @@
     if (el.closest(TEXT_INPUT_SEL)) {
       return { state: "idle", label: "", yieldNative: true };
     }
+    if (el.closest(".conrad-bilibili-box, .conrad-bilibili-iframe")) {
+      return { state: "idle", label: "", yieldNative: true };
+    }
     if (el.closest(".ProductVariationsSlice .ProductVariationsCard")) {
       return { state: "card-3d", label: "3D", yieldNative: false };
     }
@@ -111,6 +114,13 @@
       visible = true;
       cursorEl.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
       updateFromElement(e.target);
+    }, { passive: true });
+
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (e.target && e.target.closest && e.target.closest(".conrad-bilibili-box, .conrad-bilibili-iframe")) {
+        updateFromElement(e.target);
+      }
     }, { passive: true });
 
     document.addEventListener("pointerdown", function (e) {
