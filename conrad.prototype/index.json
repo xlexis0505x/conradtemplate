@@ -469,7 +469,7 @@
               "_key": "cta-yt",
               "_type": "externalLink",
               "text": "Watch on YouTube",
-              "href": "#"
+              "href": "https://www.youtube.com/watch?v=0MrTxL5ztCg"
             }
           ],
           "image": {
@@ -491,7 +491,7 @@
               }
             }
           },
-          "label": "PROMO FILM // 01",
+          "label": "INNOVATION VIDEO // 01",
           "title": "Conrad\nIn Motion"
         }
       ]

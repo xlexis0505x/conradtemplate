@@ -451,105 +451,85 @@
     if (!card) return;
 
     var isChina = !!(window.Conrad && window.Conrad.isChina);
-    var BILIBILI_URL = "https://b23.tv/L77Rb2R";
-    var BILIBILI_EMBED = "https://player.bilibili.com/player.html?bvid=BV1ysUQzoE85&page=1&high_quality=1&danmaku=0&autoplay=0";
+    var editionKey = isChina ? "china" : "global";
+    var targetUrl = isChina ? "https://b23.tv/L77Rb2R" : "https://www.youtube.com/watch?v=0MrTxL5ztCg";
+    var targetCtaText = isChina ? "Watch on BiliBili" : "Watch on YouTube";
+    var targetAria = isChina ? "Watch Innovation Video on BiliBili" : "Watch Innovation Video on YouTube";
+    var targetEmbed = isChina
+      ? "https://player.bilibili.com/player.html?bvid=BV1ysUQzoE85&page=1&high_quality=1&danmaku=0&autoplay=0"
+      : "https://www.youtube-nocookie.com/embed/0MrTxL5ztCg?rel=0&modestbranding=1";
+    var targetTitle = isChina ? "POSEIDON Innovation Video" : "DRUNKEAST Innovation Video";
 
-    // Top CTA link ("Watch on YouTube" -> "Watch on BiliBili")
+    // Top CTA link
     var ctaLink = card.querySelector(".topWrapper a.LinkButton, .topWrapper a");
     if (ctaLink) {
       var ctaTextEl = ctaLink.querySelector("p") || ctaLink;
-      if (!ctaLink.dataset.origText) {
-        ctaLink.dataset.origText = ctaTextEl.textContent || "Watch on YouTube";
-        ctaLink.dataset.origHref = ctaLink.getAttribute("href") || "#";
-        ctaLink.dataset.origAria = ctaLink.getAttribute("aria-label") || "";
+      if (ctaTextEl.textContent !== targetCtaText) {
+        ctaTextEl.textContent = targetCtaText;
       }
-
-      if (isChina) {
-        if (ctaTextEl.textContent !== "Watch on BiliBili") {
-          ctaTextEl.textContent = "Watch on BiliBili";
-        }
-        if (ctaLink.getAttribute("href") !== BILIBILI_URL) {
-          ctaLink.setAttribute("href", BILIBILI_URL);
-        }
-        ctaLink.setAttribute("target", "_blank");
-        ctaLink.setAttribute("rel", "noopener noreferrer");
-        ctaLink.setAttribute("aria-label", "Watch Innovation Video on BiliBili");
-        if (!ctaLink.dataset.bilibiliBound) {
-          ctaLink.dataset.bilibiliBound = "true";
-          ctaLink.addEventListener("click", function(e) {
-            if (window.Conrad && window.Conrad.isChina) {
-              e.preventDefault();
-              e.stopPropagation();
-              e.stopImmediatePropagation();
-              window.open(BILIBILI_URL, "_blank", "noopener,noreferrer");
-            }
-          }, true);
-        }
-      } else {
-        if (ctaTextEl.textContent !== ctaLink.dataset.origText) {
-          ctaTextEl.textContent = ctaLink.dataset.origText;
-        }
-        if (ctaLink.getAttribute("href") !== ctaLink.dataset.origHref) {
-          ctaLink.setAttribute("href", ctaLink.dataset.origHref);
-        }
-        ctaLink.removeAttribute("target");
-        ctaLink.removeAttribute("rel");
-        if (ctaLink.dataset.origAria) {
-          ctaLink.setAttribute("aria-label", ctaLink.dataset.origAria);
-        }
+      if (ctaLink.getAttribute("href") !== targetUrl) {
+        ctaLink.setAttribute("href", targetUrl);
+      }
+      ctaLink.setAttribute("target", "_blank");
+      ctaLink.setAttribute("rel", "noopener noreferrer");
+      ctaLink.setAttribute("aria-label", targetAria);
+      ctaLink.dataset.videoUrl = targetUrl;
+      if (!ctaLink.dataset.externalVideoBound) {
+        ctaLink.dataset.externalVideoBound = "true";
+        ctaLink.addEventListener("click", function(e) {
+          var url = ctaLink.dataset.videoUrl;
+          if (url) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        }, true);
       }
     }
 
-    // Bottom label ("PROMO FILM // 01" -> "INNOVATION VIDEO // 01") & inline video view box
+    // Bottom label ("INNOVATION VIDEO // 01") & sandboxed inline video view box
     var bottomWrapper = card.querySelector(".bottomWrapper");
     if (!bottomWrapper) return;
 
     var labelEl = bottomWrapper.querySelector(".label");
-    if (labelEl) {
-      if (!labelEl.dataset.origText) {
-        labelEl.dataset.origText = labelEl.textContent || "PROMO FILM // 01";
-      }
-      var targetLabel = isChina ? "INNOVATION VIDEO // 01" : labelEl.dataset.origText;
-      if (labelEl.textContent !== targetLabel) {
-        labelEl.textContent = targetLabel;
-      }
+    if (labelEl && labelEl.textContent !== "INNOVATION VIDEO // 01") {
+      labelEl.textContent = "INNOVATION VIDEO // 01";
     }
 
     var previewImg = bottomWrapper.querySelector(".ResponsiveImage");
+    if (previewImg) {
+      previewImg.style.display = "none";
+    }
+
+    bottomWrapper.classList.add("has-bilibili-player");
     var existingBox = bottomWrapper.querySelector(".conrad-bilibili-box");
+    var existingIframe = existingBox ? existingBox.querySelector(".conrad-bilibili-iframe") : null;
 
-    if (isChina) {
-      bottomWrapper.classList.add("has-bilibili-player");
-      if (previewImg) {
-        previewImg.style.display = "none";
-      }
-      if (!existingBox) {
-        var box = document.createElement("div");
-        box.className = "conrad-bilibili-box";
+    if (!existingBox) {
+      var box = document.createElement("div");
+      box.className = "conrad-bilibili-box";
 
-        var iframe = document.createElement("iframe");
-        iframe.className = "conrad-bilibili-iframe";
-        iframe.src = BILIBILI_EMBED;
-        iframe.title = "POSEIDON Innovation Video";
-        iframe.loading = "lazy";
-        iframe.setAttribute("scrolling", "no");
-        iframe.setAttribute("frameborder", "0");
-        iframe.setAttribute("referrerpolicy", "no-referrer");
-        iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
-        iframe.setAttribute("allow", "fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
-        iframe.setAttribute("allowfullscreen", "true");
+      var iframe = document.createElement("iframe");
+      iframe.className = "conrad-bilibili-iframe";
+      iframe.dataset.edition = editionKey;
+      iframe.src = targetEmbed;
+      iframe.title = targetTitle;
+      iframe.loading = "lazy";
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("referrerpolicy", isChina ? "no-referrer" : "strict-origin-when-cross-origin");
+      iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+      iframe.setAttribute("allow", "fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+      iframe.setAttribute("allowfullscreen", "true");
 
-        box.appendChild(iframe);
-        bottomWrapper.appendChild(box);
-      }
-    } else {
-      bottomWrapper.classList.remove("has-bilibili-player");
-      if (existingBox) {
-        existingBox.remove();
-      }
-      if (previewImg) {
-        previewImg.style.display = "";
-      }
+      box.appendChild(iframe);
+      bottomWrapper.appendChild(box);
+    } else if (existingIframe && existingIframe.dataset.edition !== editionKey) {
+      existingIframe.dataset.edition = editionKey;
+      existingIframe.src = targetEmbed;
+      existingIframe.title = targetTitle;
+      existingIframe.setAttribute("referrerpolicy", isChina ? "no-referrer" : "strict-origin-when-cross-origin");
     }
   }
 
